@@ -45,6 +45,7 @@ describe('CalendarPage', () => {
       'import',
       'usage',
       'states',
+      'day-classes',
       'locale-and-messages',
       'provider-defaults',
       'theming-tokens',
@@ -53,7 +54,7 @@ describe('CalendarPage', () => {
       'accessibility',
       'migration',
     ]);
-    expect(root.querySelectorAll('app-live-preview kui-calendar')).toHaveLength(6);
+    expect(root.querySelectorAll('app-live-preview kui-calendar')).toHaveLength(7);
     expect(root.querySelectorAll('app-live-preview kui-calendar-range')).toHaveLength(0);
   });
 
@@ -68,6 +69,7 @@ describe('CalendarPage', () => {
     expect(CALENDAR_DOCS_MANIFEST.exampleIds).toEqual([
       'basic-calendar-example',
       'calendar-states-example',
+      'calendar-day-class-example',
       'calendar-locale-example',
     ]);
     expect(Object.keys(CALENDAR_EXAMPLE_SOURCES).sort()).toEqual(

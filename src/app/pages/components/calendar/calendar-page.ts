@@ -25,7 +25,12 @@ import {
   CALENDAR_MIGRATION_TABS,
   CALENDAR_STATUS,
 } from './calendar.docs-content';
-import { BasicCalendarExample, CalendarLocaleExample, CalendarStatesExample } from './examples';
+import {
+  BasicCalendarExample,
+  CalendarDayClassExample,
+  CalendarLocaleExample,
+  CalendarStatesExample,
+} from './examples';
 
 @Component({
   selector: 'app-calendar-page',
@@ -35,6 +40,7 @@ import { BasicCalendarExample, CalendarLocaleExample, CalendarStatesExample } fr
     MessagesSection,
     ApiTable,
     BasicCalendarExample,
+    CalendarDayClassExample,
     CalendarLocaleExample,
     CalendarStatesExample,
     CodeTabs,
@@ -57,6 +63,7 @@ export class CalendarPage {
   protected readonly importTabs = CALENDAR_IMPORT_TABS;
   protected readonly basicTabs = CALENDAR_EXAMPLE_SOURCES['basic-calendar-example'];
   protected readonly statesTabs = CALENDAR_EXAMPLE_SOURCES['calendar-states-example'];
+  protected readonly dayClassTabs = CALENDAR_EXAMPLE_SOURCES['calendar-day-class-example'];
   protected readonly localeExampleTabs = CALENDAR_EXAMPLE_SOURCES['calendar-locale-example'];
   protected readonly localeProviderTabs = CALENDAR_LOCALE_TABS;
   protected readonly migrationTabs = CALENDAR_MIGRATION_TABS;

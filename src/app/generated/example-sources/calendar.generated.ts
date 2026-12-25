@@ -44,6 +44,26 @@ export const CALENDAR_EXAMPLE_SOURCES = {
       code: ".calendar-states-example {\n  display: flex;\n  flex-wrap: wrap;\n  gap: var(--kui-space-5, 20px);\n  align-items: flex-start;\n}",
     },
   ],
+  "calendar-day-class-example": [
+    {
+      label: "HTML",
+      filename: "calendar-day-class-example.html",
+      language: "html",
+      code: "<kui-calendar [dayClass]=\"dayClass\" [(value)]=\"selectedDate\" [(viewDate)]=\"viewDate\" />",
+    },
+    {
+      label: "TS",
+      filename: "calendar-day-class-example.ts",
+      language: "ts",
+      code: "import { Component, signal, ViewEncapsulation } from '@angular/core';\n\nimport { KuiCalendar, type KuiCalendarDayClass } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-calendar-day-class-example',\n  imports: [KuiCalendar],\n  templateUrl: './calendar-day-class-example.html',\n  styleUrl: './calendar-day-class-example.scss',\n  // The day buttons belong to kui-calendar, so component-scoped styles would not reach them.\n  encapsulation: ViewEncapsulation.None,\n})\nexport class CalendarDayClassExample {\n  protected readonly selectedDate = signal<Date | null>(null);\n  protected readonly viewDate = signal(new Date(2026, 6, 1));\n  private readonly holidays = new Set([10, 24]);\n\n  protected readonly dayClass: KuiCalendarDayClass = (date) =>\n    date.getMonth() === 6 && this.holidays.has(date.getDate())\n      ? 'calendar-day-class-example__holiday'\n      : '';\n}",
+    },
+    {
+      label: "SCSS",
+      filename: "calendar-day-class-example.scss",
+      language: "scss",
+      code: ".calendar-day-class-example__holiday:not(.kui-calendar-day--selected) .kui-calendar-day-inner {\n  background: var(--kui-color-danger-soft-bg);\n  color: var(--kui-color-danger-soft-text);\n}",
+    },
+  ],
   "calendar-locale-example": [
     {
       label: "HTML",

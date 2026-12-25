@@ -12,6 +12,7 @@ export const CALENDAR_IMPORT_TABS: readonly CodeTab[] = [
     language: 'ts',
     code: `import {
   KuiCalendar,
+  type KuiCalendarDayClass,
   type KuiCalendarMessages,
   provideKikitaUi,
   provideKuiLocale,

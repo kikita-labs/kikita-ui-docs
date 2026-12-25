@@ -4,7 +4,7 @@
 
 - Status: available
 - Route: /foundations/auto-focus
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 
 ## Content
 

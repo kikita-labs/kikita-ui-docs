@@ -63,6 +63,35 @@
   </app-doc-section>
 
   <app-doc-section
+    anchor="day-classes"
+    heading="Per-date classes"
+    description="dayClass adds CSS classes to single days, for example holidays or shortened working days."
+  >
+    <app-live-preview previewLabel="Highlighted holidays">
+      <app-calendar-day-class-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="dayClassTabs" />
+    <ul class="calendar-page__notes">
+      <li>
+        The function is called with every rendered date, including the muted days of the
+        neighbouring months, and returns class names separated by spaces or an empty string. Signals
+        read inside it are tracked, so the grid updates when they change.
+      </li>
+      <li>
+        Style the class from a global stylesheet (the example turns view encapsulation off).
+        Unlayered application styles win over the calendar's <code>kui.components</code> layer, so
+        exclude the states you want to keep, as <code>:not(.kui-calendar-day--selected)</code>
+        does.
+      </li>
+      <li>
+        A class is not announced by assistive technology: do not let colour be the only way to learn
+        what a date means.
+      </li>
+      <li><code>kui-calendar-range</code> has no <code>dayClass</code> input.</li>
+    </ul>
+  </app-doc-section>
+
+  <app-doc-section
     anchor="locale-and-messages"
     heading="Locale and messages"
     description="Month and weekday names, the heading order, the first day of the week and the weekend come from Intl for the locale of the nearest i18n level, with no bundled locale data."

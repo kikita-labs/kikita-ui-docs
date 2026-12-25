@@ -1,0 +1,4 @@
+.calendar-day-class-example__holiday:not(.kui-calendar-day--selected) .kui-calendar-day-inner {
+  background: var(--kui-color-danger-soft-bg);
+  color: var(--kui-color-danger-soft-text);
+}

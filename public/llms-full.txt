@@ -7,7 +7,7 @@ agent ingestion. Prefer llms.txt for a curated index; use this file when you nee
 
 <!-- route: / -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/index.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Kikita UI
 
@@ -15,7 +15,7 @@ agent ingestion. Prefer llms.txt for a curated index; use this file when you nee
 
 - Status: available
 - Route: /
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 
 ## Foundations
 
@@ -100,7 +100,7 @@ agent ingestion. Prefer llms.txt for a curated index; use this file when you nee
 
 <!-- route: /foundations/accessibility -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/accessibility.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Accessibility
 
@@ -108,7 +108,7 @@ agent ingestion. Prefer llms.txt for a curated index; use this file when you nee
 
 - Status: available
 - Route: /foundations/accessibility
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 
 ## Content
 
@@ -174,7 +174,7 @@ Record the actual level of review. Be explicit when only DOM smoke has run.
 
 <!-- route: /foundations/auto-focus -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/auto-focus.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Auto Focus
 
@@ -182,7 +182,7 @@ Record the actual level of review. Be explicit when only DOM smoke has run.
 
 - Status: available
 - Route: /foundations/auto-focus
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 
 ## Content
 
@@ -231,7 +231,7 @@ Automatic focus can disorient screen-reader users, so keep it off by default.
 
 <!-- route: /foundations/defaults -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/defaults.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Defaults
 
@@ -239,7 +239,7 @@ Automatic focus can disorient screen-reader users, so keep it off by default.
 
 - Status: available
 - Route: /foundations/defaults
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 
 ## Content
 
@@ -378,7 +378,7 @@ The injection tokens are removed and the provider functions remain as deprecated
 
 <!-- route: /foundations/density -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/density.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Density
 
@@ -386,7 +386,7 @@ The injection tokens are removed and the provider functions remain as deprecated
 
 - Status: available
 - Route: /foundations/density
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 
 ## Content
 
@@ -461,7 +461,7 @@ Density rebinds the padding tokens below; height tokens resolve from data-kui-si
 
 <!-- route: /foundations/forms -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/forms.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Forms
 
@@ -469,7 +469,7 @@ Density rebinds the padding tokens below; height tokens resolve from data-kui-si
 
 - Status: available
 - Route: /foundations/forms
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 
 ## Content
 
@@ -570,7 +570,7 @@ How the field and its controls expose validation to assistive technology.
 
 <!-- route: /foundations/installation -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/installation.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Installation
 
@@ -578,7 +578,7 @@ How the field and its controls expose validation to assistive technology.
 
 - Status: available
 - Route: /foundations/installation
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 
 ## Content
 
@@ -706,7 +706,7 @@ ng update @kikita-labs/ui --migrate-only --from=1.8.0 --to=2.0.0
 
 <!-- route: /foundations/internationalization -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/internationalization.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Internationalization
 
@@ -714,7 +714,7 @@ ng update @kikita-labs/ui --migrate-only --from=1.8.0 --to=2.0.0
 
 - Status: available
 - Route: /foundations/internationalization
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 
 ## Content
 
@@ -853,7 +853,7 @@ The public API of the locale and messages layer.
 
 <!-- route: /foundations/migration -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/migration.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Migrating to 2.0
 
@@ -861,7 +861,7 @@ The public API of the locale and messages layer.
 
 - Status: available
 - Route: /foundations/migration
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 
 ## Content
 
@@ -932,7 +932,7 @@ Work through these checks in order after the automatic migration.
 
 <!-- route: /foundations/structural-icons -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/structural-icons.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Structural icons
 
@@ -940,7 +940,7 @@ Work through these checks in order after the automatic migration.
 
 - Status: available
 - Route: /foundations/structural-icons
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 
 ## Content
 
@@ -1058,7 +1058,7 @@ Use a subtree and provideKuiDefaults for per-instance needs.
 
 <!-- route: /foundations/theming -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/theming.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Theming
 
@@ -1066,7 +1066,7 @@ Use a subtree and provideKuiDefaults for per-instance needs.
 
 - Status: available
 - Route: /foundations/theming
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 
 ## Content
 
@@ -1206,7 +1206,7 @@ These public functions can generate CSS variables for docs, visual tests, or non
 
 <!-- route: /foundations/tokens -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/tokens.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Tokens
 
@@ -1214,7 +1214,7 @@ These public functions can generate CSS variables for docs, visual tests, or non
 
 - Status: available
 - Route: /foundations/tokens
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 
 ## Content
 
@@ -1375,7 +1375,7 @@ These generated tokens are gone and nothing in Kikita UI reads them any more. Se
 
 <!-- route: /foundations/typography -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/typography.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Typography
 
@@ -1383,7 +1383,7 @@ These generated tokens are gone and nothing in Kikita UI reads them any more. Se
 
 - Status: available
 - Route: /foundations/typography
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 
 ## Content
 
@@ -1500,8 +1500,8 @@ Typography should strengthen native semantics rather than replace them.
 
 <!-- route: /components/accordion -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/accordion.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/accordion.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/accordion.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Accordion
 
@@ -1509,9 +1509,9 @@ Typography should strengthen native semantics rather than replace them.
 
 - Status: available
 - Route: /components/accordion
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiAccordion from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/accordion.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/accordion.md
 
 ## Install
 
@@ -1763,8 +1763,8 @@ Available at /components/accordion/playground.
 
 <!-- route: /components/alert -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/alert.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/alert.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/alert.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Alert
 
@@ -1772,9 +1772,9 @@ Available at /components/accordion/playground.
 
 - Status: available
 - Route: /components/alert
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiAlert from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/alert.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/alert.md
 
 ## Install
 
@@ -2100,8 +2100,8 @@ Available at /components/alert/playground.
 
 <!-- route: /components/avatar -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/avatar.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/avatar.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/avatar.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Avatar
 
@@ -2109,9 +2109,9 @@ Available at /components/alert/playground.
 
 - Status: available
 - Route: /components/avatar
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiAvatar from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/avatar.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/avatar.md
 
 ## Install
 
@@ -2395,8 +2395,8 @@ Available at /components/avatar/playground.
 
 <!-- route: /components/badge -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/badge.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/badge.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/badge.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Badge
 
@@ -2404,9 +2404,9 @@ Available at /components/avatar/playground.
 
 - Status: available
 - Route: /components/badge
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiBadge from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/badge.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/badge.md
 
 ## Install
 
@@ -2584,8 +2584,8 @@ Available at /components/badge/playground.
 
 <!-- route: /components/bar-chart -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/bar-chart.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/chart.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/chart.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Bar Chart
 
@@ -2593,9 +2593,9 @@ Available at /components/badge/playground.
 
 - Status: available
 - Route: /components/bar-chart
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiBarChart from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/chart.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/chart.md
 
 ## Install
 
@@ -2924,8 +2924,8 @@ Available at /components/bar-chart/playground.
 
 <!-- route: /components/breadcrumbs -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/breadcrumbs.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/breadcrumbs.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/breadcrumbs.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Breadcrumbs
 
@@ -2933,9 +2933,9 @@ Available at /components/bar-chart/playground.
 
 - Status: available
 - Route: /components/breadcrumbs
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiBreadcrumbs from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/breadcrumbs.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/breadcrumbs.md
 
 ## Install
 
@@ -3230,8 +3230,8 @@ Available at /components/breadcrumbs/playground.
 
 <!-- route: /components/button -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/button.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/button.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/button.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Button
 
@@ -3239,9 +3239,9 @@ Available at /components/breadcrumbs/playground.
 
 - Status: available
 - Route: /components/button
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiButton from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/button.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/button.md
 
 ## Install
 
@@ -3577,8 +3577,8 @@ Available at /components/button/playground.
 
 <!-- route: /components/calendar -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/calendar.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/calendar.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/calendar.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Calendar
 
@@ -3586,9 +3586,9 @@ Available at /components/button/playground.
 
 - Status: available
 - Route: /components/calendar
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiCalendar from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/calendar.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/calendar.md
 
 ## Install
 
@@ -3616,6 +3616,36 @@ which is the recommended way to pair the two.
 <kui-calendar [disabledDates]="[holiday1, holiday2]" [(value)]="selectedDate" />
 <kui-calendar [disabledDates]="isWeekend" [(value)]="selectedDate" />
 ```
+
+### Per-Date Classes
+
+`dayClass` adds CSS classes to single days, for example to mark holidays or shortened working days.
+
+```ts
+import { type KuiCalendarDayClass } from '@kikita-labs/ui';
+
+protected readonly dayClass: KuiCalendarDayClass = (date) =>
+  this.isHoliday(date) ? 'app-day--holiday' : '';
+```
+
+```html
+<kui-calendar [dayClass]="dayClass" [(value)]="selectedDate" />
+```
+
+```css
+/* A global stylesheet: component-scoped styles do not reach the day buttons. */
+.app-day--holiday:not(.kui-calendar-day--selected) .kui-calendar-day-inner {
+  background: var(--kui-color-danger-soft-bg);
+  color: var(--kui-color-danger-soft-text);
+}
+```
+
+The function is called with every rendered date, including the muted days of the neighbouring
+months, and returns the class names separated by spaces or an empty string. Signals read inside it
+are tracked, so the grid updates when they change. Unlayered application styles win over the
+calendar's own `kui.components` layer, so exclude the states you want to keep, as
+`:not(.kui-calendar-day--selected)` does above. A class is not announced by assistive technology:
+do not let colour be the only way to learn what a date means.
 
 ### Footer
 
@@ -3805,6 +3835,50 @@ export class CalendarStatesExample {
 }
 ```
 
+### calendar-day-class-example
+
+#### calendar-day-class-example.html
+
+```html
+<kui-calendar [dayClass]="dayClass" [(value)]="selectedDate" [(viewDate)]="viewDate" />
+```
+
+#### calendar-day-class-example.ts
+
+```ts
+import { Component, signal, ViewEncapsulation } from '@angular/core';
+
+import { KuiCalendar, type KuiCalendarDayClass } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-calendar-day-class-example',
+  imports: [KuiCalendar],
+  templateUrl: './calendar-day-class-example.html',
+  styleUrl: './calendar-day-class-example.scss',
+  // The day buttons belong to kui-calendar, so component-scoped styles would not reach them.
+  encapsulation: ViewEncapsulation.None,
+})
+export class CalendarDayClassExample {
+  protected readonly selectedDate = signal<Date | null>(null);
+  protected readonly viewDate = signal(new Date(2026, 6, 1));
+  private readonly holidays = new Set([10, 24]);
+
+  protected readonly dayClass: KuiCalendarDayClass = (date) =>
+    date.getMonth() === 6 && this.holidays.has(date.getDate())
+      ? 'calendar-day-class-example__holiday'
+      : '';
+}
+```
+
+#### calendar-day-class-example.scss
+
+```scss
+.calendar-day-class-example__holiday:not(.kui-calendar-day--selected) .kui-calendar-day-inner {
+  background: var(--kui-color-danger-soft-bg);
+  color: var(--kui-color-danger-soft-text);
+}
+```
+
 ### calendar-locale-example
 
 #### calendar-locale-example.html
@@ -3869,6 +3943,7 @@ export class CalendarLocaleExample {
 | showFooter | boolean | false | Shows the built-in value summary and Today shortcut. |
 | [(minDate)] / [(maxDate)] | Date \| undefined | undefined | Inclusive lower and upper bounds for selectable days. Models, so a paired input[kuiDatePicker] can wire them from its own bounds. |
 | disabledDates | Date[] \| ((date: Date) => boolean) \| undefined | undefined | Individual disabled dates or a predicate evaluated for each rendered date. |
+| dayClass | KuiCalendarDayClass \| undefined | undefined | Function (date: Date) => string that returns extra CSS classes for a day button. Available since 2.1.0. |
 | locale | string \| undefined | KUI_LOCALE | BCP 47 locale override for month names, weekday names, the heading, week start and weekend. It wins over the locale of the nearest KuiI18n level. |
 | showPrevNav / showNextNav | boolean | true | Hide one header navigation control for linked multi-calendar layouts. |
 | [kuiCalendarHeader] / [kuiCalendarFooter] | projected content | - | Replace the default header or footer with consumer-owned content. |
@@ -3902,8 +3977,8 @@ Available at /components/calendar/playground.
 
 <!-- route: /components/calendar-range -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/calendar-range.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/calendar-range.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/calendar-range.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Calendar Range
 
@@ -3911,9 +3986,9 @@ Available at /components/calendar/playground.
 
 - Status: available
 - Route: /components/calendar-range
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiCalendarRange from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/calendar-range.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/calendar-range.md
 
 ## Install
 
@@ -4310,8 +4385,8 @@ Available at /components/calendar-range/playground.
 
 <!-- route: /components/card -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/card.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/card.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/card.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Card
 
@@ -4319,9 +4394,9 @@ Available at /components/calendar-range/playground.
 
 - Status: available
 - Route: /components/card
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiCard from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/card.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/card.md
 
 ## Install
 
@@ -4558,8 +4633,8 @@ Available at /components/card/playground.
 
 <!-- route: /components/carousel -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/carousel.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/carousel.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/carousel.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Carousel
 
@@ -4567,9 +4642,9 @@ Available at /components/card/playground.
 
 - Status: available
 - Route: /components/carousel
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiCarousel from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/carousel.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/carousel.md
 
 ## Install
 
@@ -4912,8 +4987,8 @@ Available at /components/carousel/playground.
 
 <!-- route: /components/checkbox -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/checkbox.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/checkbox.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/checkbox.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Checkbox
 
@@ -4921,9 +4996,9 @@ Available at /components/carousel/playground.
 
 - Status: available
 - Route: /components/checkbox
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiCheckbox from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/checkbox.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/checkbox.md
 
 ## Install
 
@@ -5090,8 +5165,8 @@ Available at /components/checkbox/playground.
 
 <!-- route: /components/chip -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/chip.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/chip.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/chip.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Chip
 
@@ -5099,9 +5174,9 @@ Available at /components/checkbox/playground.
 
 - Status: available
 - Route: /components/chip
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiChip from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/chip.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/chip.md
 
 ## Install
 
@@ -5404,8 +5479,8 @@ Available at /components/chip/playground.
 
 <!-- route: /components/color-input -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/color-input.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/color-input.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/color-input.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Color Input
 
@@ -5413,9 +5488,9 @@ Available at /components/chip/playground.
 
 - Status: available
 - Route: /components/color-input
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiColorInput from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/color-input.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/color-input.md
 
 ## Install
 
@@ -5527,8 +5602,8 @@ Available at /components/color-input/playground.
 
 <!-- route: /components/combobox -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/combobox.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/combobox.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/combobox.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Combobox
 
@@ -5536,9 +5611,9 @@ Available at /components/color-input/playground.
 
 - Status: available
 - Route: /components/combobox
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiCombobox from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/combobox.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/combobox.md
 
 ## Install
 
@@ -5978,8 +6053,8 @@ Available at /components/combobox/playground.
 
 <!-- route: /components/command-palette -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/command-palette.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/command-palette.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/command-palette.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Command Palette
 
@@ -5987,9 +6062,9 @@ Available at /components/combobox/playground.
 
 - Status: available
 - Route: /components/command-palette
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiCommandPalette from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/command-palette.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/command-palette.md
 
 ## Install
 
@@ -6176,8 +6251,8 @@ Available at /components/command-palette/playground.
 
 <!-- route: /components/date-picker -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/date-picker.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/date-picker.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/date-picker.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Date Picker
 
@@ -6185,9 +6260,9 @@ Available at /components/command-palette/playground.
 
 - Status: available
 - Route: /components/date-picker
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiDatePicker from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/date-picker.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/date-picker.md
 
 ## Install
 
@@ -6393,8 +6468,8 @@ Available at /components/date-picker/playground.
 
 <!-- route: /components/dialog -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/dialog.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/dialog.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/dialog.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Dialog
 
@@ -6402,9 +6477,9 @@ Available at /components/date-picker/playground.
 
 - Status: available
 - Route: /components/dialog
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: kuiDialog from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/dialog.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/dialog.md
 
 ## Install
 
@@ -6782,8 +6857,8 @@ Available at /components/dialog/playground.
 
 <!-- route: /components/donut-chart -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/donut-chart.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/chart.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/chart.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Donut Chart
 
@@ -6791,9 +6866,9 @@ Available at /components/dialog/playground.
 
 - Status: available
 - Route: /components/donut-chart
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiDonutChart from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/chart.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/chart.md
 
 ## Install
 
@@ -7047,8 +7122,8 @@ Available at /components/donut-chart/playground.
 
 <!-- route: /components/drawer -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/drawer.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/drawer.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/drawer.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Drawer
 
@@ -7056,9 +7131,9 @@ Available at /components/donut-chart/playground.
 
 - Status: available
 - Route: /components/drawer
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: kuiDrawer from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/drawer.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/drawer.md
 
 ## Install
 
@@ -7454,8 +7529,8 @@ Available at /components/drawer/playground.
 
 <!-- route: /components/dropdown -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/dropdown.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/dropdown.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/dropdown.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Dropdown
 
@@ -7463,9 +7538,9 @@ Available at /components/drawer/playground.
 
 - Status: available
 - Route: /components/dropdown
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiDropdown from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/dropdown.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/dropdown.md
 
 ## Install
 
@@ -7742,8 +7817,8 @@ Available at /components/dropdown/playground.
 
 <!-- route: /components/empty-state -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/empty-state.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/empty-state.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/empty-state.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Empty State
 
@@ -7751,9 +7826,9 @@ Available at /components/dropdown/playground.
 
 - Status: available
 - Route: /components/empty-state
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiEmptyState from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/empty-state.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/empty-state.md
 
 ## Install
 
@@ -8027,8 +8102,8 @@ Available at /components/empty-state/playground.
 
 <!-- route: /components/field -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/field.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/field.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/field.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Field
 
@@ -8036,9 +8111,9 @@ Available at /components/empty-state/playground.
 
 - Status: available
 - Route: /components/field
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiField from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/field.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/field.md
 
 ## Install
 
@@ -8274,8 +8349,8 @@ Available at /components/field/playground.
 
 <!-- route: /components/file-upload -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/file-upload.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/file-upload.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/file-upload.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # File Upload
 
@@ -8283,9 +8358,9 @@ Available at /components/field/playground.
 
 - Status: available
 - Route: /components/file-upload
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiFileUpload from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/file-upload.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/file-upload.md
 
 ## Install
 
@@ -8434,8 +8509,8 @@ Available at /components/file-upload/playground.
 
 <!-- route: /components/group -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/group.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/group.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/group.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Group
 
@@ -8443,9 +8518,9 @@ Available at /components/file-upload/playground.
 
 - Status: available
 - Route: /components/group
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiGroup from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/group.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/group.md
 
 ## Install
 
@@ -8702,8 +8777,8 @@ Available at /components/group/playground.
 
 <!-- route: /components/icon -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/icon.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/icon.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/icon.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Icon
 
@@ -8711,9 +8786,9 @@ Available at /components/group/playground.
 
 - Status: available
 - Route: /components/icon
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiIcon from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/icon.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/icon.md
 
 ## Install
 
@@ -8965,8 +9040,8 @@ Available at /components/icon/playground.
 
 <!-- route: /components/icon-button -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/icon-button.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/icon-button.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/icon-button.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Icon Button
 
@@ -8974,9 +9049,9 @@ Available at /components/icon/playground.
 
 - Status: available
 - Route: /components/icon-button
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiIconButton from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/icon-button.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/icon-button.md
 
 ## Install
 
@@ -9226,8 +9301,8 @@ Available at /components/icon-button/playground.
 
 <!-- route: /components/input -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/input.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/input.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/input.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Input
 
@@ -9235,9 +9310,9 @@ Available at /components/icon-button/playground.
 
 - Status: available
 - Route: /components/input
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiInput from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/input.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/input.md
 
 ## Install
 
@@ -9388,8 +9463,8 @@ Available at /components/input/playground.
 
 <!-- route: /components/line-chart -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/line-chart.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/chart.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/chart.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Line Chart
 
@@ -9397,9 +9472,9 @@ Available at /components/input/playground.
 
 - Status: available
 - Route: /components/line-chart
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiLineChart from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/chart.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/chart.md
 
 ## Install
 
@@ -9735,8 +9810,8 @@ Available at /components/line-chart/playground.
 
 <!-- route: /components/link -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/link.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/link.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/link.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Link
 
@@ -9744,9 +9819,9 @@ Available at /components/line-chart/playground.
 
 - Status: available
 - Route: /components/link
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiLink from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/link.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/link.md
 
 ## Install
 
@@ -10075,8 +10150,8 @@ Available at /components/link/playground.
 
 <!-- route: /components/loader -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/loader.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/loader.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/loader.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Loader
 
@@ -10084,9 +10159,9 @@ Available at /components/link/playground.
 
 - Status: available
 - Route: /components/loader
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiLoader from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/loader.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/loader.md
 
 ## Install
 
@@ -10258,8 +10333,8 @@ Available at /components/loader/playground.
 
 <!-- route: /components/media-viewer -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/media-viewer.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/media-viewer.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/media-viewer.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Media Viewer
 
@@ -10267,9 +10342,9 @@ Available at /components/loader/playground.
 
 - Status: available
 - Route: /components/media-viewer
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: kuiMediaViewer from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/media-viewer.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/media-viewer.md
 
 ## Install
 
@@ -10676,8 +10751,8 @@ Available at /components/media-viewer/playground.
 
 <!-- route: /components/menu -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/menu.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/menu.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/menu.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Menu
 
@@ -10685,9 +10760,9 @@ Available at /components/media-viewer/playground.
 
 - Status: available
 - Route: /components/menu
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiMenu from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/menu.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/menu.md
 
 ## Install
 
@@ -10866,8 +10941,8 @@ Available at /components/menu/playground.
 
 <!-- route: /components/number-input -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/number-input.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/number-input.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/number-input.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Number Input
 
@@ -10875,9 +10950,9 @@ Available at /components/menu/playground.
 
 - Status: available
 - Route: /components/number-input
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiNumberInput from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/number-input.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/number-input.md
 
 ## Install
 
@@ -11147,8 +11222,8 @@ Available at /components/number-input/playground.
 
 <!-- route: /components/otp-input -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/otp-input.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/otp-input.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/otp-input.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # OTP Input
 
@@ -11156,9 +11231,9 @@ Available at /components/number-input/playground.
 
 - Status: available
 - Route: /components/otp-input
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiOtpInput from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/otp-input.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/otp-input.md
 
 ## Install
 
@@ -11391,8 +11466,8 @@ Available at /components/otp-input/playground.
 
 <!-- route: /components/pagination -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/pagination.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/pagination.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/pagination.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Pagination
 
@@ -11400,9 +11475,9 @@ Available at /components/otp-input/playground.
 
 - Status: available
 - Route: /components/pagination
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiPagination from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/pagination.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/pagination.md
 
 ## Install
 
@@ -11712,8 +11787,8 @@ Available at /components/pagination/playground.
 
 <!-- route: /components/popover -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/popover.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/popover.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/popover.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Popover
 
@@ -11721,9 +11796,9 @@ Available at /components/pagination/playground.
 
 - Status: available
 - Route: /components/popover
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiPopover from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/popover.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/popover.md
 
 ## Install
 
@@ -11917,8 +11992,8 @@ Available at /components/popover/playground.
 
 <!-- route: /components/progress -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/progress.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/progress.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/progress.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Progress
 
@@ -11926,9 +12001,9 @@ Available at /components/popover/playground.
 
 - Status: available
 - Route: /components/progress
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiProgress from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/progress.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/progress.md
 
 ## Install
 
@@ -12125,8 +12200,8 @@ Available at /components/progress/playground.
 
 <!-- route: /components/radio -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/radio.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/radio.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/radio.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Radio
 
@@ -12134,9 +12209,9 @@ Available at /components/progress/playground.
 
 - Status: available
 - Route: /components/radio
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiRadio from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/radio.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/radio.md
 
 ## Install
 
@@ -12433,8 +12508,8 @@ Available at /components/radio/playground.
 
 <!-- route: /components/scatter-chart -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/scatter-chart.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/chart.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/chart.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Scatter Chart
 
@@ -12442,9 +12517,9 @@ Available at /components/radio/playground.
 
 - Status: available
 - Route: /components/scatter-chart
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiScatterChart from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/chart.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/chart.md
 
 ## Install
 
@@ -12690,8 +12765,8 @@ Available at /components/scatter-chart/playground.
 
 <!-- route: /components/scrollbar -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/scrollbar.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/scrollbar.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/scrollbar.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Scrollbar
 
@@ -12699,9 +12774,9 @@ Available at /components/scatter-chart/playground.
 
 - Status: available
 - Route: /components/scrollbar
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: .kui-scroll from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/scrollbar.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/scrollbar.md
 
 ## Install
 
@@ -12811,8 +12886,8 @@ No playground for this component.
 
 <!-- route: /components/segmented -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/segmented.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/segmented.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/segmented.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Segmented
 
@@ -12820,9 +12895,9 @@ No playground for this component.
 
 - Status: available
 - Route: /components/segmented
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiSegmented from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/segmented.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/segmented.md
 
 ## Install
 
@@ -12947,8 +13022,8 @@ Available at /components/segmented/playground.
 
 <!-- route: /components/select -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/select.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/select.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/select.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Select
 
@@ -12956,9 +13031,9 @@ Available at /components/segmented/playground.
 
 - Status: available
 - Route: /components/select
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiSelect from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/select.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/select.md
 
 ## Install
 
@@ -13258,8 +13333,8 @@ Available at /components/select/playground.
 
 <!-- route: /components/separator -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/separator.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/separator.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/separator.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Separator
 
@@ -13267,9 +13342,9 @@ Available at /components/select/playground.
 
 - Status: available
 - Route: /components/separator
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiSeparator from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/separator.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/separator.md
 
 ## Install
 
@@ -13489,8 +13564,8 @@ Available at /components/separator/playground.
 
 <!-- route: /components/skeleton -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/skeleton.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/skeleton.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/skeleton.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Skeleton
 
@@ -13498,9 +13573,9 @@ Available at /components/separator/playground.
 
 - Status: available
 - Route: /components/skeleton
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiSkeleton from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/skeleton.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/skeleton.md
 
 ## Install
 
@@ -13749,8 +13824,8 @@ Available at /components/skeleton/playground.
 
 <!-- route: /components/slider -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/slider.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/slider.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/slider.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Slider
 
@@ -13758,9 +13833,9 @@ Available at /components/skeleton/playground.
 
 - Status: available
 - Route: /components/slider
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiSlider from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/slider.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/slider.md
 
 ## Install
 
@@ -14023,8 +14098,8 @@ Available at /components/slider/playground.
 
 <!-- route: /components/splitter -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/splitter.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/splitter.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/splitter.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Splitter
 
@@ -14032,9 +14107,9 @@ Available at /components/slider/playground.
 
 - Status: available
 - Route: /components/splitter
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiSplitter from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/splitter.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/splitter.md
 
 ## Install
 
@@ -14303,8 +14378,8 @@ Available at /components/splitter/playground.
 
 <!-- route: /components/stepper -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/stepper.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/stepper.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/stepper.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Stepper
 
@@ -14312,9 +14387,9 @@ Available at /components/splitter/playground.
 
 - Status: available
 - Route: /components/stepper
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiStepper from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/stepper.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/stepper.md
 
 ## Install
 
@@ -14448,8 +14523,8 @@ Available at /components/stepper/playground.
 
 <!-- route: /components/switch -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/switch.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/switch.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/switch.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Switch
 
@@ -14457,9 +14532,9 @@ Available at /components/stepper/playground.
 
 - Status: available
 - Route: /components/switch
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiSwitch from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/switch.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/switch.md
 
 ## Install
 
@@ -14611,8 +14686,8 @@ Available at /components/switch/playground.
 
 <!-- route: /components/table -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/table.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/table.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/table.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Table
 
@@ -14620,9 +14695,9 @@ Available at /components/switch/playground.
 
 - Status: available
 - Route: /components/table
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiTable from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/table.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/table.md
 
 ## Install
 
@@ -15075,8 +15150,8 @@ Available at /components/table/playground.
 
 <!-- route: /components/tabs -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/tabs.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/tabs.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/tabs.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Tabs
 
@@ -15084,9 +15159,9 @@ Available at /components/table/playground.
 
 - Status: available
 - Route: /components/tabs
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiTabs from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/tabs.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/tabs.md
 
 ## Install
 
@@ -15383,8 +15458,8 @@ Available at /components/tabs/playground.
 
 <!-- route: /components/textarea -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/textarea.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/textarea.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/textarea.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Textarea
 
@@ -15392,9 +15467,9 @@ Available at /components/tabs/playground.
 
 - Status: available
 - Route: /components/textarea
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiTextarea from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/textarea.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/textarea.md
 
 ## Install
 
@@ -15574,8 +15649,8 @@ Available at /components/textarea/playground.
 
 <!-- route: /components/time-picker -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/time-picker.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/time-picker.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/time-picker.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Time Picker
 
@@ -15583,9 +15658,9 @@ Available at /components/textarea/playground.
 
 - Status: available
 - Route: /components/time-picker
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiTimePicker from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/time-picker.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/time-picker.md
 
 ## Install
 
@@ -15888,8 +15963,8 @@ Available at /components/time-picker/playground.
 
 <!-- route: /components/toast -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/toast.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/toast.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/toast.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Toast
 
@@ -15897,9 +15972,9 @@ Available at /components/time-picker/playground.
 
 - Status: available
 - Route: /components/toast
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiToast from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/toast.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/toast.md
 
 ## Install
 
@@ -16177,8 +16252,8 @@ Available at /components/toast/playground.
 
 <!-- route: /components/tooltip -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/tooltip.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/tooltip.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/tooltip.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Tooltip
 
@@ -16186,9 +16261,9 @@ Available at /components/toast/playground.
 
 - Status: available
 - Route: /components/tooltip
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiTooltip from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/tooltip.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/tooltip.md
 
 ## Install
 
@@ -16318,8 +16393,8 @@ Available at /components/tooltip/playground.
 
 <!-- route: /components/tree -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/tree.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/tree.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/tree.md -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Tree
 
@@ -16327,9 +16402,9 @@ Available at /components/tooltip/playground.
 
 - Status: available
 - Route: /components/tree
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiTree from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/tree.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/tree.md
 
 ## Install
 
@@ -16460,7 +16535,7 @@ Available at /components/tree/playground.
 
 <!-- route: /resources/ai-support -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/resources/ai-support.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # AI Support
 
@@ -16468,7 +16543,7 @@ Available at /components/tree/playground.
 
 - Status: available
 - Route: /resources/ai-support
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 
 ## Content
 
@@ -16517,7 +16592,7 @@ The MCP package is generated from this docs site's installed @kikita-labs/ui ver
 
 <!-- route: /resources/smoke -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/resources/smoke.md -->
-<!-- package: @kikita-labs/ui@2.0.0 -->
+<!-- package: @kikita-labs/ui@2.1.0 -->
 
 # Package Smoke
 
@@ -16525,7 +16600,7 @@ The MCP package is generated from this docs site's installed @kikita-labs/ui ver
 
 - Status: available
 - Route: /resources/smoke
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 
 ## Content
 

@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/scatter-chart
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiScatterChart from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/chart.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/chart.md
 
 ## Install
 

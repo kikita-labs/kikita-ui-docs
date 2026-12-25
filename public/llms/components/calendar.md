@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/calendar
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiCalendar from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/calendar.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/calendar.md
 
 ## Install
 
@@ -34,6 +34,36 @@ which is the recommended way to pair the two.
 <kui-calendar [disabledDates]="[holiday1, holiday2]" [(value)]="selectedDate" />
 <kui-calendar [disabledDates]="isWeekend" [(value)]="selectedDate" />
 ```
+
+### Per-Date Classes
+
+`dayClass` adds CSS classes to single days, for example to mark holidays or shortened working days.
+
+```ts
+import { type KuiCalendarDayClass } from '@kikita-labs/ui';
+
+protected readonly dayClass: KuiCalendarDayClass = (date) =>
+  this.isHoliday(date) ? 'app-day--holiday' : '';
+```
+
+```html
+<kui-calendar [dayClass]="dayClass" [(value)]="selectedDate" />
+```
+
+```css
+/* A global stylesheet: component-scoped styles do not reach the day buttons. */
+.app-day--holiday:not(.kui-calendar-day--selected) .kui-calendar-day-inner {
+  background: var(--kui-color-danger-soft-bg);
+  color: var(--kui-color-danger-soft-text);
+}
+```
+
+The function is called with every rendered date, including the muted days of the neighbouring
+months, and returns the class names separated by spaces or an empty string. Signals read inside it
+are tracked, so the grid updates when they change. Unlayered application styles win over the
+calendar's own `kui.components` layer, so exclude the states you want to keep, as
+`:not(.kui-calendar-day--selected)` does above. A class is not announced by assistive technology:
+do not let colour be the only way to learn what a date means.
 
 ### Footer
 
@@ -223,6 +253,50 @@ export class CalendarStatesExample {
 }
 ```
 
+### calendar-day-class-example
+
+#### calendar-day-class-example.html
+
+```html
+<kui-calendar [dayClass]="dayClass" [(value)]="selectedDate" [(viewDate)]="viewDate" />
+```
+
+#### calendar-day-class-example.ts
+
+```ts
+import { Component, signal, ViewEncapsulation } from '@angular/core';
+
+import { KuiCalendar, type KuiCalendarDayClass } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-calendar-day-class-example',
+  imports: [KuiCalendar],
+  templateUrl: './calendar-day-class-example.html',
+  styleUrl: './calendar-day-class-example.scss',
+  // The day buttons belong to kui-calendar, so component-scoped styles would not reach them.
+  encapsulation: ViewEncapsulation.None,
+})
+export class CalendarDayClassExample {
+  protected readonly selectedDate = signal<Date | null>(null);
+  protected readonly viewDate = signal(new Date(2026, 6, 1));
+  private readonly holidays = new Set([10, 24]);
+
+  protected readonly dayClass: KuiCalendarDayClass = (date) =>
+    date.getMonth() === 6 && this.holidays.has(date.getDate())
+      ? 'calendar-day-class-example__holiday'
+      : '';
+}
+```
+
+#### calendar-day-class-example.scss
+
+```scss
+.calendar-day-class-example__holiday:not(.kui-calendar-day--selected) .kui-calendar-day-inner {
+  background: var(--kui-color-danger-soft-bg);
+  color: var(--kui-color-danger-soft-text);
+}
+```
+
 ### calendar-locale-example
 
 #### calendar-locale-example.html
@@ -287,6 +361,7 @@ export class CalendarLocaleExample {
 | showFooter | boolean | false | Shows the built-in value summary and Today shortcut. |
 | [(minDate)] / [(maxDate)] | Date \| undefined | undefined | Inclusive lower and upper bounds for selectable days. Models, so a paired input[kuiDatePicker] can wire them from its own bounds. |
 | disabledDates | Date[] \| ((date: Date) => boolean) \| undefined | undefined | Individual disabled dates or a predicate evaluated for each rendered date. |
+| dayClass | KuiCalendarDayClass \| undefined | undefined | Function (date: Date) => string that returns extra CSS classes for a day button. Available since 2.1.0. |
 | locale | string \| undefined | KUI_LOCALE | BCP 47 locale override for month names, weekday names, the heading, week start and weekend. It wins over the locale of the nearest KuiI18n level. |
 | showPrevNav / showNextNav | boolean | true | Hide one header navigation control for linked multi-calendar layouts. |
 | [kuiCalendarHeader] / [kuiCalendarFooter] | projected content | - | Replace the default header or footer with consumer-owned content. |

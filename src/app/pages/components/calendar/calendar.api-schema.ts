@@ -60,6 +60,13 @@ export const CALENDAR_API_ROWS: readonly ApiTableRow[] = [
     description: 'Individual disabled dates or a predicate evaluated for each rendered date.',
   },
   {
+    name: 'dayClass',
+    type: 'KuiCalendarDayClass | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Function (date: Date) => string that returns extra CSS classes for a day button. Available since 2.1.0.',
+  },
+  {
     name: 'locale',
     type: 'string | undefined',
     defaultValue: 'KUI_LOCALE',

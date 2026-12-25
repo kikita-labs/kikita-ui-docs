@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/tree
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiTree from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/tree.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/tree.md
 
 ## Install
 

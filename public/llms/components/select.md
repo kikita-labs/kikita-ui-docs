@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/select
-- Package: @kikita-labs/ui@2.0.0
+- Package: @kikita-labs/ui@2.1.0
 - Import: KuiSelect from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.0.0/docs/select.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/select.md
 
 ## Install
 
