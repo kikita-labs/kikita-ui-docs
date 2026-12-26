@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/icon-button
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiIconButton from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/icon-button.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/icon-button.md
 
 ## Install
 
@@ -235,10 +235,10 @@ export class IconButtonIconExample {}
 | shape | 'solid' \| 'soft' \| 'outline' \| 'ghost' | 'ghost' | Surface treatment. Defaults to ghost. Combines freely with appearance. |
 | appearance | 'primary' \| 'danger' \| 'success' \| 'warning' \| null | null | Semantic color intent. Without an explicit value, solid/soft use primary colors and outline/ghost use neutral defaults. |
 | size | 'xs' \| 'sm' \| 'md' \| 'lg' | 'md' | Square control size mapped to Kikita control height tokens (matches kui-input height at md). |
-| disabled | boolean | false | Disables native button behavior. Anchor icon buttons receive aria-disabled and leave tab order. |
+| disabled | boolean | false | Disables native button behavior. Anchor icon buttons receive aria-disabled, leave the tab order and do not run (click) handlers. |
 | loading | boolean | false | Replaces the icon (and any projected content) with a centered kui-loader spinner, sets aria-busy, and behaves like disabled. |
-| icon | KuiIconName \| undefined | undefined | Renders a kui-icon resolved by name as the button content, prepended before any other projected content, without hand-projecting kui-icon. |
-| KuiButtonOptions | interface | - | Shape of defaults.iconButton: shape, appearance and size. The old { button, iconButton } pair is KuiButtonProviderOptions and is deprecated. |
+| icon | string \| undefined | undefined | Renders a kui-icon resolved by name as the button content, prepended before any other projected content, without hand-projecting kui-icon. |
+| KuiIconButtonOptions | interface | - | Shape of defaults.iconButton: shape, appearance and size. The old { button, iconButton } pair is KuiButtonProviderOptions, deprecated and removed in 3.0. |
 
 ## Accessibility
 

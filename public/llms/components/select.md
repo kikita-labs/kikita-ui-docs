@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/select
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiSelect from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/select.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/select.md
 
 ## Install
 
@@ -147,8 +147,14 @@ export class MultipleSelectExample {
 #### object-value-select-example.html
 
 ```html
-<kui-field label="Role" hint="Object values are shown through kuiLabelFn">
-  <input kuiSelect [(value)]="role" [kuiLabelFn]="roleLabel" placeholder="Select a role..." />
+<kui-field label="Role" hint="The saved role is a separate object, matched by id">
+  <input
+    kuiSelect
+    [(value)]="role"
+    [kuiLabelFn]="roleLabel"
+    [compareWith]="isSameRole"
+    placeholder="Select a role..."
+  />
   <kui-dropdown>
     @for (role of roles; track role.id) {
       <div kuiOption [value]="role">{{ role.label }}</div>
@@ -182,9 +188,13 @@ export class ObjectValueSelectExample {
     { id: 3, label: 'Product Manager' },
   ];
 
-  protected readonly role = signal<Role | null>(this.roles[0] ?? null);
+  // Loaded separately from the options, so it is equal by id and not by reference.
+  protected readonly role = signal<Role | null>({ id: 1, label: 'Software Engineer' });
 
   protected readonly roleLabel = (role: Role): string => role.label;
+
+  protected readonly isSameRole = (option: Role, selected: Role): boolean =>
+    option.id === selected.id;
 }
 ```
 
@@ -269,21 +279,23 @@ export class CustomValueSelectExample {
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| value | T \| readonly T[] \| null | - | Selected value. In multiple mode this is an array. |
-| disabled | boolean | - | Disables the native input and prevents opening the dropdown. |
-| readonly | boolean | - | Prevents opening the dropdown while keeping the field visually enabled. |
-| invalid | boolean | - | Validation state set by Signal Forms or direct input binding. |
-| errors | ValidationError[] | - | Validation errors consumed by kui-field for automatic error text. |
-| touched | boolean | - | Touched state set by Signal Forms. |
-| id | string | - | Explicit id override. Inside kui-field, the field id is used when omitted. |
-| multiple | boolean | - | Enables array values and keeps the dropdown open on option selection. |
-| maxVisibleChips | number \| undefined | - | Maximum selected chips shown before collapsed +N overflow. Falls back to defaults.select.maxVisibleChips, then 3. |
-| multipleDisplay | 'chips' \| 'text' | - | Renders multiple selections as field chips or plain joined text. |
-| multipleTextFn | (items: readonly T[]) => string | - | Formats native input text when multipleDisplay is text. |
-| kuiLabelFn | (item: T) => string | - | Maps selected object values to display text. |
-| placeholder | string | - | Placeholder on the readonly input. |
-| clearable | boolean \| undefined | - | Shows a clear button when a value is selected. Resolved as local input, defaults.select.clearable, defaults.field.clearable, then false. |
-| touch | output | - | Emitted after an opened dropdown closes for Signal Forms support. |
+| value | T \| readonly T[] \| null | null | Selected value. In multiple mode this is an array. |
+| disabled | boolean | false | Disables the native input and prevents opening the dropdown. |
+| readonly | boolean | false | Prevents opening the dropdown while keeping the field visually enabled. |
+| invalid | boolean | false | Validation state set by Signal Forms or direct input binding. |
+| errors | readonly ValidationError[] | [] | Validation errors consumed by kui-field for automatic error text. |
+| touched | boolean | false | Touched state set by Signal Forms. |
+| id | string \| undefined | undefined | Explicit id override. Inside kui-field, the field id is used when omitted. |
+| multiple | boolean | false | Enables array values and keeps the dropdown open on option selection. |
+| maxVisibleChips | number \| undefined | undefined | Maximum selected chips shown before collapsed +N overflow. Falls back to defaults.select.maxVisibleChips, then 3. |
+| multipleDisplay | 'chips' \| 'text' \| undefined | undefined | Renders multiple selections as field chips or plain joined text. Falls back to defaults.select.multipleDisplay, then chips. |
+| multipleTextFn | (items: readonly T[]) => string | undefined | Formats native input text when multipleDisplay is text. |
+| kuiLabelFn | (item: T) => string | undefined | Maps selected object values to display text. |
+| compareWith | (option: T, selected: T) => boolean | === | Tells whether an option value and a selected value are the same. Use it for objects that are loaded separately, for example (a, b) => a.id === b.id. |
+| placeholder | string | '' | Placeholder on the readonly input. |
+| messages | Partial<KuiSelectMessages> \| undefined | undefined | Per-instance text overrides (openOptions, closeOptions, removeItem). They win over scoped and root messages. |
+| clearable | boolean \| undefined | undefined | Shows a clear button when a value is selected. Resolved as local input, defaults.select.clearable, defaults.field.clearable, then false. |
+| touch | output: void | - | Emitted when the dropdown closes or focus leaves the control; marks the control touched for Signal Forms. |
 | ng-template[kuiSelectValue] | context: { $implicit: T; label: string; remove: () => void } | - | Replaces the default chip for each visible selected item in multiple mode. Call remove from a native button to make the item removable. |
 | KuiSelectOptions | interface | - | Shape of defaults.select: clearable, multipleDisplay, maxVisibleChips, chevronIcon and clearIcon. |
 
@@ -293,7 +305,9 @@ export class CustomValueSelectExample {
 - The dropdown panel uses `role="listbox"`.
 - Each `kuiOption` uses `role="option"`, `aria-selected`, and `aria-disabled`.
 - The clear button is a native button with `aria-label="Clear"`.
-- Multiple selected values render removable chip buttons inside the field.
+- Multiple selected values render as chips with a remove button inside the field. A disabled or
+  read-only select has no remove buttons.
+- The listbox of a multiple select has `aria-multiselectable="true"`.
 - Custom selected value templates receive `item`, `label`, and `remove` context values.
 - `maxVisibleChips` is count-based. It does not currently auto-measure field width.
 - Use `kui-field` for label, hint, error, `aria-describedby`, and `aria-invalid` wiring.

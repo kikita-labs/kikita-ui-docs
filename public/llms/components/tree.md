@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/tree
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiTree from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/tree.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/tree.md
 
 ## Install
 
@@ -113,11 +113,15 @@ export class BasicTreeExample {
 | ariaLabel | string \| undefined | undefined | Accessible name for the role="tree" container. Falls back to the tree.label message (Tree). |
 | mobile | boolean | false | Increases toggle hit targets to support touch layouts. |
 | [(value)] | string \| null | null | Controlled selected node id in display mode. |
-| [(selected)] | string \| null | null | Deprecated alias for value, kept in sync with it. Use value instead; planned for removal in the next major version. |
+| [(selected)] | string \| null | null | Deprecated alias for value, kept in sync with it. Use value instead; planned for removal in 3.0. |
 | [(checkedIds)] | string[] | [] | Controlled checked node ids in checkable mode. |
 | [(expandedIds)] | string[] | [] | Controlled expanded node ids. |
-| loadChildren | (node: KuiTreeNode) => Promise<readonly KuiTreeNode[]> | - | Lazy child loader called once for nodes marked lazy. |
+| loadChildren | (node: KuiTreeNode) => Promise<readonly KuiTreeNode[]> | - | Lazy child loader called the first time a node marked lazy is expanded. The result is cached until resetChildren(). When the promise is rejected the node stays collapsed, and expanding it again retries. |
+| (loadError) | KuiTreeLoadError | - | Emits { node, error } when loadChildren is rejected. |
+| resetChildren(id?) | (id?: string) => void | - | Forgets the children loadChildren returned for a node and collapses it, so the next expand loads them again. Without an id every loaded node is reset. Call it on the component, for example through a template reference. |
 | KuiTreeNode.icon | 'folder' \| 'file' | - | Optional built-in glyph. Custom icon templates are not implemented. |
+| KuiTreeNode.disabled | boolean | false | The node cannot be expanded, collapsed, selected or checked. It stays reachable by keyboard navigation. |
+| KuiTreeNode.lazy | boolean | false | Marks the children of the node as loaded on demand through loadChildren. |
 | KuiTreeOptions | interface | - | Shape of defaults.tree: size, mode and disclosureIcon. |
 
 ## Accessibility

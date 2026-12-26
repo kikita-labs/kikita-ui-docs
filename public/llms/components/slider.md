@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/slider
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiSlider from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/slider.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/slider.md
 
 ## Install
 
@@ -51,7 +51,7 @@ Rendered at /components/slider:
 ```html
 <div class="basic-slider-example">
   <kui-field label="Volume" hint="Use arrow keys, Home, and End.">
-    <input type="range" kuiSlider min="0" max="100" value="60" />
+    <input type="range" kuiSlider min="0" max="100" [(value)]="volume" />
   </kui-field>
 
   <input
@@ -72,7 +72,7 @@ Rendered at /components/slider:
 #### basic-slider-example.ts
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 import { KuiField, KuiSlider } from '@kikita-labs/ui';
 
@@ -82,7 +82,9 @@ import { KuiField, KuiSlider } from '@kikita-labs/ui';
   templateUrl: './basic-slider-example.html',
   styleUrl: './basic-slider-example.scss',
 })
-export class BasicSliderExample {}
+export class BasicSliderExample {
+  protected readonly volume = signal(60);
+}
 ```
 
 #### basic-slider-example.scss
@@ -204,6 +206,7 @@ export class SliderFieldExample {
       value="1"
       minLabel="0.5x"
       maxLabel="2x"
+      [formatValue]="asSpeed"
     />
   </kui-field>
 
@@ -226,7 +229,9 @@ import { KuiField, KuiSlider } from '@kikita-labs/ui';
   templateUrl: './slider-range-example.html',
   styleUrl: './slider-range-example.scss',
 })
-export class SliderRangeExample {}
+export class SliderRangeExample {
+  protected readonly asSpeed = (value: number): string => `${value}x`;
+}
 ```
 
 #### slider-range-example.scss
@@ -245,15 +250,17 @@ export class SliderRangeExample {}
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | kuiSlider | directive | - | Selector input[type=range][kuiSlider]. Applies Kikita UI slider styling and behavior to a native range input. |
-| color | 'primary' \| 'success' \| 'danger' \| 'neutral' \| undefined | undefined | Semantic color applied to the generated slider fill and thumb. |
-| size | 'sm' \| 'md' \| 'lg' \| undefined | undefined | Visual size of the generated slider control. |
+| color | 'primary' \| 'success' \| 'danger' \| 'neutral' \| undefined | undefined | Semantic color applied to the generated slider fill and thumb. Falls back to defaults.slider.color, then primary. |
+| size | 'sm' \| 'md' \| 'lg' \| undefined | undefined | Visual size of the generated slider control. Falls back to defaults.slider.size, then the global defaults.size when the slider supports it, then md. |
 | minLabel | string | '' | Optional label rendered below the minimum side of the track. |
 | maxLabel | string | '' | Optional label rendered below the maximum side of the track. |
-| disabled | boolean | false | Mirrors disabled styling on the generated slider wrapper. |
+| formatValue | ((value: number) => string) \| undefined | undefined | Text of a value for the tooltip and aria-valuetext, for example with a unit or a currency. Without it the tooltip shows the plain number. |
+| disabled | boolean | false | Disables the native input and mirrors the state on the generated slider wrapper. |
 | invalid | boolean | false | Applies invalid styling outside a kui-field error state. |
 | id | string \| undefined | - | Explicit native input id. Falls back to the parent kui-field control id. |
+| [(value)] / (valueChange) | number | - | The native value property plus an output that emits the number the user sets. Use it with a signal; with [formField] or [(ngModel)] the form owns the value. |
 | min / max / step / value | native attributes | - | Native range input attributes. kuiSlider reads them directly; use them (or Signal Forms min/max validators) instead of a directive input. |
-| kuiTooltip | string | - | When set to a non-empty string on the same host, the static tooltip text wins over the default value tooltip. Otherwise kuiSlider shows the current numeric value in a tooltip on hover. |
+| kuiTooltip | string | - | When set to a non-empty string on the same host, the static tooltip text wins over the default value tooltip. Otherwise kuiSlider shows the current value on hover, on keyboard focus and while adjusting with the keyboard. |
 | [formField] | FieldTree<number> (from @angular/forms/signals) | - | Angular Signal Forms binding. Owns native value, disabled, and validation state; kuiSlider keeps the generated track and thumb visuals in sync. Do not add native min/max alongside formField; use the min(...) and max(...) schema validators instead. |
 | KuiSliderOptions | interface | - | Shape of defaults.slider: size and color. |
 

@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/file-upload
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiFileUpload from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/file-upload.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/file-upload.md
 
 ## Install
 
@@ -113,14 +113,16 @@ export class BasicFileUploadExample {
 | --- | --- | --- | --- |
 | variant | 'dropzone' \| 'compact' | 'dropzone' | Renders the full drag-and-drop zone or a compact attach button. |
 | mode | 'single' \| 'multiple' | 'multiple' | Controls whether a new selection replaces or appends to the file list. |
-| accept | readonly string[] | undefined | Allowed MIME types. Omit it to accept any file type. |
-| acceptLabel | string | undefined | Human-readable format and limit hint shown near the picker. |
-| maxSize | number | undefined | Maximum file size in bytes. |
-| maxCount | number | undefined | Maximum number of files in multiple mode. |
-| size | 'sm' \| 'md' \| 'lg' | 'md' | Controls row height, thumbnail scale, and trigger density. |
+| accept | readonly string[] \| undefined | undefined | Allowed files by the rules of the native accept attribute: MIME types (image/png), wildcards (image/*) and extensions (.pdf). Omit it to accept any file type. |
+| acceptLabel | string \| undefined | undefined | Human-readable format and limit hint shown near the picker. |
+| maxSize | number \| undefined | undefined | Maximum file size in bytes. |
+| maxCount | number \| undefined | undefined | Maximum number of files in multiple mode. |
+| size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Controls row height, thumbnail scale, and trigger density; only sm, md and lg have their own styling. Falls back to defaults.fileUpload.size, then the global defaults.size, then md. |
 | disabled | boolean | false | Stops drag, click, and keyboard file-picking interactions. |
 | [(files)] | readonly KuiUploadFile[] | [] | Controlled file list. Consumers own upload status and progress after picking. |
 | (retry) | KuiUploadFile | - | Emits when an errored item retry action is activated. |
+| (rejected) | readonly KuiFileRejection[] | - | Emits the files of one pick or drop that broke accept, maxSize or maxCount. |
+| KuiFileRejection.reason | 'type' \| 'size' \| 'count' | - | The limit the native file of the entry broke. type and size files stay in the list as errors; count files (over maxCount, or more than one in single mode) are not added. |
 | KuiUploadFile.status | 'pending' \| 'uploading' \| 'success' \| 'error' | - | Per-file state written by the component initially and then by the consumer. |
 | messages | Partial<KuiFileUploadMessages> \| undefined | undefined | Per-instance text overrides: prompt, buttons, statuses and errors. Sizes and percentages are formatted with the locale (2.5 MB, 340 kB). They win over scoped and root messages. |
 | KuiUploadFile.errorKind | 'type' \| 'size' | - | Set by the component when client-side validation rejects a file; the displayed text then follows the active messages. Omit it for errors you set yourself. |
@@ -132,7 +134,8 @@ The visible dropzone/button controls a visually hidden native
 `<input type="file">` — drag-and-drop is never the only way to select a
 file. The native input is `aria-hidden` and out of the tab order; the dropzone
 (or the compact "Attach file" button) is the control. The dropzone is
-`role="button"` with an `aria-label` that includes `acceptLabel` when set. The
+`role="button"` with an `aria-label` made of the `dropzoneLabel` message, the visible prompt and
+`acceptLabel` when set, so voice control finds it by the text on screen. The
 small "Choose file" label inside it is presentational (`aria-hidden`), not a
 second button, so a click on it reaches the dropzone and no interactive control
 is nested inside another. Upload progress reuses `kui-progress`
@@ -141,6 +144,9 @@ is nested inside another. Upload progress reuses `kui-progress`
 `aria-live="polite"` so additions/removals are announced, and the
 `maxCount` form error is its own `aria-live="polite"` region. The remove
 button has `aria-label="Remove {name}"`.
+
+Inside `kui-field` the component is a `role="group"` named by the field label, and the dropzone or
+button is described by the hint and error.
 
 The errored-item Retry control is a native `button[kuiLink]` with caption
 typography and an always-visible underline. It remains an action: it has

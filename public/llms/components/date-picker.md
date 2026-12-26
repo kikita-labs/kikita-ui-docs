@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/date-picker
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiDatePicker from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/date-picker.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/date-picker.md
 
 ## Install
 
@@ -172,14 +172,14 @@ export class DatePickerFormatExample {
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | input[kuiDatePicker] | Directive | - | Turns a native text input into a masked date picker trigger. |
-| [(value)] | Date \| null | null | Selected date. Bind the same signal to the paired calendar. |
-| [(viewDate)] | Date | current month | Visible calendar month. Bind on both input and calendar for live month sync. |
-| minDate / maxDate | Date \| undefined | undefined | Inclusive bounds for typed values and linked calendar cells. |
-| clearable | boolean \| undefined | field option | Shows a clear action when the input has a value. |
+| [(value)] | Date \| null | null | Selected date. A sibling kui-calendar in the same field is wired automatically. Empty text sets null; unreadable text keeps the last valid date. |
+| [(viewDate)] | Date | current month | Visible calendar month. Follows the month of value until another month is chosen, and defaults to the current month. A sibling kui-calendar in the same field is wired both ways. |
+| minDate / maxDate | Date \| undefined | undefined | Inclusive bounds for typed values and linked calendar cells. A bound that is not set here is left to the calendar. |
+| clearable | boolean \| undefined | undefined | Shows a clear action when the input has a value. Falls back to defaults.datePicker.clearable, then defaults.field.clearable, then true. |
 | disabled | boolean | false | Disables the input and prevents opening the dropdown. |
 | readonly | boolean | false | Keeps the value readable while preventing popover opening. |
 | invalid | boolean | false | Reflects validation state from Signal Forms or direct binding. |
-| errors / touched / touch | Signal Forms control contract | - | Integrates with Angular Signal Forms validation and touched state. |
+| errors / touched / touch | Signal Forms control contract | - | Integrates with Angular Signal Forms validation and touched state. touch is emitted when the popover closes or focus leaves the control. |
 | placeholder | string \| undefined | locale layout | Native input placeholder. Defaults to the day, month and year placeholder messages in the order and separators of the locale (mm/dd/yyyy, dd.mm.yyyy). |
 | id | string \| undefined | field control id | Input id. Falls back to the parent kui-field control id when present. |
 | kui-dropdown panelRole | 'dialog' \| 'listbox' \| 'grid' \| null | 'listbox' | Use dialog for the calendar popover because the panel is not a listbox. |

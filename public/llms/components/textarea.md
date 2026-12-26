@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/textarea
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiTextarea from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/textarea.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/textarea.md
 
 ## Install
 
@@ -169,7 +169,7 @@ export class TextareaSizeExample {}
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Textarea height and spacing size, mapped to Kikita UI control tokens. Resolved from defaults.textarea.size, then the parent field, then the global defaults.size, then md. |
+| size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Textarea height and spacing. Without it: the size set on the parent kui-field, then defaults.textarea.size, then the size the field resolves from its own defaults, then the global defaults.size, then md. |
 | invalid | boolean | false | Marks the textarea invalid outside a kui-field error state. With [formField] the Field state wins. |
 | id | string \| undefined | undefined | Explicit id override. Inside kui-field, the field id is used when omitted. |
 | KuiTextareaOptions | interface | - | Shape of defaults.textarea: size. |

@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/bar-chart
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiBarChart from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/chart.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/chart.md
 
 ## Install
 
@@ -240,6 +240,68 @@ export class BarPatternsChartExample {
 }
 ```
 
+### bar-point-click-chart-example
+
+#### bar-point-click-chart-example.html
+
+```html
+<div class="chart-example chart-example--stack">
+  <kui-bar-chart
+    ariaLabel="MRR by plan"
+    [series]="series"
+    [categories]="categories"
+    (pointClick)="chosen.set($event)"
+  />
+  <p role="status">
+    @if (chosen(); as point) {
+      {{ point.categoryLabel }}: {{ point.value }}
+    } @else {
+      Choose a bar to see its plan.
+    }
+  </p>
+</div>
+```
+
+#### bar-point-click-chart-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import {
+  KuiBarChart,
+  type KuiChartCartesianSeries,
+  type KuiChartPointClick,
+} from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-bar-point-click-chart-example',
+  imports: [KuiBarChart],
+  templateUrl: './bar-point-click-chart-example.html',
+  styleUrl: './bar-point-click-chart-example.scss',
+})
+export class BarPointClickChartExample {
+  protected readonly series: readonly KuiChartCartesianSeries[] = [
+    { id: 'mrr', name: 'MRR', data: [1200, 4200, 9800, 15600] },
+  ];
+  protected readonly categories = ['Free', 'Pro', 'Business', 'Enterprise'];
+  protected readonly chosen = signal<KuiChartPointClick | null>(null);
+}
+```
+
+#### bar-point-click-chart-example.scss
+
+```scss
+.chart-example {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.chart-example--stack {
+  display: grid;
+  gap: var(--kui-space-6, 24px);
+}
+```
+
 ### bar-states-chart-example
 
 #### bar-states-chart-example.html
@@ -301,6 +363,9 @@ export class BarStatesChartExample {
 | orientation | 'vertical' \| 'horizontal' | 'vertical' | Flips the on-screen bar direction only; axes.x and axes.y stay semantic. |
 | stacked | boolean | false | Stacks the series within each category. Only meaningful with more than one series; positive and negative values stack separately. Hiding a series recomputes the domain. |
 | patterns | boolean | false | Fills each series with one of eight hatch patterns (colour independence). |
+| tableToggle | boolean \| undefined | undefined | Shows the button that switches to the data table. Falls back to the chart defaults key, then true. The table is the text alternative of the graphic, so hide the button only when the page offers the same data as text elsewhere. |
+| (pointClick) | KuiChartPointClick | - | Emits the clicked or tapped bar, or the focused one on Enter or Space. A click on the empty plot emits nothing. While something listens, each bar is a button for assistive technology instead of a graphic. |
+| KuiChartPointClick | interface | - | The KuiChartPoint that the tooltip formatter gets, plus seriesId (the id of the series, or its name when it has none) and index, the position of the category in the data given to the chart. |
 
 ## Accessibility
 
@@ -308,7 +373,8 @@ export class BarStatesChartExample {
   (`aria-roledescription`). The wrapper has no role, and axis text, gridlines and decorative shapes
   are `aria-hidden`.
 - Each point/bar/slice is `role="graphics-symbol img"` with its own `aria-label` (the same text as
-  the tooltip) -- an indivisible graphical unit, per the WAI-ARIA Graphics Module.
+  the tooltip) -- an indivisible graphical unit, per the WAI-ARIA Graphics Module. It is a `button` while
+  `pointClick` is listened to.
 - Roving tabindex across points/bars/slices (see Keyboard). The inline legend is a named group of
   native `<button aria-pressed>` items at least 24px high.
 - The tooltip shown on hover is the same one shown on keyboard focus (one shared overlay, retargeted

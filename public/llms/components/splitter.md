@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/splitter
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiSplitter from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/splitter.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/splitter.md
 
 ## Install
 
@@ -226,12 +226,13 @@ export class SplitterMultipleExample {}
 | --- | --- | --- | --- |
 | kui-splitter orientation | 'horizontal' \| 'vertical' \| undefined | undefined | Pane layout direction (defaults.splitter.orientation, then horizontal). Horizontal puts the panes side by side with a vertical gutter line. |
 | kui-splitter disabled | boolean | false | Disables every gutter: aria-disabled, tabindex -1, and no drag or keyboard resize. Pane content stays interactive. |
-| (sizesChange) | readonly number[] | - | Emitted with the full sizes array, in percent, on every drag or keyboard resize. |
-| kui-splitter-pane size | number \| undefined | undefined | Initial or requested share in percent. The splitter owns the live size afterwards. Panes without a size split the remaining space evenly. |
+| kui-splitter messages | Partial<KuiSplitterMessages> \| undefined | undefined | Per-instance text overrides for the collapse button: collapsePane and expandPane. They win over scoped and root messages. |
+| (sizesChange) | readonly number[] | - | Emitted with the full sizes array, in percent, on every drag or keyboard resize, and with the restored sizes when Escape cancels a drag. |
+| kui-splitter-pane size | number \| undefined | undefined | Initial or requested share in percent. The splitter owns the live size afterwards. Panes without a size split the remaining space evenly; explicit sizes that do not add up to 100 keep their proportions and fill the container. |
 | kui-splitter-pane minSize | number \| undefined | undefined | Minimum share in percent, clamped to 0-100 (defaults.splitter.minSize, then 10). Drag and keyboard resizing clamp to it; invalid static values use 10. |
 | kui-splitter-pane collapsible | boolean | false | Adds a one-touch collapse button to the adjacent gutter. Only meaningful on the first or last pane; the flag of a middle pane is ignored. |
 | currentSize | Signal<number> | - | Live share of a pane in percent, reflecting drag and keyboard changes. |
-| collapsed | Signal<boolean> | - | True while the pane is collapsed to its minSize. |
+| collapsed | Signal<boolean> | - | True while a collapsible pane is at its minSize, also after a drag, an arrow key or Home. |
 | toggleCollapse() | () => void | - | Toggles the collapse state. A no-op when collapsible is false or the pane is in the middle. |
 | --kui-splitter-pane-bg / -pane-border / -radius | CSS custom properties | - | Container background, border and corner radius. |
 | --kui-splitter-gutter-size | CSS custom property | --kui-space-2 | Width or height of the interactive gutter strip. |

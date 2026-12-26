@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/group
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiGroup from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/group.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/group.md
 
 ## Install
 
@@ -19,9 +19,9 @@ ng add @kikita-labs/ui
 
 ```html
 <div kuiGroup collapsed>
-  <button kuiButton appearance="outline">One</button>
-  <button kuiButton appearance="outline">Two</button>
-  <button kuiIconButton appearance="outline" aria-label="More">
+  <button kuiButton shape="outline">One</button>
+  <button kuiButton shape="outline">Two</button>
+  <button kuiIconButton shape="outline" aria-label="More">
     <kui-icon name="more" />
   </button>
 </div>

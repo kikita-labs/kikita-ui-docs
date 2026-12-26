@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/drawer
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: kuiDrawer from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/drawer.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/drawer.md
 
 ## Install
 
@@ -57,6 +57,20 @@ function injectEditDrawer() {
   return kuiDrawer(EditDrawer, { side: 'right', size: 'md' });
 }
 ```
+
+### Closing From Outside
+
+The opener returns a `KuiDrawerRef`: the observable of the result that also has `close(result?)`. Use it when
+the place that opened the drawer has to close it, for example after a navigation:
+
+```ts
+const opened = this.openDetails(data);
+opened.subscribe((result) => this.apply(result));
+
+opened.close();
+```
+
+Unsubscribing only stops listening, the drawer stays open.
 
 ## Examples
 
@@ -357,7 +371,7 @@ export class SizePreviewDrawer implements KuiDrawerHost<void, void> {
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| kuiDrawer(component, config?) | (component: Type<TComponent>, config?: Omit<KuiDrawerConfig, "data">) => (data: TData) => Observable<TResult \| undefined> | - | Inject-function factory. Call once per injection context to get a typed opener bound to that component. |
+| kuiDrawer(component, config?) | (component: Type<TComponent>, config?: Omit<KuiDrawerConfig, "data">) => (data: TData) => KuiDrawerRef<TResult> | - | Inject-function factory. Call once per injection context to get a typed opener bound to that component. Each call of the opener returns a KuiDrawerRef. |
 | KuiDrawerHost<TResult, TData> | interface | - | Contract your drawer component implements. Requires a drawerContext property injected from KUI_DRAWER_CONTEXT. |
 | KUI_DRAWER_CONTEXT | InjectionToken<KuiDrawerContext<TResult, TData>> | - | Injected inside the drawer component to read data and close the drawer. |
 | drawerContext.data | TData | - | Data passed via the opener call, e.g. openDrawer(data). |
@@ -371,7 +385,10 @@ export class SizePreviewDrawer implements KuiDrawerHost<void, void> {
 | KuiDrawerConfig.closeOnBackdropClick | boolean | true | Closes the drawer on backdrop click. Disable for required actions. |
 | KuiDrawerConfig.closeOnEscape | boolean | true | Closes the drawer on Escape. Disable for required actions. |
 | KuiDrawerConfig.closable | boolean | true | Shows the .kui-drawer-close button the container renders automatically, absolutely positioned top-right of the panel. |
-| KuiDrawerRef<TResult> | class | - | Return type of kuiDrawer(component, config). Calling it with data opens the drawer and returns Observable<TResult \| undefined>. |
+| KuiDrawerConfig.panelClass | string \| string[] \| undefined | undefined | Class or classes for the overlay element around this drawer, for example to set --kui-drawer-* tokens for one drawer. Declare them in a global stylesheet: the overlay is outside your component. |
+| KuiDrawerRef<TResult> | class extends Observable<TResult \| undefined> | - | An open drawer, returned by the opener. Subscribe to it for the result: it emits once when the drawer closes, then completes. |
+| KuiDrawerRef.close(result?) | (result?: TResult) => void | - | Closes the drawer from the place that opened it, with an optional result. Does nothing when it is already closing. |
+| KuiDrawerRef.afterClosed() | () => Observable<TResult \| undefined> | - | The same result as a plain observable: emits once when the drawer closes, then completes. |
 | .kui-drawer-header / .kui-drawer-title / .kui-drawer-subtitle | CSS classes | - | Header structure classes. .kui-drawer-title is wired as aria-labelledby automatically when present. |
 | .kui-drawer-body / .kui-drawer-footer | CSS classes | - | Scrollable content region and action row classes. |
 | --kui-drawer-bg | CSS custom property | - | Panel background color. |

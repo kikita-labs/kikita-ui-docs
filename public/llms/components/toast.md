@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/toast
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiToast from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/toast.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/toast.md
 
 ## Install
 
@@ -251,8 +251,8 @@ export class ToastPositionExample {
 | title | string | - | Required headline text passed to open(). |
 | message | string \| undefined | - | Optional supporting text below the title. |
 | appearance | 'neutral' \| 'success' \| 'warning' \| 'danger' \| 'info' | 'neutral' | Visual intent. Controls the accent bar and icon color; neutral renders no icon. |
-| actionLabel | string \| undefined | - | Label for the inline action button. Clicking it emits once on KuiToastRef.action$. |
-| duration | number | 5000 | Auto-dismiss delay in ms. Ignored when persistent is true. App-wide default overridable via defaults.toast. |
+| actionLabel | string \| undefined | - | Label for the inline action button. Clicking it emits on KuiToastRef.action$ and closes the toast. |
+| duration | number | 5000 | Auto-dismiss delay in ms; Infinity keeps the toast open. Ignored when persistent is true. App-wide default overridable via defaults.toast. |
 | persistent | boolean \| Signal<boolean> | false | Keeps the toast open until it is closed explicitly. A signal can start or pause the auto-dismiss timer reactively. |
 | closable | boolean | true | Shows the close button. App-wide default overridable via defaults.toast. |
 | showIcon | boolean | true | Shows the appearance icon. App-wide default overridable via defaults.toast. |
@@ -264,13 +264,14 @@ export class ToastPositionExample {
 | KuiToastRef.id | number | - | Stable identifier for this toast within its owning toast service. |
 | KuiToastRef.update(config) | (config: Partial<KuiToastConfig>) => void | - | Updates this toast in place and re-evaluates its auto-dismiss timer. |
 | KuiToastRef.closed$ | Observable<void> | - | Emits once after the close animation finishes, then completes. |
-| KuiToastRef.action$ | Observable<void> | - | Emits once when the action button is clicked, then completes. |
+| KuiToastRef.action$ | Observable<void> | - | Emits once when the action button is clicked, then completes, and the toast closes. A handler that calls update() right away keeps the toast open and action$ active. |
 | KuiToast.dismiss(id) | (id: number) => void | - | Dismisses one toast created by this service using its stable reference id. |
 | KuiToast.dismissAll() | () => void | - | Dismisses all active toasts created by this service. |
 | provideKuiDefaults({ toast }) | (defaults: KuiComponentDefaults) => Provider | - | App or route-level provider for toast defaults: position, duration, maxVisible, showProgress, closable, showIcon and closeIcon. |
 | position | 'top-start' \| 'top-center' \| 'top-end' \| 'bottom-start' \| 'bottom-center' \| 'bottom-end' | 'bottom-center' | Global region position. Set app-wide via defaults.toast, or at runtime via KuiToast.setPosition for demos. |
 | maxVisible | number | 3 | Max simultaneous toasts, set via defaults.toast. The oldest visible toast is evicted when exceeded. It follows runtime changes of the default. |
 | KuiToastOptions | interface | - | Shape of defaults.toast: position, duration, maxVisible, showProgress, closable, showIcon and closeIcon. |
+| provideKuiToastOptions(options) | (opts: KuiToastOptions) => Provider[] | - | Deprecated, removed in 3.0. Use provideKuiDefaults({ toast }). |
 
 ## Accessibility
 

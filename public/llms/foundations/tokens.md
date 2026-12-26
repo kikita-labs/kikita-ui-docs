@@ -4,7 +4,7 @@
 
 - Status: available
 - Route: /foundations/tokens
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 
 ## Content
 
@@ -137,6 +137,26 @@ These tokens are still valid hooks: set one on an element or an ancestor to over
 | --kui-btn-font-weight, --kui-tab-font-weight, --kui-seg-font-weight, --kui-menu-item-font-weight | --kui-font-weight-medium | - | Medium weight hooks. |
 | --kui-tab-font-weight-active, --kui-seg-font-weight-active, --kui-badge-font-weight, --kui-avatar-font-weight, --kui-chip-font-weight, --kui-field-label-weight, --kui-menu-group-header-font-weight, --kui-drawer-title-weight, --kui-breadcrumb-font-weight-current, --kui-empty-title-weight | --kui-font-weight-semibold | - | Semibold weight hooks; the empty state title was 650. |
 | --kui-chip-avatar-font-weight | --kui-font-weight-bold | - | Bold weight hook. |
+
+### Deprecated, removed in 3.0
+These tokens still exist in every 2.x release. No component reads them; set the replacement. ng update @kikita-labs/ui reports the ones your workspace uses.
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| --kui-color-on-fill | --kui-color-<role>-on-fill | - | A constant white; the replacement is readable on each fill. |
+| --kui-color-primary-focus-ring | --kui-color-focus | - | A translucent halo; focus is a solid outline. |
+| --kui-chart-height-sm | the size input of the chart | - | The size input sets the plot height. |
+| --kui-chart-height-md | the size input of the chart | - | The size input sets the plot height. |
+| --kui-chart-height-lg | the size input of the chart | - | The size input sets the plot height. |
+| --kui-chart-donut-thickness | no replacement | - | It never had an effect. |
+| --kui-chart-tooltip-bg | --kui-tooltip-bg | - | Charts use the shared tooltip. |
+| --kui-chart-tooltip-text | --kui-tooltip-fg | - | Charts use the shared tooltip. |
+| --kui-chart-tooltip-border | no replacement | - | The tooltip has no border. |
+| --kui-chart-tooltip-radius | --kui-tooltip-radius | - | Charts use the shared tooltip. |
+| --kui-seg-item-shadow-active | no replacement | - | It never had an effect. |
+| --kui-select-dropdown-bg | --kui-dropdown-bg | - | Select uses the shared dropdown panel. |
+| --kui-select-option-selected-bg | --kui-listbox-option-bg-selected | - | Select options are shared listbox options. |
+| --kui-select-option-selected-fg | --kui-listbox-option-color-selected | - | Select options are shared listbox options. |
+| --kui-skeleton-gap | a gap on your own layout | - | Set the gap on your own layout. |
 
 ### Removed in 2.0
 These generated tokens are gone and nothing in Kikita UI reads them any more. Set the replacement. 322 component tokens that only mapped a role onto another token are no longer generated either; each component states its default in its own CSS.

@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/dropdown
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiDropdown from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/dropdown.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/dropdown.md
 
 ## Install
 
@@ -27,7 +27,7 @@ panel when the field is clicked. This is the normal pattern for `input[kuiSelect
   <input kuiSelect [(value)]="fruit" placeholder="Pick..." />
   <kui-dropdown>
     @for (option of options; track option) {
-    <div [kuiOption]="option">{{ option }}</div>
+    <div kuiOption [value]="option">{{ option }}</div>
     }
   </kui-dropdown>
 </kui-field>
@@ -251,13 +251,13 @@ export class ControlledOpenDropdownExample {
 | open() | method | - | Shows the panel and attaches scroll/outside-click/Escape listeners. |
 | close() | method | - | Starts the close animation and detaches listeners. |
 | toggle() | method | - | Opens when closed, closes when open. |
-| setAnchor(el, focusReturn?) | method | - | Sets the anchor imperatively. The optional third argument names the element that receives focus when the panel closes after a selection or Escape. Called by kui-field and [kuiDropdownFor]. |
+| setAnchor(el, ignoreEl?, focusReturn?) | method | - | Sets the anchor imperatively. ignoreEl is an element whose clicks do not count as outside clicks. focusReturn returns the element that receives focus when the panel closes after a selection or Escape. Called by kui-field and [kuiDropdownFor]. |
 | getPanel() | method | - | Returns the rendered panel element, if attached. |
 | getPanelId() | method | - | Returns the stable panel id for ARIA wiring. |
 | [kuiDropdownFor] | KuiDropdown | - | Wires a standalone trigger to a dropdown instance and manages click toggling, aria-expanded, and aria-haspopup. Prefer a native button so keyboard behavior is already correct. |
-| [kuiOption] value | unknown | - | Required. The value an option renders and emits. Set via the `value` input on `KuiOption`, e.g. `<div kuiOption value="edit">`. |
+| [kuiOption] value | T | - | Required. The value an option renders and emits; its type is the type of the bound value. Set via the `value` input on `KuiOption`, e.g. `<div kuiOption value="edit">`. |
 | [kuiOption] disabled | boolean | false | Disables click and keyboard selection for this option. |
-| kuiOptionSelect | EventEmitter<unknown> | - | Emits the option value on selection. |
+| kuiOptionSelect | output<T> | - | Emits the option value on selection, typed as the bound value. |
 | --kui-dropdown-bg | CSS custom property | var(--kui-color-surface-elevated) | Panel background. |
 | --kui-dropdown-border | CSS custom property | var(--kui-color-border) | Panel border color. |
 | --kui-dropdown-radius | CSS custom property | var(--kui-radius-md) | Panel corner radius. |
@@ -273,7 +273,7 @@ export class ControlledOpenDropdownExample {
   `aria-controls`, and `aria-describedby` through their own directive.
 - Options use `role="option"` inside the dropdown `role="listbox"` panel.
 - Escape closes the panel. Enter/Space selects an option and, by default, closes
-  it. Tab closes without stealing focus back from the next tabbable element.
+  it. Tab closes a listbox panel and moves on to the element next to the trigger.
 
 ## Playground
 

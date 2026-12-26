@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/stepper
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiStepper from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/stepper.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/stepper.md
 
 ## Install
 
@@ -110,6 +110,7 @@ export class BasicStepperExample {
 | size | 'sm' \| 'md' \| 'lg' \| undefined | undefined | Circle size and label scale. Falls back to defaults.stepper.size, then the root size, then md. |
 | linear | boolean \| undefined | undefined | When true, only completed steps can be clicked to go back; when false, upcoming steps can be clicked to jump forward. Falls back to defaults.stepper.linear, then true. |
 | compact | boolean \| undefined | undefined | Shows step circles (dots) without labels or descriptions. Falls back to defaults.stepper.compact, then false. |
+| messages | Partial<KuiStepperMessages> \| undefined | undefined | Per-instance text overrides for the step buttons: backToStep and goToStep. They win over scoped and root messages. |
 | kui-step.label | string | '' | Primary step label. |
 | kui-step.description | string | '' | Optional secondary line below the label. |
 | kui-step.hasError | boolean | false | Marks the step as errored and disables later steps. |

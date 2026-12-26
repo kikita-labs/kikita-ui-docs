@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/color-input
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiColorInput from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/color-input.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/color-input.md
 
 ## Install
 
@@ -31,7 +31,7 @@ OKLCH values are accepted as text seed values:
 </kui-field>
 ```
 
-Hex values also enable the browser-native color picker from the swatch button:
+The value may be a hex color as well:
 
 ```html
 <kui-field label="Danger seed">
@@ -91,7 +91,7 @@ export class BasicColorInputExample {}
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | kuiColorInput | directive | - | Applies Kikita color-input styling and picker affordances to a native input. |
-| size | 'xs' \| 'sm' \| 'md' \| 'lg' | 'md' | Control height matched to Kikita UI size tokens. Falls back to defaults.colorInput.size, then the parent field, then the global defaults.size. |
+| size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Control height. Without it: the size set on the parent kui-field, then defaults.colorInput.size, then the size the field resolves from its own defaults, then the global defaults.size, then md. |
 | invalid | boolean | false | Applies an error border and inherits invalid state from parent kui-field. |
 | id | string \| undefined | field id | Native input id override. |
 | swatchLabel | string \| undefined | colorInput.openPicker message | Accessible label for the swatch button. Undefined when omitted: the rendered text comes from the colorInput.openPicker message (Open color picker). |

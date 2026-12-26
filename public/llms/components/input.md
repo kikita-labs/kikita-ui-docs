@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/input
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiInput from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/input.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/input.md
 
 ## Install
 
@@ -23,10 +23,11 @@ Import the directive where it is used:
 import { KuiInput } from '@kikita-labs/ui';
 ```
 
-Import the Kikita UI runtime styles once in the application entry point:
+Add the runtime styles once: list `node_modules/@kikita-labs/ui/styles/kikita-ui.css` in the `styles`
+of `angular.json`, or import it in the global stylesheet ([Installation](install.md)):
 
-```ts
-import '@kikita-labs/ui/styles';
+```css
+@import '@kikita-labs/ui/styles';
 ```
 
 Use the directive on a native input. Add a native label or `aria-label` when the input is not
@@ -130,9 +131,9 @@ export class InputGroupExample {}
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Resolved in order: local size, parent Field effective size, defaults.input.size, root defaults.size, then md. The resolved value is written to data-kui-size. |
+| size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Input height. Without it: the size set on the parent kui-field, then defaults.input.size, then the size the field resolves from its own defaults, then the global defaults.size, then md. The resolved value is written to data-kui-size. |
 | invalid | boolean | false | Marks a standalone input (or one outside a Field error state) invalid: sets data-kui-invalid and aria-invalid="true". With [formField] the Field state wins and this binding is not a manual override. |
-| id | string \| undefined | undefined | Inside a Field, omitted uses the Field generated control id; outside, no id is added. An explicit id can leave the Field label for attribute pointing elsewhere. |
+| id | string \| undefined | undefined | Inside a Field, omitted uses the Field generated control id; outside, no id is added. The Field label follows an explicit id. |
 | KuiInputOptions | interface | - | Shape of defaults.input: size. |
 
 ## Accessibility

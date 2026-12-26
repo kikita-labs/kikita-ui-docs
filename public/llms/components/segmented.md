@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/segmented
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiSegmented from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/segmented.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/segmented.md
 
 ## Install
 
@@ -104,7 +104,7 @@ export class BasicSegmentedExample {
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | [(value)] | string | '' | Selected segment value. Implements FormValueControl for [formField] integration, or bind directly for standalone use. |
-| [(selected)] | string | '' | Deprecated alias for value, kept in sync with it. Use value instead; planned for removal in the next major version. |
+| [(selected)] | string | '' | Deprecated alias for value, kept in sync with it. Use value instead; planned for removal in 3.0. |
 | size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Control height and spacing for the whole segmented group. Falls back to defaults.segmented.size, then the global defaults.size, then md. |
 | disabled | boolean | false | Disables every segment. Set by [formField] or directly. |
 | invalid | boolean | false | Marks the control as having validation errors. Set by [formField]. |
@@ -120,6 +120,8 @@ export class BasicSegmentedExample {
 ## Accessibility
 
 - `role="radiogroup"` on `kui-segmented`
+- Inside `kui-field` the group takes the label as its name and the hint and error as its description;
+  an `aria-label` or `aria-labelledby` of its own wins. Outside a field, set `aria-label`
 - `role="radio"` and `aria-checked` on each segment
 - Roving `tabindex`
 

@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/switch
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiSwitch from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/switch.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/switch.md
 
 ## Install
 
@@ -141,7 +141,7 @@ export class SwitchSizeExample {}
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Switch size mapped to Kikita switch tokens. Resolved from defaults.switch.size, then the parent field, then the global defaults.size, then md. |
+| size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Switch size. Without it: the size set on the parent kui-field, then defaults.switch.size, then the size the field resolves from its own defaults, then the global defaults.size, then md. |
 | invalid | boolean | false | Marks the switch invalid outside a kui-field error state. With [formField] the Field state wins. |
 | id | string \| undefined | undefined | Explicit id override. Inside kui-field, the field id is used when omitted. |
 | KuiSwitchOptions | interface | - | Shape of defaults.switch: size. |

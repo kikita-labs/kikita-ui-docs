@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/carousel
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiCarousel from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/carousel.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/carousel.md
 
 ## Install
 
@@ -283,13 +283,13 @@ export class CarouselMessagesExample {
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| itemsPerView | number \| undefined | undefined | How many slides are visible at once (defaults.carousel.itemsPerView, then 1). Invalid or non-positive static values use 1. The highest reachable index is slideCount - itemsPerView, and the dot picker renders exactly that many dots. |
+| itemsPerView | number \| undefined | undefined | How many slides are visible at once (defaults.carousel.itemsPerView, then 1). Invalid or non-positive static values use 1. The highest reachable index is slideCount - itemsPerView, and the dot picker renders one dot per position, one more than that. |
 | loop | boolean \| undefined | undefined | Wraps navigation at the edges instead of disabling Prev and Next there. Falls back to defaults.carousel.loop, then false. |
-| autoplay | boolean \| undefined | undefined | Advances automatically on a timer and always shows Play/Pause; pauses while the pointer, focus or a touch is inside. Falls back to defaults.carousel.autoplay, then false. |
+| autoplay | boolean \| undefined | undefined | Advances automatically on a timer and always shows Play/Pause; pauses while the pointer, focus or a touch is inside. Without loop it stops on the last slide. Falls back to defaults.carousel.autoplay, then false. |
 | autoplayInterval | number \| undefined | undefined | Autoplay delay between slides in ms (defaults.carousel.autoplayInterval, then 4000). Invalid or non-positive static values use 4000. |
 | showArrows | boolean \| undefined | undefined | Shows the Prev and Next arrows (defaults.carousel.showArrows, then true). Swipe and scroll work regardless. |
 | showDots | boolean \| undefined | undefined | Shows the dot picker below the track (defaults.carousel.showDots, then true). Swipe and scroll work regardless. |
-| draggable | boolean \| undefined | undefined | Adds mouse drag-to-scroll on top of the always-native touch swipe (defaults.carousel.draggable, then true). false also locks wheel and trackpad scroll and removes the track from the tab order. |
+| draggable | boolean \| undefined | undefined | Adds mouse drag-to-scroll on top of the always-native touch swipe (defaults.carousel.draggable, then true). A press becomes a drag after 5px. false also locks wheel and trackpad scroll and removes the track from the tab order. |
 | ariaLabel | string \| undefined | undefined | Accessible name of the region. Falls back to the carousel.label message (Slides); use a content-specific name that does not contain "carousel". |
 | messages | Partial<KuiCarouselMessages> \| undefined | undefined | Per-instance text overrides for the label, role descriptions, controls and slide names. They win over scoped and root messages. |
 | [(index)] | number | 0 | Index of the first visible slide. A debounced scroll listener snaps it to the nearest slide after a swipe or drag. |
@@ -319,6 +319,7 @@ export class CarouselMessagesExample {
 - Prev/Next/Play/Pause are `button[kuiIconButton]` with a required `aria-label`, no visible text.
 - Range boundaries (when `loop` is `false`) use the native `disabled` attribute on Prev/Next,
   removing them from tab order, not just dimming them.
+  When the pressed arrow itself is disabled this way, the focus moves to the other arrow.
 - Play/Pause order and pausing autoplay on hover/focus follow the W3C APG "Auto-Rotating Image
   Carousel Example".
 - Mouse drag-to-scroll (`draggable`, default `true`) is an added affordance on top of the required

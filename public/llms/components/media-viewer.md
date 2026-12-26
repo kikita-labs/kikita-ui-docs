@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/media-viewer
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: kuiMediaViewer from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/media-viewer.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/media-viewer.md
 
 ## Install
 
@@ -369,13 +369,13 @@ export class MediaViewerSelectExample {
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| kuiMediaViewer() | () => (data: KuiMediaViewerData) => Observable<void \| undefined> | - | Returns the opener. Call it in an injection context (a constructor or field initializer), like kuiDialog(). The Observable completes when the lightbox closes (Close, Escape or backdrop) and carries no value. |
-| items | readonly KuiMediaViewerItem[] | - | Required. Photos to browse, at least one. A single item hides the counter, Prev, Next and the thumbnail strip, leaving zoom and Close. |
+| kuiMediaViewer() | () => (data: KuiMediaViewerData) => KuiDialogRef<void> | - | Returns the opener. Call it in an injection context (a constructor or field initializer), like kuiDialog(). The returned KuiDialogRef is an Observable that completes when the lightbox closes (Close button or Escape) and carries no value; its close() method closes the viewer from code. |
+| items | readonly KuiMediaViewerItem[] | - | Required. Photos to browse. An empty array shows the mediaViewer.empty message (No photos). A single item hides the counter, Prev, Next and the thumbnail strip, leaving zoom and Close. |
 | index | number \| undefined | 0 | Index to open on, clamped to the valid range. |
 | maxZoom | number \| undefined | 3 | Upper zoom bound. |
 | zoomStep | number \| undefined | 0.5 | Zoom increment per Zoom in or Zoom out click and per wheel event. |
 | ariaLabel | string \| undefined | mediaViewer.label message | Base accessible name of the lightbox (Photo viewer). The position, photo N of total, is appended automatically. |
-| messages | Partial<KuiMediaViewerMessages> \| undefined | undefined | Text overrides for this viewer: name, zoom, close, previous, next, thumbnail, position and load error texts. They win over scoped and root messages. |
+| messages | Partial<KuiMediaViewerMessages> \| undefined | undefined | Text overrides for this viewer: name, zoom, close, previous, next, thumbnail, position, load error and empty texts. They win over scoped and root messages. |
 | onIndexChange | (index: number) => void | - | Called once on open with the clamped initial index and on every Prev, Next, thumbnail or keyboard navigation. |
 | KuiMediaViewerItem.id | string \| undefined | src | Stable identifier for tracking and thumbnail keys. Pass it only when two items can share a src. |
 | KuiMediaViewerItem.src | string | - | Image URL. The viewer never fetches or transforms it. |
@@ -392,7 +392,8 @@ export class MediaViewerSelectExample {
 - The counter is `aria-live="polite"`, announced on navigation without reopening the dialog. Not
   rendered at all for a single photo -- "1 / 1" carries no information.
 - Close/Prev/Next/Zoom in/Zoom out are `button[kuiIconButton]`; Prev/Next/Zoom in/Zoom out get
-  native `disabled` at their bounds instead of only a dimmed appearance. Prev/Next are not rendered
+  native `disabled` at their bounds instead of only a dimmed appearance; when the pressed button is
+  disabled this way, the focus moves to the other one of the pair. Prev/Next are not rendered
   at all for a single photo, rather than shown permanently disabled.
 - Every thumbnail is a real `<button>` with an `aria-label` ("Go to photo N of total") and
   `aria-current="true"` on the currently viewed one.

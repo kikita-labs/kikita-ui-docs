@@ -4,7 +4,7 @@
 
 - Status: available
 - Route: /foundations/forms
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 
 ## Content
 
@@ -95,6 +95,50 @@ kui-segmented and kui-otp-input implement the Signal Forms control contract them
 
 <kui-field label="Verification code">
   <kui-otp-input [formField]="signInForm.code" />
+</kui-field>
+```
+
+### Text that is not a value
+Date Picker and Time Picker take typed text, so a field can show something that is not a date or a time.
+#### booking-form.html
+
+```html
+<kui-field>
+  <label kuiLabel>Arrival</label>
+  <input kuiDatePicker [formField]="bookingForm.arrival" />
+  <kui-dropdown panelRole="dialog" panelWidth="auto">
+    <kui-calendar flat />
+  </kui-dropdown>
+
+  @if (unreadableDate()) {
+    <p kuiError>Enter a date such as 05/24/2026</p>
+  }
+</kui-field>
+```
+
+#### booking-form.ts
+
+```ts
+protected readonly unreadableDate = computed(() =>
+  this.bookingForm
+    .arrival()
+    .errors()
+    .some((error) => error.kind === 'kuiDate'),
+);
+```
+
+### Without a form
+A control can also bind a plain signal, with no form model.
+#### settings.html
+
+```html
+<!-- amount = signal<number | null>(1), volume = signal(40) -->
+<kui-field label="Amount">
+  <input type="number" kuiNumberInput [(value)]="amount" />
+</kui-field>
+
+<kui-field label="Volume">
+  <input type="range" kuiSlider [(value)]="volume" />
 </kui-field>
 ```
 

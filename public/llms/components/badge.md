@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/badge
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiBadge from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/badge.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/badge.md
 
 ## Install
 
@@ -160,7 +160,7 @@ export class BasicBadgeExample {}
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | appearance | 'neutral' \| 'primary' \| 'success' \| 'warning' \| 'danger' \| 'info' | 'neutral' | Visual badge treatment mapped to Kikita UI status tokens. |
-| size | 'xs' \| 'sm' \| 'md' \| 'lg' | 'md' | Badge size mapped to Kikita UI text and spacing tokens. |
+| size | 'xs' \| 'sm' \| 'md' \| 'lg' | 'md' | Badge size mapped to Kikita UI text and spacing tokens. Falls back to defaults.badge.size, then the global defaults.size. |
 | --kui-badge-height | CSS length | 22px | Badge block size. Overridden per size by the size input. |
 | --kui-badge-px | CSS length | 8px | Inline padding. Overridden per size by the size input. |
 | --kui-badge-radius | CSS length | var(--kui-radius-full) | Corner radius of the badge surface. |
@@ -171,6 +171,7 @@ export class BasicBadgeExample {}
 | --kui-badge-warning-bg | CSS color | - | Background color for the warning appearance. |
 | --kui-badge-danger-bg | CSS color | - | Background color for the danger appearance. |
 | --kui-badge-info-bg | CSS color | - | Background color for the info appearance. |
+| KuiBadgeOptions | interface | - | Shape of defaults.badge: size. |
 
 ## Accessibility
 

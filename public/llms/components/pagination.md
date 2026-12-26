@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/pagination
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiPagination from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/pagination.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/pagination.md
 
 ## Install
 
@@ -296,6 +296,8 @@ table {
   tab order -- it is never a button.
 - Range boundaries use the native `disabled` attribute on First/Prev (`currentPage === 1`) and
   Next/Last (`currentPage === totalPages`), which removes them from tab order, not just dims them.
+  When the pressed button itself is disabled this way, the focus moves to the current page button (to
+  the other arrow in `simple`).
 - The `variant="full"` summary is `aria-live="polite"`, announcing the changed range without
   interrupting the user.
 - Focus-visible is `Button`/`IconButton`'s own native focus ring -- nothing custom.

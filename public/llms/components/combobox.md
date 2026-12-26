@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/combobox
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiCombobox from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/combobox.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/combobox.md
 
 ## Install
 
@@ -404,21 +404,23 @@ export class FreeComboboxExample {
 | query | string | '' | Current search text shown in the native input. |
 | search | output: string | - | Emitted on every native input edit. Use for local filtering or remote requests. |
 | kuiLabelFn | (item: T) => string | String() | Maps a selected object value to display text. Required when T is not a primitive. |
+| compareWith | (option: T, selected: T) => boolean | === | Tells whether an option value and a selected value are the same. Use it for objects that are loaded separately, for example (a, b) => a.id === b.id. |
 | placeholder | string | '' | Native input placeholder shown when no value is selected. |
 | mode | 'filter' \| 'free' \| 'async' | 'filter' | filter clears the value while editing until a kuiOption is selected. free stores typed text as the value. async documents that filtering happens outside the directive. |
 | clearable | boolean \| undefined | true | Shows a clear affordance. Falls back to defaults.combobox, then defaults.field, then true. |
 | loading | boolean | false | Shows a suffix loader. Loading row content inside kui-dropdown is projected by the consumer. |
 | disabled | boolean | false | Disables the native input. Set by [formField] or directly. |
 | readonly | boolean | false | Keeps the value readable but prevents editing and opening the dropdown. |
+| messages | Partial<KuiComboboxMessages> \| undefined | undefined | Per-instance text overrides (openOptions, closeOptions). They win over scoped and root messages. |
 | invalid | boolean | false | Applies ARIA invalid state. kui-field also contributes invalid state from validation. |
 | errors | readonly ValidationError[] | [] | Validation errors set by [formField], consumed by kui-field for automatic error text. |
 | touched | boolean | false | Touched state set by [formField] or Signal Forms. |
-| touch | output: void | - | Emitted when an opened dropdown closes; marks the control touched for Signal Forms. |
+| touch | output: void | - | Emitted when the dropdown closes or focus leaves the control; marks the control touched for Signal Forms. |
 | id | string \| undefined | undefined | Explicit id override. Inside kui-field, the field id is used when omitted. |
 | kuiOption | directive | - | Marks a projected option inside kui-dropdown. Provides role="option", aria-selected, disabled state, and keyboard navigation. |
 | kuiComboboxHighlight | pipe: (label: string, query: string \| null \| undefined) => readonly { text: string; match: boolean }[] | - | Splits an option label into plain and matched segments for highlighting the current query. |
 | provideKuiDefaults({ combobox }) | (defaults: KuiComponentDefaults) => Provider | - | Registers combobox defaults, such as clearable, for a subtree. Use provideKikitaUi({ defaults }) for the whole application. |
-| KuiComboboxOptions | interface | - | Shape of the defaults.combobox key, read by the directive for the clearable fallback. |
+| KuiComboboxOptions | interface | - | Shape of the defaults.combobox key: clearable, chevronIcon and clearIcon. |
 | --kui-combobox-affordance-size | CSS custom property | - | Size of the suffix clear/chevron affordance controls. |
 | --kui-combobox-suffix-gap | CSS custom property | - | Gap between suffix affordances (clear button, chevron, loader). |
 | --kui-combobox-loader-size | CSS custom property | - | Diameter of the suffix loading spinner. |
@@ -436,6 +438,7 @@ export class FreeComboboxExample {
 - `kui-dropdown` renders the popup listbox through Angular CDK overlay.
 - `kuiOption` provides `role="option"`, `aria-selected`, disabled state, click selection, and keyboard navigation.
 - Arrow keys open the dropdown and move focus to the first or last enabled option.
+- Between options, `ArrowDown`, `ArrowUp`, `Home` and `End` move focus.
 - Escape closes the dropdown.
 
 ## Playground

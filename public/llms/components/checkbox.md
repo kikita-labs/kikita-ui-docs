@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/checkbox
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiCheckbox from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/checkbox.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/checkbox.md
 
 ## Install
 
@@ -154,12 +154,13 @@ export class CheckboxSizeExample {}
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| size | 'xs' \| 'sm' \| 'md' \| 'lg' | 'md' | Checkbox size mapped to Kikita checkbox tokens. |
+| size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Checkbox size. Without it: the size set on the parent kui-field, then defaults.checkbox.size, then the size the field resolves from its own defaults, then the global defaults.size, then md. |
 | invalid | boolean | false | Marks the checkbox invalid outside a field error state. |
 | id | string \| undefined | - | Explicit id override. Inside kui-field, the field id is used when omitted. |
 | checked | boolean | false | Native checked state. Not a directive input; bind it directly on the input element. |
 | disabled | boolean | false | Native disabled state. Not a directive input; bind it directly on the input element. |
 | indeterminate | boolean | false | Native DOM property, not an HTML attribute or directive input. Set it imperatively on the element to show the dash-mark state; .kui-checkbox styles :indeterminate. |
+| KuiCheckboxOptions | interface | - | Shape of defaults.checkbox: size. |
 
 ## Accessibility
 

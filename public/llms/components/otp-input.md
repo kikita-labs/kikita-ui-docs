@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/otp-input
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiOtpInput from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/otp-input.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/otp-input.md
 
 ## Install
 
@@ -185,11 +185,13 @@ export class OtpInputFieldExample {
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | length | number | 6 | Number of cells. Static numeric values are coerced; an invalid or non-positive value uses 1. |
-| size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Cell size, the same scale as Input. Falls back to defaults.otpInput.size, then the root size, then md. |
+| size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Cell size, the same scale as Input. Without it: the size set on the parent kui-field, then defaults.otpInput.size, then the size the field resolves from its own defaults, then the global defaults.size, then md. |
 | mask | boolean \| undefined | undefined | Renders every cell as type="password" (defaults.otpInput.mask, then false). |
 | integerOnly | boolean \| undefined | undefined | Restricts input to digits with a numeric mobile keyboard (defaults.otpInput.integerOnly, then true). false accepts letters and digits, uppercased. |
+| allowedCharacters | RegExp \| undefined | undefined | Narrows what integerOnly lets in: each character, upper-cased when letters are allowed, must match, for example /[0-9A-F]/ with integerOnly false. Typing and pasting drop every other character. |
 | autoFocus | boolean | false | Focuses the first cell that can take focus after the first render, and again on every false to true change. |
 | ariaLabel | string \| undefined | undefined | Accessible name of the role="group" cell group. Falls back to the otpInput.label message (Verification code). |
+| messages | Partial<KuiOtpInputMessages> \| undefined | undefined | Per-instance text overrides (label, digit, verifying). They win over scoped and root messages. |
 | [(value)] | string | '' | Joined characters of every cell, in order. Set by [formField] or [(value)]. |
 | disabled | boolean | false | Disables every cell with the native attribute. Set by [formField] or directly. |
 | readonly | boolean | false | Makes every cell read-only and also blocks pasting a new code and the cross-cell Backspace clear. |

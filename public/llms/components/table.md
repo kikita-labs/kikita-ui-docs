@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/table
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiTable from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/table.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/table.md
 
 ## Install
 
@@ -16,6 +16,13 @@ ng add @kikita-labs/ui
 ```
 
 ## Usage
+
+```ts
+protected readonly rows = [
+  { id: 1, name: 'Ada Lovelace', status: 'Active' },
+  { id: 2, name: 'Alan Turing', status: 'Invited' },
+];
+```
 
 ```html
 <table kuiTable [data]="rows" #table="kuiTable">
@@ -117,7 +124,7 @@ export class BasicSortableTableExample {
 
 ```html
 <div class="combined-table-example__scroll">
-  <table kuiTable [data]="rows" #table="kuiTable" (selectionChange)="onSelectionChange($event)">
+  <table kuiTable [data]="rows" #table="kuiTable" [(selected)]="selected">
     <thead>
       <tr kuiThGroup sticky>
         <th kuiSelectTh ariaLabel="Select all team members"></th>
@@ -131,7 +138,7 @@ export class BasicSortableTableExample {
       @for (row of table.sortedData(); track row.id) {
         <tr kuiRow [value]="row">
           <td kuiSelectCell [ariaLabel]="'Select ' + row.name"></td>
-          <td kuiCell>{{ row.name }}</td>
+          <td kuiCell sticky>{{ row.name }}</td>
           <td kuiCell>{{ row.role }}</td>
           <td kuiCell>{{ row.department }}</td>
           <td kuiCell>{{ row.status }}</td>
@@ -183,10 +190,6 @@ const TEAM_MEMBERS: TeamMember[] = [
 export class CombinedTableExample {
   protected readonly rows = TEAM_MEMBERS;
   protected readonly selected = signal<readonly TeamMember[]>([]);
-
-  protected onSelectionChange(rows: readonly TeamMember[]): void {
-    this.selected.set(rows);
-  }
 }
 ```
 
@@ -210,7 +213,7 @@ export class CombinedTableExample {
 #### row-selection-table-example.html
 
 ```html
-<table kuiTable [data]="rows" (selectionChange)="onSelectionChange($event)">
+<table kuiTable [data]="rows" #table="kuiTable" [(selected)]="selected">
   <thead>
     <tr kuiThGroup>
       <th kuiSelectTh ariaLabel="Select all team members"></th>
@@ -220,7 +223,7 @@ export class CombinedTableExample {
     </tr>
   </thead>
   <tbody>
-    @for (row of rows; track row.id) {
+    @for (row of table.sortedData(); track row.id) {
       <tr kuiRow [value]="row">
         <td kuiSelectCell [ariaLabel]="'Select ' + row.name"></td>
         <td kuiCell>{{ row.name }}</td>
@@ -274,10 +277,6 @@ const TEAM_MEMBERS: TeamMember[] = [
 export class RowSelectionTableExample {
   protected readonly rows = TEAM_MEMBERS;
   protected readonly selected = signal<readonly TeamMember[]>([]);
-
-  protected onSelectionChange(rows: readonly TeamMember[]): void {
-    this.selected.set(rows);
-  }
 }
 ```
 
@@ -315,7 +314,7 @@ export class RowSelectionTableExample {
     <tbody>
       @for (row of table.sortedData(); track row.id) {
         <tr kuiRow [value]="row">
-          <td kuiCell>{{ row.name }}</td>
+          <td kuiCell sticky>{{ row.name }}</td>
           <td kuiCell>{{ row.role }}</td>
           <td kuiCell>{{ row.department }}</td>
           <td kuiCell>{{ row.location }}</td>
@@ -410,21 +409,28 @@ export class StickyHeaderTableExample {
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| data | T[] | [] | Source rows for sorting and selection. Selector: table[kuiTable]. |
+| data | readonly T[] | [] | Source rows for sorting and selection. Selector: table[kuiTable]. |
+| rowKey | ((row: T) => unknown) \| undefined | undefined | Returns the identity of a row, for example (row) => row.id. With it a selected row stays selected when data is replaced by fresh copies; without it rows are compared by reference. Selector: table[kuiTable]. |
+| [(selected)] | readonly T[] \| undefined | undefined | Selected rows. Bind it two-way to control the selection from outside, or bind [selected] to set the initial one. A bound value also shows the selection column. Selector: table[kuiTable]. |
+| sort | KuiSortState \| undefined | undefined | Active sort, { key, direction } or null. [sort] sets the initial sort and later changes, and the table still orders the rows. [(sort)] observes (sortChange), so the parent orders them. Selector: table[kuiTable]. |
+| messages | Partial<KuiTableMessages> \| undefined | undefined | Per-instance text overrides (row checkboxes and sort buttons). They win over scoped and root messages. Selector: table[kuiTable]. |
 | size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Table density and typography scale. Falls back to defaults.table.size, then the global defaults.size, then md. Selector: table[kuiTable]. |
-| selectionChange | output<T[]> | - | Emits current selection whenever it changes. Observing this output is what makes the selection column appear. Selector: table[kuiTable]. |
+| selectionChange | output<T[]> | - | Emits the selected rows after the user changes the selection, together with selectedChange. The selection column appears when this output is observed or selected is bound. Selector: table[kuiTable]. |
 | sortChange | output<KuiActiveSortState \| null> | - | Emits the active sort key/direction, or null when sort is cleared. When observed, kuiTable hands row ordering to the parent instead of sorting locally. Selector: table[kuiTable]. |
 | sortState | Signal<KuiSortState> | - | Current sort state (null when no column is sorted). Selector: table[kuiTable]. |
-| sortedData | Signal<T[]> | - | Rows in current sort order. Use this in the template instead of data when sort is uncontrolled. Selector: table[kuiTable]. |
+| sortedData | Signal<T[]> | - | Rows in the order to render: sorted by the table, or as given while (sortChange) is observed. Use it in the template instead of data. Selector: table[kuiTable]. |
 | isSelected(item) | (item: T) => boolean | - | Returns whether a given row value is currently selected. Selector: table[kuiTable]. |
+| toggle(item) / toggleAll() | methods | - | Change the selection from code. toggleAll() selects every row of data, or clears them when all are selected; rows that are not in data keep their state. Selector: table[kuiTable]. |
+| allSelected / someSelected | Signal<boolean> | - | Whether every row of data, or some but not all of them, are selected. Selector: table[kuiTable]. |
 | #table="kuiTable" | exportAs | - | Template reference for reading sortedData(), sortState(), and selection state. |
 | sortKey | string \| undefined | - | Enables sort for this header cell; usually matches a row property name. Selector: th[kuiTh]. |
-| comparator | (a: T, b: T) => number | - | Custom sort function for the column, used instead of default comparison. Selector: th[kuiTh]. |
+| comparator | (a: T, b: T) => number | - | Orders two rows in ascending order, instead of the default comparison. T is inferred from it. Without it numbers and dates are ordered by value and everything else as text of the library locale; empty values come first. Selector: th[kuiTh]. |
 | sticky | boolean | false | Pins this header cell horizontally with position: sticky. Selector: th[kuiTh]. Also available on tr[kuiThGroup] to pin the whole header row vertically. |
 | value | T \| undefined | undefined | Data object used for selected state. Omit it for a presentational row without selection. Selector: tr[kuiRow]. |
 | ariaLabel | string \| undefined | undefined | Accessible label for the select-all checkbox; falls back to the table.selectAllRows message (Select all rows). Selector: th[kuiSelectTh]. |
 | ariaLabel | string \| undefined | undefined | Accessible label for a row selection checkbox, falling back to the table.selectRow message (Select row), e.g. "Select " + row.name. Selector: td[kuiSelectCell]. |
-| td[kuiCell] | marker directive | - | Applies Kikita table cell styling to a native td. No inputs in the installed version. |
+| td[kuiCell] | directive | - | Applies Kikita table cell styling to a native td. |
+| sticky | boolean | false | Pins the body cell while the table scrolls sideways. Set it on the matching th[kuiTh] too. Selector: td[kuiCell]. |
 | --kui-table-font-size | CSS custom property | - | Base font size for table text. |
 | --kui-table-th-py | CSS custom property | - | Vertical padding for header cells. |
 | --kui-table-cell-px | CSS custom property | - | Horizontal padding for cells. |
@@ -439,6 +445,7 @@ export class StickyHeaderTableExample {
 | --kui-table-sort-active-color | CSS custom property | - | Color used for the active sort indicator. |
 | --kui-table-bg | CSS custom property | - | Table background color. |
 | KuiTableOptions | interface | - | Shape of defaults.table: size. |
+| KuiSortState / KuiActiveSortState | types | - | The active sort { key: string; direction: 'asc' \| 'desc' }, and the same type or null for no sort. |
 
 ## Accessibility
 

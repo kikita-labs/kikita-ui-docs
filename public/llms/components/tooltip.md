@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/tooltip
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiTooltip from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/tooltip.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/tooltip.md
 
 ## Install
 
@@ -110,16 +110,18 @@ export class BasicTooltipExample {}
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | [kuiTooltip] | string | '' | Tooltip text content. Empty or whitespace-only text does not render a tooltip. |
-| placement | 'top' \| 'bottom' \| 'left' \| 'right' \| undefined | undefined | Preferred placement relative to the trigger (defaults.tooltip.placement, then top). The CDK overlay can still adjust. |
+| placement | 'top' \| 'bottom' \| 'left' \| 'right' \| undefined | undefined | Preferred placement relative to the trigger (defaults.tooltip.placement, then top). The tooltip moves to the opposite side when the preferred one does not fit into the viewport. |
 | offset | number \| undefined | undefined | Gap in px between the trigger and the tooltip. Falls back to defaults.tooltip.offset, then 6. A static numeric string is coerced. |
+| showDelay | number \| undefined | undefined | Time in ms the pointer rests on the trigger before the tooltip shows. Falls back to defaults.tooltip.showDelay, then 0. Keyboard focus and a tap show it at once. |
 | triggerType | 'auto' \| 'hover' \| 'click' \| 'none' \| undefined | undefined | Local interaction override. auto uses hover/focus for mouse input and tap for touch input. |
 | KuiTooltipTriggerType | enum: Auto \| Hover \| Click \| None | Auto | Enum values accepted by triggerType and tooltip provider options. |
-| KuiTooltipOptions | interface | - | Shape of defaults.tooltip: triggerType, placement and offset, for app-wide and scoped tooltip defaults. |
+| KuiTooltipOptions | interface | - | Shape of defaults.tooltip: triggerType, placement, offset and showDelay, for app-wide and scoped tooltip defaults. |
 | provideKuiDefaults({ tooltip }) | (defaults: KuiComponentDefaults) => Provider | - | Provides merged tooltip defaults for a component or route subtree; a local input wins and each level merges with its parent per property. |
 | provideKikitaUi({ defaults: { tooltip } }) | KikitaUiOptions.defaults?: KuiComponentDefaults | - | Sets the root tooltip defaults through the main Kikita UI provider. |
 | role | 'tooltip' | 'tooltip' | The floating element is exposed as a tooltip while it exists. |
-| aria-describedby | string \| null | null | Applied only while the tooltip is visible, preventing stale removed ids. |
+| aria-describedby | string \| null | null | The tooltip id is added only while the tooltip is visible. Ids you write in the template stay in place. |
 | CSS variables | --kui-tooltip-* | - | Controls padding, radius, colors, and shadow through documented tooltip tokens. |
+| kuiProvideTooltipOptions(options) | (opts: KuiTooltipOptions) => Provider[] | - | Deprecated, removed in 3.0. Use provideKuiDefaults({ tooltip }). |
 
 ## Accessibility
 

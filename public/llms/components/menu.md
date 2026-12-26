@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/menu
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiMenu from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/menu.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/menu.md
 
 ## Install
 
@@ -159,8 +159,11 @@ export class MenuContentExample {}
 | kuiMenuHeader | - | - | Marks a non-interactive group heading inside the menu panel. Renders with role="presentation". |
 | kuiSeparator | - | - | Native hr[kuiSeparator] divider between menu item groups. See the Separator page for spacing and appearance inputs. |
 | kuiMenuItem.appearance | 'neutral' \| 'destructive' | 'neutral' | Visual treatment for an action item. Use destructive for dangerous actions. |
-| kuiMenuItem.disabled | boolean | false | Prevents activation and applies disabled/aria-disabled semantics. Disabled items are skipped by keyboard navigation. |
+| kuiMenuItem.disabled | boolean | false | Prevents activation, including (click) handlers of an anchor item, and applies disabled/aria-disabled semantics. Disabled items are skipped by keyboard navigation. |
 | isOpen | WritableSignal<boolean> | false | Whether the menu is currently open. Read it from a template reference. |
+| openFor(anchor, focus?) | (anchor: HTMLElement, focus?: 'first' \| 'last' \| 'none') => void | - | Opens the menu for a trigger element and chooses which item gets focus. |
+| toggleFor(anchor) | (anchor: HTMLElement) => void | - | Opens or closes the menu for a trigger element. |
+| close(restoreFocus?) | (restoreFocus?: boolean) => void | - | Closes the menu, optionally returning focus to the trigger. |
 | KuiMenuOptions | interface | - | Shape of defaults.menu: placement, offset, menuAlign and minWidth. |
 
 ## Accessibility
@@ -172,8 +175,9 @@ export class MenuContentExample {}
 - Disabled items expose `aria-disabled="true"`.
 - `ArrowDown` / `ArrowUp` opens from the trigger and focuses first/last item.
 - Inside the menu, `ArrowDown`, `ArrowUp`, `Home`, and `End` move focus.
+- Typing the first letters of an item moves focus to it.
 - `Escape` closes the menu and returns focus to the trigger.
-- `Tab` closes the menu and lets focus continue normally.
+- `Tab` closes the menu and moves on to the element next to the trigger.
 - When `prefers-reduced-motion: reduce` is active, closing completes without waiting for an exit
   animation.
 

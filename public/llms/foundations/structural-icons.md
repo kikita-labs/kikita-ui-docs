@@ -4,7 +4,7 @@
 
 - Status: available
 - Route: /foundations/structural-icons
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 
 ## Content
 
@@ -114,6 +114,21 @@ Two public CSS custom properties control the line of structural icons and of str
 
 ### Accessibility, security and server rendering
 Structural icons are decorative plain template output.
+
+### Typed icon names
+Content icons are the ones you pass by name, for example to kui-icon. The type of such a name, KuiIconName, is string until the application declares its names.
+#### icons.d.ts
+
+```ts
+import '@kikita-labs/ui';
+
+declare module '@kikita-labs/ui' {
+  interface KuiIconNames {
+    bell: true;
+    'chevron-down': true;
+  }
+}
+```
 
 ### Not supported
 Use a subtree and provideKuiDefaults for per-instance needs.

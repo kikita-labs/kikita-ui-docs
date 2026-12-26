@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/link
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiLink from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/link.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/link.md
 
 ## Install
 
@@ -296,8 +296,9 @@ export class LinkActionsExample {
 | variant | 'body-lg' \| 'body' \| 'body-sm' \| 'caption' | 'body' | Forwarded to the composed kuiText directive. The link has no typography scale of its own and ignores defaults.typography. |
 | iconStart / iconEnd | string \| undefined | undefined | Decorative icon name rendered through kui-icon before or after the content. An explicit iconEnd replaces the external-link glyph. |
 | target / rel | string \| undefined | undefined | Reflected onto the host as native attributes. rel is merged with noopener noreferrer for external links. |
-| external | boolean \| undefined | target() === "_blank" | Marks the link as leaving the app: adds rel="noopener noreferrer", the external-link glyph (unless iconEnd is set) and a hidden "(opens in a new tab)" suffix to the name. |
-| disabled | boolean | false | A disabled anchor gets aria-disabled, tabindex -1 and a blocked click; a button also gets the native disabled attribute. |
+| external | boolean \| undefined | target() === "_blank" | Marks the link as leaving the app: adds rel="noopener noreferrer", the external-link glyph (unless iconEnd is set) and a hidden "(opens in a new tab)" suffix to the name. Also works as a plain attribute. |
+| disabled | boolean | false | A disabled anchor gets aria-disabled and tabindex -1, does not navigate and does not run (click) handlers; a button also gets the native disabled attribute. |
+| messages | Partial<KuiLinkMessages> \| undefined | undefined | Per-instance text overrides (opensInNewTab). They win over scoped and root messages. |
 | href, type, (click) | native attributes | - | Plain bindings on the host a or button. There is no as input: use a button without a real href for a JS-driven action. |
 | --kui-link-color-default / -muted / -primary / -success / -warning / -danger / -disabled | CSS custom properties | - | Rest colour per tone and the disabled colour. |
 | --kui-link-focus-ring / -radius-focus | CSS custom properties | - | Focus ring shadow and its corner radius. |

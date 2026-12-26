@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/popover
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiPopover from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/popover.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/popover.md
 
 ## Install
 
@@ -167,7 +167,7 @@ export class HoverPopoverExample {}
 | hoverDelay | number \| undefined | undefined | Delay in ms before closing on mouseleave in hover mode (defaults.popover.hoverDelay, then 100). Lets the mouse travel from trigger to panel. |
 | offset | number \| undefined | undefined | Gap in px between the anchor and the panel (defaults.popover.offset, then 8). The arrow adds 6px automatically. A static numeric string is coerced. |
 | trapFocus | boolean | false | Traps focus inside the panel and auto-focuses the first focusable element on open. |
-| open | boolean (model) | false | Current open state exposed for trigger integrations via openChange. Not intended as a standalone controlled API. |
+| open | boolean (model) | false | Two-way open state. Writing true opens the panel at its [kuiPopoverFor] trigger (the one used last, or the first one) and writing false closes it. Without a trigger call openFor(element). |
 | [kuiPopoverFor] | KuiPopover \| undefined | - | Wires any element as a trigger for a kui-popover. Sets aria-expanded and aria-haspopup="dialog" automatically. |
 | .kui-popover-title | - | - | Optional CSS class for a semi-bold sm title inside the projected content. |
 | .kui-popover-desc | - | - | Optional CSS class for secondary sm supporting text inside the projected content. |

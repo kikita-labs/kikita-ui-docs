@@ -4,7 +4,7 @@
 
 - Status: available
 - Route: /foundations/internationalization
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 
 ## Content
 
@@ -79,6 +79,15 @@ Levels and per-instance inputs let one part of the page differ without affecting
 export class BookingComponent {}
 ```
 
+#### checkout.html
+
+```html
+<kui-stepper [messages]="{ backToStep: backLabel }" [(currentIndex)]="step">
+  <kui-step label="Cart" />
+  <kui-step label="Payment" />
+</kui-stepper>
+```
+
 ### Writing a translation
 Copy KUI_ENGLISH_MESSAGES, translate the values and let the compiler check every key.
 #### messages.ts
@@ -114,7 +123,7 @@ The locale is resolved from the nearest source and checked against the runtime I
 Each area below follows the resolved locale.
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| Calendar | locale | - | Month and weekday names; heading order; first day and weekend from Intl.Locale getWeekInfo (static fallback for older engines); every day button named with its full date. |
+| Calendar | locale | - | Month and weekday names; heading order; first day and weekend from Intl.Locale getWeekInfo (static fallback for older engines), unless firstDayOfWeek sets another first day; every day button named with its full date. |
 | Date Picker | locale | - | Field order and separator of the numeric date (10/03/2026, 03.10.2026). Parsing reads digit groups and needs a four digit year; format pins a layout. |
 | Time Picker | locale | - | Default 12 or 24 hour cycle, the separator, the day period text and its position; typing accepts the locale AM/PM text and ASCII am/pm. |
 | Pagination, Carousel, Media Viewer, OTP | locale | - | Counts and positions are formatted with the locale. |
@@ -137,4 +146,5 @@ The public API of the locale and messages layer.
 | KuiMessageContext, KuiPluralForms | types | - | Helpers passed to function messages. |
 | KUI_ENGLISH_MESSAGES | KuiMessages | - | The complete English pack. |
 | KUI_LOCALE | InjectionToken | - | Root locale source: request, transfer state, navigator. |
+| startKuiCalendarWeekOn(text, firstDayOfWeek) | function | - | The same calendar text with the week starting on another day (0 is Sunday). |
 | getKuiCalendarLocaleText(locale) | function | - | Month and weekday names, first day and weekend for a locale (pure, no cache). |

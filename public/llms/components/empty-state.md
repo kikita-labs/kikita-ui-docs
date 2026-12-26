@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/empty-state
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiEmptyState from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/empty-state.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/empty-state.md
 
 ## Install
 
@@ -30,7 +30,7 @@ ng add @kikita-labs/ui
 
   <div kuiEmptyStateActions>
     <button kuiButton type="button">Create project</button>
-    <button kuiButton appearance="ghost" type="button">Import</button>
+    <button kuiButton shape="ghost" type="button">Import</button>
   </div>
 </kui-empty-state>
 ```

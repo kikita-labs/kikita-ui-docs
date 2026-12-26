@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/progress
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiProgress from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/progress.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/progress.md
 
 ## Install
 
@@ -193,7 +193,8 @@ export class ProgressColorSizeExample {}
 The host uses `role="progressbar"`, `aria-valuemin="0"`, and
 `aria-valuemax="100"`. Determinate progress also sets `aria-valuenow`.
 
-Always provide an accessible name with `aria-label` or `aria-labelledby`.
+Always provide an accessible name with `aria-label` or `aria-labelledby`. When a percentage says too
+little, add your own text with `aria-valuetext`, for example `[attr.aria-valuetext]="'File 3 of 8'"`.
 
 ## Playground
 

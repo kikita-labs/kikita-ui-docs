@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/icon
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiIcon from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/icon.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/icon.md
 
 ## Install
 
@@ -30,6 +30,22 @@ Omit `label` for decorative icons. Decorative icons render with `aria-hidden="tr
 renders synchronously. A `name` that is found in a static registry also renders synchronously, on
 the first pass, with no promise and no network request. Only names that need an async resolver
 render when it settles.
+
+### Typed icon names
+
+`KuiIconName`, the type of every icon name input, is `string` until the application declares its names. Declare
+them once, for example in `icons.d.ts`, and a misspelled name becomes a compile error:
+
+```ts
+import '@kikita-labs/ui';
+
+declare module '@kikita-labs/ui' {
+  interface KuiIconNames {
+    bell: true;
+    'chevron-down': true;
+  }
+}
+```
 
 ## Examples
 
@@ -231,7 +247,7 @@ export class SwapIconSetExample {}
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | kui-icon | Component | - | Renders an icon from a registered name, trusted inline SVG source, or image URL. |
-| name | KuiIconName \| undefined | undefined | Icon name resolved from icons registered with provideKuiIcons(), falling back to the default pinned Lucide resolver unless disabled. A name in a static registry renders on the first pass; others render when the async resolver settles. |
+| name | string \| undefined | undefined | Icon name resolved from icons registered with provideKuiIcons(), falling back to the default pinned Lucide resolver unless disabled. A name in a static registry renders on the first pass; others render when the async resolver settles. |
 | source | KuiIconContent \| undefined | undefined | Direct icon content: KuiIconGlyph data (safe from any source) or trusted static inline SVG markup. It takes precedence over name and renders synchronously. |
 | src | string \| undefined | undefined | External image URL used when no source or registered name is provided. |
 | label | string \| undefined | undefined | Accessible name for meaningful icons. Omit it for decorative icons. |
@@ -242,6 +258,8 @@ export class SwapIconSetExample {}
 | strokeWidth | number \| string \| undefined | undefined | Stroke width in glyph-grid units (24 by 24 for Lucide). Sets --kui-icon-stroke-width on the host; unset keeps the icon weight or the token of an ancestor. |
 | absoluteStrokeWidth | boolean | false | Keeps the stroke the same number of pixels at any icon size. Sets --kui-icon-vector-effect: non-scaling-stroke on the host. |
 | KuiIconGlyph / KuiIconContent | types | - | Glyph data { node, viewBox? } drawn through an allowlist, and the union of glyph data and trusted SVG markup accepted by source and by registries. |
+| KuiIconNames | interface | - | Empty interface to augment with the icon names of your application: declare module "@kikita-labs/ui" { interface KuiIconNames { bell: true } }. Then KuiIconName, the type icon registries and resolvers use, is limited to those names. Without any, a name is any string. |
+| KUI_BRAND_ICONS | KuiIconRegistry | - | The built-in brand set, registered together with the Lucide default. |
 | createKuiLucideResolver(options?) | (options?: KuiLucideResolverOptions) => KuiIconResolver | - | The safe Lucide resolver for another lucide-static version or for files you host (baseUrl, no trailing slash). Fetched text is converted to glyph data, never inserted as markup. |
 | KUI_LUCIDE_STATIC_VERSION | string | '1.51.0' | The exact lucide-static version of the default resolver. It changes only with a library release. |
 | --kui-icon-stroke-width / --kui-icon-vector-effect | CSS custom properties | - | Set by strokeWidth and absoluteStrokeWidth; set them on :root or a subtree to restyle every stroke-based icon, structural icons included. |

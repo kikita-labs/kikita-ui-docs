@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/dialog
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: kuiDialog from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/dialog.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/dialog.md
 
 ## Install
 
@@ -33,16 +33,31 @@ export function injectEditUserDialog() {
 // 3. Use in a component
 class MyPage {
   private readonly openEditUser = injectEditUserDialog();
+  private readonly destroyRef = inject(DestroyRef);
 
   edit(user: User) {
     this.openEditUser({ userId: user.id })
-      .pipe(takeUntilDestroyed())
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((result) => {
         if (result === 'saved') this.reload();
       });
   }
 }
 ```
+
+### Closing From Outside
+
+The opener returns a `KuiDialogRef`: the observable of the result that also has `close(result?)`. Use it when
+the place that opened the dialog has to close it, for example after a navigation:
+
+```ts
+const opened = this.openEditUser(data);
+opened.subscribe((result) => this.apply(result));
+
+opened.close();
+```
+
+Unsubscribing only stops listening, the dialog stays open.
 
 ## Examples
 
@@ -337,7 +352,7 @@ export class SizePreviewDialog implements KuiDialogHost<void, SizePreviewData> {
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| kuiDialog(component, config?) | (component: Type<TComponent>, config?: Omit<KuiDialogConfig, "data">) => (data: TData) => Observable<TResult \| undefined> | - | Inject-function factory. Call once per injection context to get a typed opener bound to that component. |
+| kuiDialog(component, config?) | (component: Type<TComponent>, config?: Omit<KuiDialogConfig, "data">) => (data: TData) => KuiDialogRef<TResult> | - | Inject-function factory. Call once per injection context to get a typed opener bound to that component. Each call of the opener returns a KuiDialogRef. |
 | KuiDialogHost<TResult, TData> | interface | - | Contract your dialog component implements. Requires a dialogContext property injected from KUI_DIALOG_CONTEXT. |
 | KUI_DIALOG_CONTEXT | InjectionToken<KuiDialogContext<TResult, TData>> | - | Injected inside the dialog component to read data and close the dialog. |
 | dialogContext.data | TData | - | Data passed via the opener call, e.g. openDialog(data). |
@@ -349,8 +364,11 @@ export class SizePreviewDialog implements KuiDialogHost<void, SizePreviewData> {
 | KuiDialogConfig.appearance | 'default' \| 'danger' \| 'warning' | 'default' | Colors .kui-dialog-icon via a CSS variable. Has no other visual effect. Falls back to defaults.dialog.appearance. |
 | KuiDialogConfig.dismissable | boolean | true | Allows Escape and backdrop click to close the dialog. Falls back to defaults.dialog.dismissable. |
 | KuiDialogConfig.closable | boolean | true | Shows the .kui-dialog-close button the container renders automatically, absolutely positioned top-right of the panel. |
-| KuiDialogRef<TResult> | class | - | Return type of kuiDialog(component, config). Calling it with data opens the dialog and returns Observable<TResult \| undefined>. |
-| kuiConfirm() | () => (config: KuiConfirmConfig) => Observable<boolean> | - | Inject-function for a pre-built confirmation dialog. No custom component required. |
+| KuiDialogConfig.panelClass | string \| string[] \| undefined | undefined | Class or classes for the overlay element around this dialog, for example to set --kui-dialog-* tokens for one dialog. Declare them in a global stylesheet: the overlay is outside your component. |
+| KuiDialogRef<TResult> | class extends Observable<TResult \| undefined> | - | An open dialog, returned by the opener. Subscribe to it for the result: it emits once when the dialog closes, then completes. |
+| KuiDialogRef.close(result?) | (result?: TResult) => void | - | Closes the dialog from the place that opened it, with an optional result. Does nothing when it is already closing. |
+| KuiDialogRef.afterClosed() | () => Observable<TResult \| undefined> | - | The same result as a plain observable: emits once when the dialog closes, then completes. |
+| kuiConfirm() | () => (config: KuiConfirmConfig) => KuiDialogRef<boolean> | - | Inject-function for a pre-built confirmation dialog. No custom component required. The ref emits true when confirmed and also has close(). |
 | KuiConfirmConfig.title | string | required | Header text. |
 | KuiConfirmConfig.message | string \| undefined | - | Body text. |
 | KuiConfirmConfig.appearance | KuiDialogAppearance | 'default' | Icon color and button tone. |

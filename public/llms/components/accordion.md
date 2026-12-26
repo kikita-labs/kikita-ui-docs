@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/accordion
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiAccordion from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/accordion.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/accordion.md
 
 ## Install
 
@@ -148,6 +148,48 @@ export class BasicAccordionExample {}
 }
 ```
 
+### header-accordion-example
+
+#### header-accordion-example.html
+
+```html
+<kui-accordion [headingLevel]="3">
+  <kui-accordion-item id="members">
+    <ng-template kuiAccordionHeader>Members <span kuiBadge>12</span></ng-template>
+    People with access to this workspace.
+  </kui-accordion-item>
+
+  <kui-accordion-item id="invitations">
+    <ng-template kuiAccordionHeader>Invitations <span kuiBadge>3</span></ng-template>
+    Invitations that have not been accepted yet.
+  </kui-accordion-item>
+</kui-accordion>
+```
+
+#### header-accordion-example.ts
+
+```ts
+import { Component } from '@angular/core';
+
+import { KuiAccordion, KuiAccordionHeader, KuiAccordionItem, KuiBadge } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-header-accordion-example',
+  imports: [KuiAccordion, KuiAccordionHeader, KuiAccordionItem, KuiBadge],
+  templateUrl: './header-accordion-example.html',
+  styleUrl: './header-accordion-example.scss',
+})
+export class HeaderAccordionExample {}
+```
+
+#### header-accordion-example.scss
+
+```scss
+:host {
+  display: block;
+}
+```
+
 ### icon-accordion-example
 
 #### icon-accordion-example.html
@@ -236,11 +278,13 @@ export class MultiAccordionExample {
 | mode | 'exclusive' \| 'multi' | 'exclusive' | Toggle mode. exclusive keeps a single section open at a time; multi allows any number of sections open simultaneously. A plain input, not two-way bindable. Falls back to defaults.accordion.mode. |
 | appearance | 'default' \| 'bordered' \| 'ghost' | 'default' | Container and divider treatment: default uses bottom borders between items, bordered wraps each item in its own bordered block, ghost has no borders. A plain input; falls back to defaults.accordion.appearance. |
 | size | 'xs' \| 'sm' \| 'md' \| 'lg' | 'md' | Trigger height and text size. A plain input; falls back to defaults.accordion.size, then the global defaults.size. |
+| headingLevel | number \| undefined | undefined | Makes each trigger the content of a heading of this level (1 to 6), so screen reader users can jump between the sections. Use the level that follows the heading above the accordion. There is no heading by default. |
 | expandedItems | string[] | [] | IDs of currently expanded items. The only mutable state of the accordion and the only two-way bindable one: use [(expandedItems)] or listen to (expandedItemsChange). |
-| header | string | '' | kui-accordion-item: trigger label text. |
+| header | string | '' | kui-accordion-item: trigger label text. An ng-template[kuiAccordionHeader] replaces it. |
 | id | string | auto-generated | kui-accordion-item: stable ID used for state tracking and ARIA wiring. The generated default is numbered per Angular application, so server-rendered ids match the browser. |
 | disabled | boolean | false | kui-accordion-item: removes the trigger from tab order and prevents toggling the section. |
 | kuiAccordionIcon | - | - | Marker directive for an ng-template projected into a kui-accordion-item trigger, before the label text. |
+| kuiAccordionHeader | - | - | Marker directive for an ng-template that replaces the header text of a kui-accordion-item. It renders inside the trigger button, so it must not contain controls of its own. |
 | provideKuiDefaults({ accordion }) | (defaults: KuiComponentDefaults) => Provider | - | Sets size, mode, appearance and disclosureIcon for a subtree; provideKikitaUi({ defaults }) does it for the whole application. |
 | KuiAccordionOptions | interface | - | Shape of defaults.accordion. disclosureIcon takes precedence over defaults.icons.disclosure. |
 | KuiAccordionMode / KuiAccordionAppearance | type aliases | - | Public unions of the mode and appearance values. |
@@ -249,6 +293,10 @@ export class MultiAccordionExample {
 
 Each item renders a native button trigger with `aria-expanded`, `aria-controls`,
 and a region body linked through `aria-labelledby`.
+
+Set `headingLevel` when the sections belong to the outline of the page, for example `headingLevel="3"`
+under an `h2`. Each trigger then sits in a `role="heading"` element of that level, and screen reader
+users can jump between the sections.
 
 ## Playground
 

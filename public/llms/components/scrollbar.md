@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/scrollbar
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: .kui-scroll from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/scrollbar.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/scrollbar.md
 
 ## Install
 

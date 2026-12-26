@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/card
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiCard from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/card.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/card.md
 
 ## Install
 
@@ -226,6 +226,7 @@ export class CardSizeExample {}
 | appearance | 'surface' \| 'elevated' \| 'sunken' | 'surface' | Visual surface treatment: flat surface, elevated shadow, or sunken inset. Falls back to defaults.card.appearance. |
 | size | 'xs' \| 'sm' \| 'md' \| 'lg' | 'md' | Card padding size, mapped to the shared Kikita size scale. An explicit local size wins, then defaults.card.size, then the global defaults.size. |
 | interactive | boolean | false | Enables hover and focus-visible affordances for clickable cards. Does not add semantics or keyboard behavior; choose an interactive host element (button, a) for that. |
+| KuiCardOptions | interface | - | Shape of defaults.card: size and appearance. |
 
 ## Accessibility
 

@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/button
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiButton from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/button.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/button.md
 
 ## Install
 
@@ -315,15 +315,16 @@ export class ButtonLinkExample {}
 | appearance | 'primary' \| 'danger' \| 'success' \| 'warning' \| null | null | Semantic color intent. Without an explicit value, solid and soft use primary colors and outline and ghost use their neutral defaults. |
 | size | 'xs' \| 'sm' \| 'md' \| 'lg' | 'md' | Control height and spacing size. Falls back to defaults.button.size, then the global defaults.size. |
 | wrap | boolean | false | Allows long button text to wrap instead of truncating in narrow containers. |
-| disabled | boolean | false | Disables button behavior. A button host gets the native disabled attribute; an anchor host gets aria-disabled="true", leaves the tab order and suppresses navigation. |
+| disabled | boolean | false | Disables button behavior. A button host gets the native disabled attribute; an anchor host gets aria-disabled="true", leaves the tab order, suppresses navigation and does not run (click) handlers. |
 | loading | boolean | false | Centers a kuiLoader spinner over the button content, fades the content out while keeping its layout size, sets aria-busy="true" and behaves like disabled. The button keeps full opacity instead of dimming like a disabled one. |
-| iconStart | KuiIconName \| undefined | undefined | Renders a kui-icon resolved by registered name before the projected content, without hand-projecting kui-icon. |
-| iconEnd | KuiIconName \| undefined | undefined | Renders a kui-icon resolved by registered name after the projected content, without hand-projecting kui-icon. |
+| iconStart | string \| undefined | undefined | Renders a kui-icon resolved by registered name before the projected content, without hand-projecting kui-icon. |
+| iconEnd | string \| undefined | undefined | Renders a kui-icon resolved by registered name after the projected content, without hand-projecting kui-icon. |
 | provideKuiDefaults({ button }) | (defaults: KuiComponentDefaults) => Provider | - | Scopes repeated defaults for kuiButton in a component, route or feature subtree. A nested level merges with its parent per property. Use the defaults option of provideKikitaUi for the whole application. |
 | KuiButtonOptions | interface | - | Shape of defaults.button: shape, appearance (null selects each shape neutral appearance) and size. It is the same shape as KuiButtonBaseOptions, shared with defaults.iconButton. |
 | KuiDefaults | service | - | Injectable that reads and writes defaults at runtime: get(key) returns a Signal of the effective options, set and update write to the nearest level. |
 | KuiButtonShape / KuiButtonAppearance | type aliases | - | Public unions of the shape and appearance values, exported for typed wrappers. |
 | kuiProvideButtonOptions | deprecated function | - | Forwards { button, iconButton } (KuiButtonProviderOptions) to provideKuiDefaults. Deprecated, removed in 3.0; use provideKuiDefaults. |
+| KuiButtonProviderOptions / KuiButtonPrimitiveOptions | deprecated types | - | Deprecated, removed in 3.0. Use KuiButtonOptions and KuiIconButtonOptions for the two defaults keys, or KuiButtonBaseOptions for the shape they share. |
 
 ## Accessibility
 

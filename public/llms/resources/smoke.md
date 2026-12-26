@@ -4,7 +4,7 @@
 
 - Status: available
 - Route: /resources/smoke
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 
 ## Content
 

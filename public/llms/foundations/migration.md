@@ -4,7 +4,7 @@
 
 - Status: available
 - Route: /foundations/migration
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 
 ## Content
 
@@ -46,9 +46,9 @@ Component defaults moved from six injection tokens to one mechanism, KuiDefaults
 | KUI_COMBOBOX_OPTIONS, KUI_TOOLTIP_OPTIONS, KUI_TOAST_OPTIONS | provideKuiDefaults({ combobox, tooltip, toast }) | - | The injection tokens are removed. |
 | kuiProvideButtonOptions, kuiProvideFieldOptions, kuiProvideSelectOptions | provideKuiDefaults | - | Deprecated, forward to provideKuiDefaults, removed in 3.0. |
 | kuiProvideComboboxOptions, kuiProvideTooltipOptions, provideKuiToastOptions | provideKuiDefaults | - | Deprecated, forward to provideKuiDefaults, removed in 3.0. |
-| provideKikitaUi({ tooltip }) | provideKikitaUi({ defaults: { tooltip } }) | - | Deprecated. |
+| provideKikitaUi({ tooltip }) | provideKikitaUi({ defaults: { tooltip } }) | - | Deprecated, removed in 3.0. |
 | KikitaUiDefaults | KuiComponentDefaults | - | Deprecated alias, removed in 3.0. |
-| KuiButtonOptions as { button, iconButton } | KuiButtonProviderOptions | - | KuiButtonOptions now describes one button. |
+| KuiButtonOptions as { button, iconButton } | KuiButtonProviderOptions | - | KuiButtonOptions now describes one button. The provider type is deprecated and removed in 3.0. |
 
 ### Locale and messages
 All text the library owns is a typed message with an English default.
@@ -67,6 +67,26 @@ Token names are kept with the exceptions below. Colour tokens have their own tab
 
 ### Chart behaviour
 The four charts changed their keyboard model, tooltip data and sizing.
+
+### Prepare for 3.0
+Everything in this section works in every 2.x release and is removed in 3.0, so you can replace it at any time before that.
+#### terminal
+
+```bash
+ng update @kikita-labs/ui --migrate-only --name report-deprecations
+```
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| kuiProvideButtonOptions | provideKuiDefaults({ button, iconButton }) | - | Export. |
+| kuiProvideFieldOptions, kuiProvideSelectOptions, kuiProvideComboboxOptions, kuiProvideTooltipOptions | provideKuiDefaults({ field, select, combobox, tooltip }) | - | Exports, one key each. |
+| provideKuiToastOptions | provideKuiDefaults({ toast }) | - | Export. |
+| tooltip option of provideKikitaUi | defaults.tooltip | - | Option. |
+| KuiButtonProviderOptions | KuiButtonOptions and KuiIconButtonOptions | - | Exported type. |
+| KuiButtonPrimitiveOptions | KuiButtonBaseOptions | - | Exported type. |
+| KikitaUiDefaults | KuiComponentDefaults | - | Exported type. |
+| KuiFieldAffixIcon, kuiFieldAffixIcon | <kui-icon kuiFieldAffix> | - | Directive and its attribute. |
+| KuiFieldAction, kuiFieldAction | kuiFieldAffix on the button | - | Directive and its attribute. |
+| selected of kui-tabs, kui-tree and kui-segmented | value | - | Input. |
 
 ### Verify the upgrade
 Work through these checks in order after the automatic migration.

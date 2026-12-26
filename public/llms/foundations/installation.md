@@ -4,7 +4,7 @@
 
 - Status: available
 - Route: /foundations/installation
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 
 ## Content
 
@@ -15,6 +15,11 @@ Kikita UI is published under the @kikita-labs scope on the public npm registry. 
 ```bash
 pnpm add @kikita-labs/ui
 ```
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| @angular/core, common, forms, platform-browser, cdk | ^22.0.0 | - | Any Angular 22 release. @angular/cdk is needed for the overlays. |
+| rxjs | ^7.8.0 | - | Used by the dialog, drawer and toast results. |
+| typescript | >=6.0 <7.0 | - | Optional peer. ng add and ng update need the compiler API of TypeScript 6; TypeScript 7 does not have it, and the schematics say so instead of failing. |
 
 ### Angular CLI setup
 Use the package schematic when possible. It preserves existing style entries and configures the selected Angular project.
@@ -84,7 +89,7 @@ export const appConfig = {
 ```
 
 ### Icons and Content Security Policy
-The default Lucide set is read at a pinned lucide-static version (1.51.0) and converted to glyph data, not inserted as trusted HTML.
+The default Lucide set is read at a pinned lucide-static version (1.51.0) and converted to glyph data, not inserted as trusted HTML. The generated theme style element carries the nonce of the application.
 #### app.config.ts
 
 ```ts
@@ -107,6 +112,13 @@ export const appConfig = {
 
 ```text
 connect-src 'self' https://cdn.jsdelivr.net
+```
+
+#### index.html
+
+```html
+<!-- Your server replaces the placeholder with the nonce of the response -->
+<app-root ngCspNonce="NONCE_OF_THE_RESPONSE"></app-root>
 ```
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |

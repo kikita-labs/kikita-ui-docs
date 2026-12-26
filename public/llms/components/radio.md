@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/radio
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiRadio from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/radio.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/radio.md
 
 ## Install
 
@@ -33,7 +33,8 @@ ng add @kikita-labs/ui
 ```
 
 Use a shared native `name` for mutually exclusive radio choices. Use `kui-field` for the
-field-level label, hint, error, and description wiring; keep native labels for each option.
+field-level label, hint, error, and description wiring; keep native labels for each option. Only the
+first radio takes the id the field label points at.
 
 ## Examples
 
@@ -286,9 +287,9 @@ export class RadioSizeExample {}
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Radio size mapped to Kikita radio tokens. Resolved from defaults.radio.size, then the parent field, then the global defaults.size, then md. |
+| size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Radio size. Without it: the size set on the parent kui-field, then defaults.radio.size, then the size the field resolves from its own defaults, then the global defaults.size, then md. |
 | invalid | boolean | false | Marks the radio invalid outside a kui-field error state. With [formField] the Field state wins. |
-| id | string \| undefined | undefined | Explicit id override. Inside kui-field, the field id is used when omitted. |
+| id | string \| undefined | undefined | Explicit id override. Inside kui-field only the first radio without its own id takes the id the field label points at. |
 | KuiRadioOptions | interface | - | Shape of defaults.radio: size. |
 
 ## Accessibility

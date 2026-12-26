@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/alert
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiAlert from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/alert.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/alert.md
 
 ## Install
 
@@ -292,7 +292,7 @@ export class AlertBannerExample {}
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| appearance | 'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger' | 'neutral' | Semantic type. Same five values as the toast. neutral never shows the built-in icon; danger is announced assertively, every other value politely. |
+| appearance | 'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger' | 'neutral' | Semantic type. Same five values as the toast. neutral never shows the built-in icon; danger is announced assertively and every other value politely unless live is set. |
 | shape | 'soft' \| 'outline' \| 'solid' \| undefined | undefined | Visual weight, using the button shape vocabulary. Falls back to defaults.alert.shape, then soft. |
 | size | 'sm' \| 'md' \| undefined | undefined | Padding and gap density. Falls back to defaults.alert.size, then the root defaults.size (sm or md only), then md. |
 | banner | boolean | false | Stretches the alert to the full width of its container and removes the corner radius. |
@@ -301,6 +301,7 @@ export class AlertBannerExample {}
 | showIcon | boolean \| undefined | undefined | Shows the built-in appearance icon (defaults.alert.showIcon, then true). neutral never shows one. Ignored when [kuiAlertIcon] is projected, which always renders. |
 | closable | boolean \| undefined | undefined | Shows the close button and enables (closed). Falls back to defaults.alert.closable, then true. |
 | closeLabel | string \| undefined | undefined | Accessible label for the close button. Falls back to the alert.close message (Close notification). |
+| live | 'assertive' \| 'polite' \| 'off' \| undefined | undefined | How a screen reader announces the alert: assertive interrupts, polite waits, off does not announce. Undefined follows appearance. Use off for an alert that is part of the page from the start. |
 | actionLabel | string \| undefined | undefined | Label for the inline ghost action button. Ignored when [kuiAlertActions] is projected. |
 | (action) | void | - | Emits when the action button is clicked. Not emitted for a projected [kuiAlertActions]. |
 | (closed) | void | - | Emits when the close button is clicked. The alert never removes itself; hide it with @if. |
@@ -315,7 +316,8 @@ export class AlertBannerExample {}
 - `role="alert"` + `aria-live="assertive"` + `aria-atomic="true"` only for `appearance="danger"`
   (genuinely urgent). Every other appearance uses `role="status"` + `aria-live="polite"` +
   `aria-atomic="true"` -- the same split `kuiToast()` uses, so a screen reader is not interrupted
-  by routine info/success/warning alerts.
+  by routine info/success/warning alerts. `live` overrides the choice: `assertive` gives
+  `role="alert"`, `polite` gives `role="status"`, `off` gives `role="note"` without an announcement.
 - `kui-alert` itself is not in the tab order; only its real controls (action, close) are
   focusable.
 - The close button is a `kuiIconButton` with a required accessible name (`closeLabel`, default

@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/tabs
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiTabs from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/tabs.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/tabs.md
 
 ## Install
 
@@ -259,8 +259,10 @@ export class VerticalTabsExample {
 | inverted | boolean | false | Flips the tab edge. Horizontal tabs render panels above and the indicator on top; vertical tabs render panels before the list and the indicator on the start edge. |
 | controlsPanels | boolean | true | Whether tabs expose aria-controls links to projected kuiTabPanel elements. Set to false when tabs are used as navigation and content is rendered elsewhere, such as a router-outlet. |
 | [(value)] | string | - | Value of the active tab. |
-| [(selected)] | string | - | Deprecated alias for value, kept in sync with it. Use value instead; planned for removal in the next major version. |
+| [(selected)] | string | - | Deprecated alias for value, kept in sync with it. Use value instead; planned for removal in 3.0. |
+| messages | Partial<KuiTabsMessages> \| undefined | undefined | Per-instance text overrides (scrollLeft, scrollRight, errorIndicator). They win over scoped and root messages. |
 | [kuiTab] value | string | - | Identifier for this tab trigger. Must match a kuiTabPanel value when controlsPanels is true. |
+| [kuiTab] disabled | boolean | false | Makes the tab unavailable: it takes no click and no focus, and the arrow keys skip it. A selected tab that becomes disabled keeps its panel. |
 | [kuiTab] hasError | boolean | false | Shows a small danger dot next to the tab label without changing the selected state or tab color. |
 | [kuiTab] errorLabel | string \| undefined | undefined | Screen-reader-only text announced alongside the error dot. Falls back to the tabs.errorIndicator message (has error). |
 | [kuiTabPanel] value | string | - | Identifier matching a [kuiTab] value. Panel is shown when its value matches the tabs value. |

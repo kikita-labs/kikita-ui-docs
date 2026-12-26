@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/calendar-range
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiCalendarRange from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/calendar-range.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/calendar-range.md
 
 ## Install
 
@@ -86,7 +86,7 @@ Strips the calendar's own background/border/padding. Use this when nesting it in
 <kui-calendar-range [(value)]="selectedRange" [(viewDate)]="viewDate" />
 ```
 
-`viewDate` (a first-of-month `Date`, two-way) drives which month the grid shows. Left unbound, it defaults to today's month, or the bound `value.start`'s month at construction time.
+`viewDate` (a first-of-month `Date`, two-way) drives which month the grid shows. Left unbound, it follows the month of `value.start` until the user navigates, and defaults to today's month.
 
 `showPrevNav`/`showNextNav` (`boolean`, default `true`) hide the previous/next nav button — for pairing two linked calendars a month apart (one showing month N with only "previous", the other month N+1 with only "next"); not yet wired up as a built-in range popover, but available for custom layouts.
 
@@ -364,20 +364,22 @@ export class CalendarRangeFooterExample {
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | [(value)] | KuiDateRange \| null | null | Selected range, { start: Date; end: Date \| null }. end is null while only the start has been picked; the first click after a committed range starts a new one. |
-| [(viewDate)] | Date | current month | First-of-month date that controls the visible month. Left unbound it defaults to today, or to the month of the bound value.start at construction. |
+| [(viewDate)] | Date | current month | First-of-month date that controls the visible month. Left unbound it follows the month of value.start until the user navigates, and defaults to the current month. |
 | size | 'md' \| 'sm' \| undefined | undefined | Calendar density. sm drops the border and padding for sidebars. Falls back to defaults.calendarRange.size, then the global defaults.size, then md. |
 | flat | boolean \| undefined | undefined | Strips the calendar background, border and padding, for dropdown or popover panels. Falls back to defaults.calendarRange.flat, then false. |
 | showWeekend | boolean \| undefined | undefined | Mutes the weekend days of the locale. Falls back to defaults.calendarRange.showWeekend, then true. |
 | showFooter | boolean \| undefined | undefined | Shows the built-in footer with the current value and the Today shortcut. Falls back to defaults.calendarRange.showFooter, then false. |
 | showPrevNav / showNextNav | boolean \| undefined | undefined | Hide the previous or next header navigation control, for two linked calendars a month apart. Fall back to defaults.calendarRange, then true. |
 | minDate / maxDate | Date \| undefined | undefined | Inclusive lower and upper bounds. Dates outside them are disabled. |
-| disabledDates | Date[] \| ((date: Date) => boolean) \| undefined | undefined | Individual disabled dates or a predicate evaluated for each rendered date. |
-| locale | string \| undefined | undefined | BCP 47 locale for month and weekday names, heading order, week start and weekend. It overrides the locale of the nearest KuiI18n level for this instance. |
+| disabledDates | readonly Date[] \| ((date: Date) => boolean) \| undefined | undefined | Individual disabled dates or a predicate evaluated for each rendered date. |
+| dayClass | KuiCalendarDayClass \| undefined | undefined | Function (date: Date) => string \| null \| undefined that returns extra CSS classes for a day button, the same as for kui-calendar. |
+| firstDayOfWeek | number \| undefined | undefined | First day of the week, from 0 (Sunday) to 6 (Saturday). Falls back to defaults.calendarRange.firstDayOfWeek, then the week start of the locale. |
+| locale | string \| undefined | undefined | BCP 47 locale for month and weekday names, heading order, week start and weekend. firstDayOfWeek overrides the week start. It overrides the locale of the nearest KuiI18n level for this instance. |
 | messages | Partial<KuiCalendarMessages> \| undefined | undefined | Per-instance text overrides, the same group as the calendar. They win over scoped and root messages. |
 | [kuiCalendarHeader] / [kuiCalendarFooter] | projected content | - | Replace the default header or footer entirely; the built-in block (and the showFooter toggle) renders only when nothing is projected. |
 | --kui-calendar-width | CSS custom property | 296px | Overrides the fixed calendar width, as for kui-calendar. |
 | KuiDateRange | interface | - | The value shape: { start: Date; end: Date \| null }. |
-| KuiCalendarOptions / KuiCalendarViewOptions | interfaces | - | Shape of defaults.calendarRange (size, flat, showWeekend, showFooter, showPrevNav, showNextNav, previousIcon, nextIcon), shared with kui-calendar. |
+| KuiCalendarOptions / KuiCalendarViewOptions | interfaces | - | Shape of defaults.calendarRange (size, flat, firstDayOfWeek, showWeekend, showFooter, showPrevNav, showNextNav, previousIcon, nextIcon), shared with kui-calendar. |
 
 ## Accessibility
 

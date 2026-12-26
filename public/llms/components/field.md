@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/field
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 - Import: KuiField from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.1.0/docs/field.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/field.md
 
 ## Install
 
@@ -28,6 +28,8 @@ ng add @kikita-labs/ui
 ```
 
 When `kuiInput` is projected inside `kui-field`, it receives the field id, `aria-describedby`, and invalid state automatically.
+A control with its own `id` keeps it, and the label points at that id. With several controls in one
+field the label points at the first.
 
 Use `kui-field` as the default wrapper for input-like controls whenever a visible label, hint,
 error, or required marker is needed. Do not hand-wire those pieces around Kikita inputs in docs,
@@ -226,7 +228,8 @@ export class FieldInputGroupExample {}
 | required | boolean | - | Explicit required marker override. Omit when Signal Forms can infer it. Also drives aria-required on the projected control. |
 | size | 'xs' \| 'sm' \| 'md' \| 'lg' | - | Field spacing and projected control size. Falls back to defaults.field.size, then the global defaults.size. |
 | [kuiLabel] / [kuiHint] / [kuiError] | marker directives | - | Projected label, hint and error with the same field wiring. kuiError is manual content: render it with @if. |
-| [kuiFieldAffix] | directive | - | Prefix, suffix, icon or action chrome inside the field: button hosts get action styling, kui-icon an icon slot, anything else muted text (emphasis input for full color). kuiFieldAffixIcon and kuiFieldAction are explicit overrides. |
+| [kuiFieldAffix] | directive | - | Prefix, suffix, icon or action chrome inside the field: button hosts get action styling, kui-icon an icon slot, anything else muted text (emphasis input for full color).  |
+| [kuiFieldAffixIcon] / button[kuiFieldAction] | directives | - | Deprecated, planned for removal in 3.0. Use kuiFieldAffix on a kui-icon or a button instead; it detects the look from its host. |
 | .kui-input-group / KuiInputGroup | class and directive | - | Hand-built input group chrome; the directive delegates clicks on non-interactive chrome to the first enabled control. |
 | KuiFieldOptions | interface | - | Shape of defaults.field: clearable, size and hideErrors. Controls inside the field take an explicit field size first, then their own defaults key, then defaults.field.size. |
 

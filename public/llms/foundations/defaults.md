@@ -4,7 +4,7 @@
 
 - Status: available
 - Route: /foundations/defaults
-- Package: @kikita-labs/ui@2.1.0
+- Package: @kikita-labs/ui@2.2.0
 
 ## Content
 
@@ -80,15 +80,16 @@ Anchored overlays share the placement and offset options and add their own.
 | popover | placement, offset, align, arrow, triggerType, hoverDelay | - | Built-in: bottom, 8, center, false, click, 100. |
 | menu | placement, offset, menuAlign, minWidth | - | Built-in: bottom, 4, start, none. |
 | dropdown | maxHeight, offset, closeOnSelect, panelWidth | - | Built-in: 240px, 4, true, anchor. |
-| tooltip | triggerType, placement | - | Built-in: auto, top. |
+| tooltip | triggerType, placement, offset, showDelay | - | Built-in: auto, top, 6, 0. showDelay is in ms and applies to the pointer only. |
 | dialog | size, appearance, dismissable, closable | - | Per kuiDialog call. Built-in: md, default, true, true. |
 | drawer | side, size, closeOnBackdropClick, closeOnEscape, closable | - | Built-in: right, md, true, true, true. |
+| toast | position, duration, maxVisible, showProgress, closable, showIcon | - | Built-in: bottom-center, 5000, 3, false, true, true. |
 
 ### Calendars, time, carousel and pagination
 These keys follow local input, then defaults, then the built-in default.
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| calendar, calendarRange | size, flat, showWeekend, showFooter, showPrevNav, showNextNav | - | Built-in: global size, false, true, false, true, true. The two keys are separate and share KuiCalendarViewOptions. |
+| calendar, calendarRange | size, flat, firstDayOfWeek, showWeekend, showFooter, showPrevNav, showNextNav | - | Built-in: global size, false, the locale, true, false, true, true. The two keys are separate and share KuiCalendarViewOptions. |
 | timePicker | clearable, format, hourStep, minuteStep, secondStep, showSeconds | - | Built-in: true, the hour cycle of the locale, 1, 1, 1, false. The directive pushes them into its panel. |
 | carousel | itemsPerView, loop, autoplay, autoplayInterval, showArrows, showDots, draggable | - | Built-in: 1, false, false, 4000, true, true, true. |
 | pagination | variant, siblingCount, boundaryCount, pageSizeOptions | - | Built-in: compact, 1, 1, [10, 25, 50, 100]. |
@@ -111,10 +112,12 @@ Every remaining primitive has a key. Each option resolves as local input, then d
 | avatar, avatarGroup | size, shape (avatarGroup also max) | - |  |
 | link | tone, underline | - |  |
 | separator | appearance, orientation, spacing | - |  |
+| splitter | orientation, minSize | - |  |
+| typography | variant, tone | - |  |
 | skeleton | shape, animation | - |  |
 | fileUpload | size, variant, mode | - |  |
 | otpInput | size, mask, integerOnly | - |  |
-| barChart, lineChart, donutChart, scatterChart | size, legend | - |  |
+| barChart, lineChart, donutChart, scatterChart | size, legend, tableToggle | - |  |
 
 ### Structural icons
 The icons key replaces the glyphs components draw for themselves, one glyph per role or per component slot.
@@ -134,7 +137,7 @@ The injection tokens are removed and the provider functions remain as deprecated
 | kuiProvideComboboxOptions(options) | provideKuiDefaults({ combobox: options }) | - | Deprecated wrapper, removed in 3.0. |
 | kuiProvideTooltipOptions(options) | provideKuiDefaults({ tooltip: options }) | - | Deprecated wrapper, removed in 3.0. |
 | provideKuiToastOptions(options) | provideKuiDefaults({ toast: options }) | - | Deprecated wrapper, removed in 3.0. |
-| provideKikitaUi({ tooltip }) | provideKikitaUi({ defaults: { tooltip } }) | - | Deprecated. |
-| KuiButtonOptions { button, iconButton } | KuiButtonProviderOptions | - | Deprecated; KuiButtonOptions now describes one button (shape, appearance, size). |
-| KuiButtonPrimitiveOptions | KuiButtonBaseOptions | - | Renamed. |
-| KikitaUiDefaults | KuiComponentDefaults | - | Deprecated alias. |
+| provideKikitaUi({ tooltip }) | provideKikitaUi({ defaults: { tooltip } }) | - | Deprecated, removed in 3.0. |
+| KuiButtonOptions { button, iconButton } | KuiButtonProviderOptions | - | Deprecated, removed in 3.0; KuiButtonOptions now describes one button (shape, appearance, size). |
+| KuiButtonPrimitiveOptions | KuiButtonBaseOptions | - | Deprecated alias, removed in 3.0. |
+| KikitaUiDefaults | KuiComponentDefaults | - | Deprecated alias, removed in 3.0. |
