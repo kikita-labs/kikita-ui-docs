@@ -86,7 +86,7 @@ if (staleOutputs.length === 0) {
  * `KuiMessages` interface, the member rows (name, type, default text) from each group interface.
  */
 function readMessageGroups(declarations) {
-  const root = /^interface KuiMessages \{\n([\s\S]*?)\n\}/m.exec(declarations);
+  const root = /^(?:export )?interface KuiMessages \{\n([\s\S]*?)\n\}/m.exec(declarations);
 
   if (!root) {
     throw new Error('KuiMessages interface not found in the installed typings.');
@@ -94,9 +94,10 @@ function readMessageGroups(declarations) {
 
   return [...root[1].matchAll(/\/\*\*\s*([^*]*?)\s*\*\/\s*readonly (\w+): (Kui\w+Messages);/g)].map(
     ([, note, group, interfaceName]) => {
-      const body = new RegExp(`^interface ${interfaceName} \\{\\n([\\s\\S]*?)\\n\\}`, 'm').exec(
-        declarations,
-      );
+      const body = new RegExp(
+        `^(?:export )?interface ${interfaceName} \\{\\n([\\s\\S]*?)\\n\\}`,
+        'm',
+      ).exec(declarations);
 
       if (!body) {
         throw new Error(`${interfaceName} not found in the installed typings.`);

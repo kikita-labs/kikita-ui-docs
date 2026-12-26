@@ -36,8 +36,8 @@ importers:
         specifier: ^22.0.5
         version: 22.0.7(@angular/common@22.0.5(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2))(@angular/platform-server@22.0.6(@angular/common@22.0.5(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/compiler@22.0.5)(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2))(@angular/platform-browser@22.0.5(@angular/common@22.0.5(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/router@22.0.5(@angular/common@22.0.5(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2))(@angular/platform-browser@22.0.5(@angular/common@22.0.5(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2)))(rxjs@7.8.2))
       '@kikita-labs/ui':
-        specifier: 2.1.0
-        version: 2.1.0(5e15c4a35e5e2cade7298ee74bdfbea1)
+        specifier: 2.2.0
+        version: 2.2.0(5e15c4a35e5e2cade7298ee74bdfbea1)
       express:
         specifier: ^5.1.0
         version: 5.2.1
@@ -1072,8 +1072,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kikita-labs/ui@2.1.0':
-    resolution: {integrity: sha512-ibm4oMLFFf9sFVoUFx+g6oQ/4r8mfRTUTNZjSuDCtAZg4DytsMYWgqbqWz64F/np8EE1qLsXF6h2fCV71bkbvQ==}
+  '@kikita-labs/ui@2.2.0':
+    resolution: {integrity: sha512-IVadV4A+HwUVGuMBv7y2qR22nDMEWPWwXl1gonHRoIsdD/H9M9u1/lhgFwTZyd6FgSQFmS/VMGXU8aPdmweFqA==}
     peerDependencies:
       '@angular/cdk': ^22.0.0
       '@angular/common': ^22.0.0
@@ -1081,7 +1081,7 @@ packages:
       '@angular/forms': ^22.0.0
       '@angular/platform-browser': ^22.0.0
       rxjs: ^7.8.0
-      typescript: '>=6.0'
+      typescript: '>=6.0 <7.0'
     peerDependenciesMeta:
       typescript:
         optional: true
@@ -4505,7 +4505,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  '@kikita-labs/ui@2.1.0(5e15c4a35e5e2cade7298ee74bdfbea1)':
+  '@kikita-labs/ui@2.2.0(5e15c4a35e5e2cade7298ee74bdfbea1)':
     dependencies:
       '@angular-devkit/schematics': 22.0.5(chokidar@5.0.0)
       '@angular/cdk': 22.0.3(@angular/common@22.0.5(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2))(@angular/platform-browser@22.0.5(@angular/common@22.0.5(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2)))(rxjs@7.8.2)
@@ -4514,7 +4514,6 @@ snapshots:
       '@angular/forms': 22.0.5(@angular/common@22.0.5(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2))(@angular/platform-browser@22.0.5(@angular/common@22.0.5(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/platform-browser': 22.0.5(@angular/common@22.0.5(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.0.5(@angular/compiler@22.0.5)(rxjs@7.8.2))
       rxjs: 7.8.2
-      tslib: 2.8.1
     optionalDependencies:
       typescript: 6.0.3
     transitivePeerDependencies:
