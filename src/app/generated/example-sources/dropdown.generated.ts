@@ -18,12 +18,26 @@ export const DROPDOWN_EXAMPLE_SOURCES = {
       code: "import { Component, signal } from '@angular/core';\n\nimport { KuiDropdown, KuiField, KuiOption, KuiSelect } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-field-dropdown-example',\n  imports: [KuiDropdown, KuiField, KuiOption, KuiSelect],\n  templateUrl: './field-dropdown-example.html',\n})\nexport class FieldDropdownExample {\n  protected readonly fruit = signal<string | null>(null);\n}",
     },
   ],
+  "grouped-dropdown-example": [
+    {
+      label: "grouped-dropdown-example.html",
+      filename: "grouped-dropdown-example.html",
+      language: "html",
+      code: "<kui-field label=\"Technology\">\n  <input kuiSelect [(value)]=\"technology\" placeholder=\"Pick a technology\" />\n  <kui-dropdown>\n    <div kuiOptionGroup label=\"Frontend\">\n      <div kuiOption value=\"Angular\">Angular</div>\n      <div kuiOption value=\"Svelte\">Svelte</div>\n    </div>\n    <div kuiOptionGroup label=\"Backend\">\n      <div kuiOption value=\"Go\">Go</div>\n      <div kuiOption value=\"Node.js\">Node.js</div>\n    </div>\n  </kui-dropdown>\n</kui-field>",
+    },
+    {
+      label: "grouped-dropdown-example.ts",
+      filename: "grouped-dropdown-example.ts",
+      language: "ts",
+      code: "import { Component, signal } from '@angular/core';\n\nimport { KuiDropdown, KuiField, KuiOption, KuiOptionGroup, KuiSelect } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-grouped-dropdown-example',\n  imports: [KuiDropdown, KuiField, KuiOption, KuiOptionGroup, KuiSelect],\n  templateUrl: './grouped-dropdown-example.html',\n})\nexport class GroupedDropdownExample {\n  protected readonly technology = signal<string | null>(null);\n}",
+    },
+  ],
   "panel-width-dropdown-example": [
     {
       label: "HTML",
       filename: "panel-width-dropdown-example.html",
       language: "html",
-      code: "<div class=\"panel-width-dropdown-example\">\n  <button kuiButton type=\"button\" [kuiDropdownFor]=\"anchorPanel\">panelWidth=\"anchor\"</button>\n  <kui-dropdown #anchorPanel panelWidth=\"anchor\">\n    <div kuiOption value=\"a\">Matches trigger width</div>\n  </kui-dropdown>\n\n  <button kuiButton type=\"button\" [kuiDropdownFor]=\"contentPanel\">panelWidth=\"content\"</button>\n  <kui-dropdown #contentPanel panelWidth=\"content\">\n    <div kuiOption value=\"b\">Grows with a longer content line if needed</div>\n  </kui-dropdown>\n\n  <button kuiButton type=\"button\" [kuiDropdownFor]=\"explicitPanel\">width=\"320px\"</button>\n  <kui-dropdown #explicitPanel width=\"320px\">\n    <div kuiOption value=\"c\">Always exactly 320px wide</div>\n  </kui-dropdown>\n</div>",
+      code: "<div class=\"panel-width-dropdown-example\">\n  <button kuiButton type=\"button\" [kuiDropdownFor]=\"anchorPanel\">panelWidth=\"anchor\"</button>\n  <kui-dropdown #anchorPanel panelWidth=\"anchor\">\n    <div kuiOption value=\"a\">Matches trigger width</div>\n  </kui-dropdown>\n\n  <button kuiButton type=\"button\" [kuiDropdownFor]=\"contentPanel\">panelWidth=\"content\"</button>\n  <kui-dropdown #contentPanel panelWidth=\"content\">\n    <div kuiOption value=\"b\">Grows with a longer content line if needed</div>\n  </kui-dropdown>\n\n  <button kuiButton type=\"button\" [kuiDropdownFor]=\"explicitPanel\">width=\"320px\"</button>\n  <kui-dropdown #explicitPanel width=\"320px\">\n    <div kuiOption value=\"c\">Always exactly 320px wide</div>\n  </kui-dropdown>\n\n  <button kuiButton type=\"button\" [kuiDropdownFor]=\"endPanel\">panelAlign=\"end\"</button>\n  <kui-dropdown #endPanel width=\"320px\" panelAlign=\"end\">\n    <div kuiOption value=\"d\">Lines up with the end of the trigger</div>\n  </kui-dropdown>\n</div>",
     },
     {
       label: "TS",

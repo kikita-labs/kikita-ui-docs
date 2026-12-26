@@ -52,6 +52,11 @@
       <app-time-picker-limits-example />
     </app-live-preview>
     <app-code-tabs [tabs]="limitsTabs" />
+    <p class="time-picker-page__note">
+      A <code>minTime</code> later than <code>maxTime</code> is a range over midnight: 22:00 to
+      06:00 allows 22:00 to 23:59 and 00:00 to 06:00. An empty picker then starts at
+      <code>minTime</code>.
+    </p>
   </app-doc-section>
 
   <app-doc-section

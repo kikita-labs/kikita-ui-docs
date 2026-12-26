@@ -12,6 +12,7 @@ export const PAGINATION_DOCS_MANIFEST = {
     'basic-pagination-example',
     'pagination-variants-example',
     'pagination-window-example',
+    'pagination-links-example',
     'pagination-table-example',
   ],
   loadPage: () => import('./pagination-page').then((module) => module.PaginationPage),

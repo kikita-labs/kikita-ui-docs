@@ -22,6 +22,7 @@ import {
   BasicLineChartExample,
   LineAreaChartExample,
   LineExternalLegendExample,
+  LineFixedAxisChartExample,
   LineGapsChartExample,
   LineStatesChartExample,
 } from './examples';
@@ -43,6 +44,7 @@ import {
     DocSection,
     LineAreaChartExample,
     LineExternalLegendExample,
+    LineFixedAxisChartExample,
     LineGapsChartExample,
     LineStatesChartExample,
     LivePreview,
@@ -71,6 +73,8 @@ export class LineChartPage {
   protected readonly areaTabs = LINE_CHART_EXAMPLE_SOURCES['line-area-chart-example'];
 
   protected readonly gapsTabs = LINE_CHART_EXAMPLE_SOURCES['line-gaps-chart-example'];
+
+  protected readonly fixedAxisTabs = LINE_CHART_EXAMPLE_SOURCES['line-fixed-axis-chart-example'];
 
   protected readonly legendExampleTabs = LINE_CHART_EXAMPLE_SOURCES['line-external-legend-example'];
 

@@ -17,7 +17,7 @@ import { PlaygroundRouteButton } from '@shared/docs-ui/playground-route-button';
 import { ProviderDefaultsSection } from '@shared/docs-ui/provider-defaults-section';
 import { TokenTablesSection } from '@shared/docs-ui/token-tables-section';
 
-import { BasicStepperExample } from './examples';
+import { BasicStepperExample, StepIconStepperExample } from './examples';
 import { STEPPER_API_ROWS } from './stepper.api-schema';
 import {
   STEPPER_API_DESCRIPTION,
@@ -38,6 +38,7 @@ import {
     LivePreview,
     PageHeader,
     PlaygroundRouteButton,
+    StepIconStepperExample,
   ],
   templateUrl: './stepper-page.html',
   styleUrl: './stepper-page.scss',
@@ -52,4 +53,5 @@ export class StepperPage {
   protected readonly apiRows = STEPPER_API_ROWS;
   protected readonly importTabs = STEPPER_IMPORT_TABS;
   protected readonly basicTabs = STEPPER_EXAMPLE_SOURCES['basic-stepper-example'];
+  protected readonly stepIconTabs = STEPPER_EXAMPLE_SOURCES['step-icon-stepper-example'];
 }

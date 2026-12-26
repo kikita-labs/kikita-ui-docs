@@ -17,6 +17,7 @@ import { TokenTablesSection } from '@shared/docs-ui/token-tables-section';
 
 import {
   BasicMediaViewerExample,
+  MediaViewerActionsExample,
   MediaViewerSelectExample,
   MediaViewerSingleExample,
 } from './examples';
@@ -35,6 +36,7 @@ import {
     CodeTabs,
     DocSection,
     LivePreview,
+    MediaViewerActionsExample,
     MediaViewerSelectExample,
     MediaViewerSingleExample,
     MessagesSection,
@@ -60,4 +62,6 @@ export class MediaViewerPage {
   protected readonly singleTabs = MEDIA_VIEWER_EXAMPLE_SOURCES['media-viewer-single-example'];
 
   protected readonly selectTabs = MEDIA_VIEWER_EXAMPLE_SOURCES['media-viewer-select-example'];
+
+  protected readonly actionsTabs = MEDIA_VIEWER_EXAMPLE_SOURCES['media-viewer-actions-example'];
 }

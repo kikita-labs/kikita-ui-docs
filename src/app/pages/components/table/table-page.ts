@@ -20,6 +20,7 @@ import { TokenTablesSection } from '@shared/docs-ui/token-tables-section';
 import {
   BasicSortableTableExample,
   CombinedTableExample,
+  EmptyLoadingTableExample,
   RowSelectionTableExample,
   StickyHeaderTableExample,
 } from './examples';
@@ -37,6 +38,7 @@ import { TABLE_API_DESCRIPTION, TABLE_IMPORT_TABS, TABLE_STATUS } from './table.
     CodeTabs,
     CombinedTableExample,
     DocSection,
+    EmptyLoadingTableExample,
     LivePreview,
     PageHeader,
     PlaygroundRouteButton,
@@ -64,4 +66,6 @@ export class TablePage {
   protected readonly stickyTabs = TABLE_EXAMPLE_SOURCES['sticky-header-table-example'];
 
   protected readonly combinedTabs = TABLE_EXAMPLE_SOURCES['combined-table-example'];
+
+  protected readonly emptyLoadingTabs = TABLE_EXAMPLE_SOURCES['empty-loading-table-example'];
 }

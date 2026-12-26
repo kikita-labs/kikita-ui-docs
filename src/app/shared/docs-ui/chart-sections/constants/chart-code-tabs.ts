@@ -35,6 +35,29 @@ export const CHART_LEGEND_TABS: readonly CodeTab[] = [
   },
 ];
 
+/** Code shown in the hidden series part of the behavior sections. */
+export const CHART_HIDDEN_SERIES_TABS: readonly CodeTab[] = [
+  {
+    label: 'Save and restore',
+    filename: 'dashboard.ts',
+    language: 'ts',
+    code: `protected readonly chart = viewChild.required(KuiLineChart);
+
+protected hiddenIds(): readonly string[] {
+  return this.chart()
+    .legendItems()
+    .filter((item) => item.hidden)
+    .map((item) => item.id);
+}
+
+protected hideOnly(ids: readonly string[]): void {
+  for (const item of this.chart().legendItems()) {
+    if (item.hidden !== ids.includes(item.id)) this.chart().toggleLegendItem(item.id);
+  }
+}`,
+  },
+];
+
 /** Code shown in the tooltip and value formatting part of the behavior sections. */
 export const CHART_TOOLTIP_TABS: readonly CodeTab[] = [
   {

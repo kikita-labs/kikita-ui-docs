@@ -20,8 +20,10 @@ import { TokenTablesSection } from '@shared/docs-ui/token-tables-section';
 import {
   BasicSelectExample,
   CustomValueSelectExample,
+  GroupedSelectExample,
   MultipleSelectExample,
   ObjectValueSelectExample,
+  SingleValueSelectExample,
 } from './examples';
 import { SELECT_API_ROWS } from './select.api-schema';
 import { SELECT_API_DESCRIPTION, SELECT_IMPORT_TABS, SELECT_STATUS } from './select.docs-content';
@@ -37,11 +39,13 @@ import { SELECT_API_DESCRIPTION, SELECT_IMPORT_TABS, SELECT_STATUS } from './sel
     CodeTabs,
     CustomValueSelectExample,
     DocSection,
+    GroupedSelectExample,
     LivePreview,
     MultipleSelectExample,
     ObjectValueSelectExample,
     PageHeader,
     PlaygroundRouteButton,
+    SingleValueSelectExample,
   ],
   templateUrl: './select-page.html',
   styleUrl: './select-page.scss',
@@ -62,6 +66,10 @@ export class SelectPage {
   protected readonly multipleTabs = SELECT_EXAMPLE_SOURCES['multiple-select-example'];
 
   protected readonly objectTabs = SELECT_EXAMPLE_SOURCES['object-value-select-example'];
+
+  protected readonly groupedTabs = SELECT_EXAMPLE_SOURCES['grouped-select-example'];
+
+  protected readonly singleValueTabs = SELECT_EXAMPLE_SOURCES['single-value-select-example'];
 
   protected readonly customValueTabs = SELECT_EXAMPLE_SOURCES['custom-value-select-example'];
 }

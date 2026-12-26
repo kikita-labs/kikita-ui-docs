@@ -33,7 +33,7 @@ export const TIME_PICKER_API_ROWS: readonly ApiTableRow[] = [
     type: 'Date | undefined',
     defaultValue: 'undefined',
     description:
-      'Earliest and latest selectable time of day, inclusive; only hours, minutes and seconds are read. Cells that hold no available time are disabled: with minTime 09:30 hour 9 stays available, and picking it moves the minutes to the nearest available one. A typed out-of-range time is only marked aria-invalid.',
+      'Earliest and latest selectable time of day, inclusive; only hours, minutes and seconds are read. A minTime later than maxTime is a range over midnight. Cells that hold no available time are disabled: with minTime 09:30 hour 9 stays available, and picking it moves the minutes to the nearest available one. A typed out-of-range time is only marked aria-invalid.',
   },
   {
     name: 'disabledHours',

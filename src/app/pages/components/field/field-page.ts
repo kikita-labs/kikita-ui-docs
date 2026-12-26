@@ -23,6 +23,7 @@ import {
 import { FIELD_API_ROWS } from './field.api-schema';
 import {
   FIELD_API_DESCRIPTION,
+  FIELD_ERROR_MESSAGE_TABS,
   FIELD_FORMS_TABS,
   FIELD_IMPORT_TABS,
   FIELD_LABEL_TABS,
@@ -62,5 +63,6 @@ export class FieldPage {
   protected readonly affixTabs = FIELD_EXAMPLE_SOURCES['field-affix-example'];
   protected readonly groupTabs = FIELD_EXAMPLE_SOURCES['field-input-group-example'];
   protected readonly formsTabs = FIELD_FORMS_TABS;
+  protected readonly errorMessageTabs = FIELD_ERROR_MESSAGE_TABS;
   protected readonly labelTabs = FIELD_LABEL_TABS;
 }

@@ -1,0 +1,12 @@
+<kui-field label="Skill">
+  <input kuiSelect [(value)]="skill" placeholder="Select a skill..." />
+  <kui-dropdown>
+    @for (group of skillGroups; track group.name) {
+      <div kuiOptionGroup [label]="group.name">
+        @for (item of group.items; track item) {
+          <div kuiOption [value]="item">{{ item }}</div>
+        }
+      </div>
+    }
+  </kui-dropdown>
+</kui-field>

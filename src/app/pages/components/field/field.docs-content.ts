@@ -39,6 +39,37 @@ export const FIELD_FORMS_TABS: readonly CodeTab[] = [
   },
 ];
 
+export const FIELD_ERROR_MESSAGE_TABS: readonly CodeTab[] = [
+  {
+    label: 'errorMessage',
+    filename: 'app.config.ts',
+    language: 'ts',
+    code: `const texts: Partial<Record<string, string>> = {
+  required: 'Fill in this field',
+  email: 'Enter an email',
+};
+
+provideKikitaUi({
+  defaults: { field: { errorMessage: (error) => texts[error.kind] } },
+});`,
+  },
+  {
+    label: 'All errors at once',
+    filename: 'login.html',
+    language: 'html',
+    code: `<kui-field label="Password">
+  <input kuiInput type="password" [formField]="loginForm.password" />
+  @if (loginForm.password().touched() && loginForm.password().invalid()) {
+    <div kuiError>
+      @for (error of loginForm.password().errors(); track error.kind) {
+        <div>{{ texts[error.kind] }}</div>
+      }
+    </div>
+  }
+</kui-field>`,
+  },
+];
+
 export const FIELD_LABEL_TABS: readonly CodeTab[] = [
   {
     label: 'kuiLabel',

@@ -56,6 +56,7 @@ describe('ToastPage', () => {
       'usage',
       'persistent-lifecycle',
       'with-action',
+      'template-icon',
       'positions',
       'provider-defaults',
       'theming-tokens',
@@ -71,6 +72,7 @@ describe('ToastPage', () => {
       'Danger',
       'Info',
       'Delete message',
+      'Export report',
       'top-start',
       'top-center',
       'top-end',
@@ -78,6 +80,19 @@ describe('ToastPage', () => {
       'bottom-center',
       'bottom-end',
     ]);
+  });
+
+  it('shows the template and the icon of the template example', async () => {
+    const root = fixture.nativeElement as HTMLElement;
+
+    root.querySelector<HTMLButtonElement>('app-toast-template-example button')?.click();
+    await fixture.whenStable();
+
+    const region = document.querySelector('kui-toast-region');
+
+    expect(region?.textContent).toContain('report.pdf');
+    expect(region?.querySelector('a[href="/components"]')).not.toBeNull();
+    expect(region?.querySelector('path[d="M14 2v6h6"]')).not.toBeNull();
   });
 
   it('keeps manifest loaders and generated example ownership aligned', async () => {
@@ -93,6 +108,7 @@ describe('ToastPage', () => {
       'basic-toast-example',
       'toast-action-example',
       'toast-position-example',
+      'toast-template-example',
     ]);
     expect(Object.keys(TOAST_EXAMPLE_SOURCES).sort()).toEqual(
       [...TOAST_DOCS_MANIFEST.exampleIds].sort(),

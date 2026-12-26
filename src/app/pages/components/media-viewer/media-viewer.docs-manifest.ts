@@ -10,6 +10,7 @@ export const MEDIA_VIEWER_DOCS_MANIFEST = {
   status: 'available',
   exampleIds: [
     'basic-media-viewer-example',
+    'media-viewer-actions-example',
     'media-viewer-single-example',
     'media-viewer-select-example',
   ],

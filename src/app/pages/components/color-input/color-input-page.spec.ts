@@ -45,6 +45,7 @@ describe('ColorInputPage', () => {
     expect(sectionIds).toEqual([
       'import',
       'usage',
+      'presets',
       'provider-defaults',
       'theming-tokens',
       'messages',
@@ -64,7 +65,10 @@ describe('ColorInputPage', () => {
 
     expect(pageType).toBe(ColorInputPage);
     expect(isStandalone(playgroundType)).toBe(true);
-    expect(COLOR_INPUT_DOCS_MANIFEST.exampleIds).toEqual(['basic-color-input-example']);
+    expect(COLOR_INPUT_DOCS_MANIFEST.exampleIds).toEqual([
+      'basic-color-input-example',
+      'color-input-presets-example',
+    ]);
     expect(Object.keys(COLOR_INPUT_EXAMPLE_SOURCES).sort()).toEqual(
       [...COLOR_INPUT_DOCS_MANIFEST.exampleIds].sort(),
     );

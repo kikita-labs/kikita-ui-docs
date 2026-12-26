@@ -79,6 +79,19 @@ describe('ColorInputPlaygroundPage', () => {
     );
   });
 
+  it('shows the chosen presets in the snippet', () => {
+    const root = fixture.nativeElement as HTMLElement;
+
+    [...root.querySelectorAll<HTMLButtonElement>('[role="radio"]')]
+      .find((button) => button.textContent?.trim() === 'named colors')
+      ?.click();
+    fixture.detectChanges();
+
+    expect(root.querySelector<HTMLElement>('.code-tabs__fallback code')?.textContent).toContain(
+      '[presets]="palette"',
+    );
+  });
+
   it('has no automated accessibility violations', async () => {
     await expectNoAxeViolations(fixture.nativeElement as HTMLElement);
   });

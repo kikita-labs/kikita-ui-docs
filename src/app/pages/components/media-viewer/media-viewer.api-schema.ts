@@ -25,7 +25,7 @@ export const MEDIA_VIEWER_API_ROWS: readonly ApiTableRow[] = [
     name: 'maxZoom',
     type: 'number | undefined',
     defaultValue: '3',
-    description: 'Upper zoom bound.',
+    description: 'Upper zoom bound, also for the double click and double tap zoom.',
   },
   {
     name: 'zoomStep',
@@ -48,11 +48,18 @@ export const MEDIA_VIEWER_API_ROWS: readonly ApiTableRow[] = [
       'Text overrides for this viewer: name, zoom, close, previous, next, thumbnail, position, load error and empty texts. They win over scoped and root messages.',
   },
   {
+    name: 'actions',
+    type: 'TemplateRef<KuiMediaViewerActionsContext> | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Own buttons in the toolbar, before the zoom buttons. Context: $implicit is the KuiMediaViewerItem on screen, index its position in items. Not drawn when items is empty.',
+  },
+  {
     name: 'onIndexChange',
     type: '(index: number) => void',
     defaultValue: '-',
     description:
-      'Called once on open with the clamped initial index and on every Prev, Next, thumbnail or keyboard navigation.',
+      'Called once on open with the clamped initial index and on every navigation: Prev, Next, thumbnail, swipe or keyboard.',
   },
   {
     name: 'KuiMediaViewerItem.id',

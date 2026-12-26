@@ -5,7 +5,8 @@ export const AVATAR_API_ROWS: readonly ApiTableRow[] = [
     name: 'src',
     type: 'string | undefined',
     defaultValue: 'undefined',
-    description: 'Image URL. Falls back to initials, then the icon fallback, on load error.',
+    description:
+      'Image URL. Falls back to an own icon, then initials, then the person icon, on load error.',
   },
   {
     name: 'name',
@@ -61,6 +62,20 @@ export const AVATAR_API_ROWS: readonly ApiTableRow[] = [
       'Renders the avatar using the internal [kuiSkeleton] loading treatment and hides avatar content.',
   },
   {
+    name: 'imageLoading',
+    type: `'eager' | 'lazy' | undefined`,
+    defaultValue: 'undefined',
+    description:
+      'Native loading attribute of the image. Use lazy in long lists. Not the same as loading, which is the skeleton state.',
+  },
+  {
+    name: '[kuiAvatarIcon]',
+    type: 'directive',
+    defaultValue: '-',
+    description:
+      'Marks an svg or a kui-icon inside kui-avatar that replaces the initials and the person icon. It gets the size and color of the built-in icon and is hidden from assistive technology. Class: KuiAvatarIcon.',
+  },
+  {
     name: 'messages',
     type: 'Partial<KuiAvatarMessages> | undefined',
     defaultValue: 'undefined',
@@ -71,7 +86,7 @@ export const AVATAR_API_ROWS: readonly ApiTableRow[] = [
     name: 'kui-avatar-group avatars',
     type: 'readonly KuiAvatarItem[]',
     defaultValue: '[]',
-    description: 'Items rendered by the group. Each item accepts the same fields as kui-avatar.',
+    description: 'Items rendered by the group. See KuiAvatarItem for the fields.',
   },
   {
     name: 'kui-avatar-group max',
@@ -93,6 +108,19 @@ export const AVATAR_API_ROWS: readonly ApiTableRow[] = [
     defaultValue: `'circle'`,
     description:
       'Shape applied to every avatar in the group, including the overflow avatar. Falls back to defaults.avatarGroup.shape.',
+  },
+  {
+    name: 'kui-avatar-group imageLoading',
+    type: `'eager' | 'lazy' | undefined`,
+    defaultValue: 'undefined',
+    description: 'Native loading attribute of every image in the group.',
+  },
+  {
+    name: 'ng-template[kuiAvatarOverflow]',
+    type: 'KuiAvatarOverflowContext',
+    defaultValue: '-',
+    description:
+      'Draws the content of the +N circle of kui-avatar-group. Context: $implicit is the number of hidden avatars, avatars is the hidden KuiAvatarItem list. Drawn only when avatars are hidden. Class: KuiAvatarOverflow.',
   },
   {
     name: 'kui-avatar-group label',

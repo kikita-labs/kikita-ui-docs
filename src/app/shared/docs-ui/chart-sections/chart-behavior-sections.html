@@ -11,8 +11,8 @@
           >. A point with a non-finite <code>x</code>, <code>y</code> or <code>r</code> is dropped.
         </li>
         <li>
-          Both axes are independent numeric domains computed from the data extent. Zero is not
-          forced, and hiding a series keeps the scale.
+          Both axes are independent numeric domains computed from the data extent, or from the
+          bounds in <code>axes</code>. Zero is not forced, and hiding a series keeps the scale.
         </li>
       }
       @case ('donut') {
@@ -35,8 +35,9 @@
           <code>0</code>.
         </li>
         <li>
-          The value domain is <code>[min(0, min), max(0, max)]</code> over all series, so the value
-          axis always includes <code>0</code> and is never log-scaled or clamped.
+          The value domain is <code>[min(0, min), max(0, max)]</code> over all series, so by default
+          the value axis includes <code>0</code>. Bounds in <code>axes</code> replace it (see Axis
+          bounds and step). The axis is never log-scaled.
           @if (type() === 'bar') {
             Stacked bars compute it per category, with positive and negative sums separate and
             hidden series excluded.
@@ -104,24 +105,99 @@
     is the template's job.
   </p>
   <app-code-tabs [tabs]="legendTabs" />
+  <h3 class="chart-sections__subheading">Saving hidden series</h3>
+  <p class="chart-sections__note">
+    There is no input for hidden series. Read <code>legendItems()</code> to save which
+    @if (type() === 'donut') {
+      slices
+    } @else {
+      series
+    }
+    are hidden, and call <code>toggleLegendItem(id)</code> to restore them or to keep two charts the
+    same. Give each one a stable <code>id</code>.
+  </p>
+  <app-code-tabs [tabs]="hiddenSeriesTabs" />
 </app-doc-section>
+
+@if (type() !== 'donut') {
+  <app-doc-section
+    anchor="axis-bounds"
+    heading="Axis bounds and step"
+    description="axes.yMin, axes.yMax and axes.yStep fix the ends of the value axis and the distance between its labels, for example for a percent axis or for two charts that share a scale."
+  >
+    <ul class="chart-sections__notes">
+      <li>A bound is exact, and an end you leave out stays automatic.</li>
+      <li>
+        Labels are multiples of <code>yStep</code>, or start at <code>yMin</code> when both are set:
+        <code>yMin: 1, yStep: 2</code> gives 1, 3, 5. Without a step they are round values inside
+        the bounds. Labels that would touch are left out.
+      </li>
+      @switch (type()) {
+        @case ('bar') {
+          <li>
+            Bounds only extend the axis. A bound that would cut a bar or the zero line is ignored,
+            because the length of a bar is its value.
+          </li>
+          <li>
+            In a horizontal chart <code>yMin</code>, <code>yMax</code> and <code>yStep</code> still
+            describe the value axis, which is then drawn along the bottom.
+          </li>
+        }
+        @case ('scatter') {
+          <li>
+            <code>xMin</code>, <code>xMax</code> and <code>xStep</code> do the same for the
+            horizontal axis. A point outside either axis is not drawn.
+          </li>
+        }
+        @default {
+          <li>
+            The line is cut at the plot area. A point outside the axis has no marker, tooltip or
+            keyboard stop, but the table still lists it.
+          </li>
+          <li>
+            With <code>area</code>, the fill stands on the end of the axis when <code>0</code> is
+            off it, so its height no longer shows the value. Prefer a plain line there.
+          </li>
+        }
+      }
+      <li>
+        A minimum that is not below the maximum, a step that is not positive and a step that gives
+        more than 100 parts are ignored, with one warning in development mode.
+      </li>
+      <li>
+        The default number format is compact and rounds 98.5 to 99. Give an axis with a narrow range
+        its own <code>valueFormat</code>.
+      </li>
+    </ul>
+  </app-doc-section>
+}
 
 <app-doc-section
   anchor="sizes"
   heading="Sizes"
-  description="size sets the plot height in CSS pixels; the chart follows the width of its container."
+  description="The chart follows the width of its container. size chooses one of three heights, and height sets any other height in CSS pixels and wins over size."
 >
   <ul class="chart-sections__notes">
     @if (type() === 'donut') {
       <li>
-        <code>size</code> is <code>sm</code>, <code>md</code> or <code>lg</code> (default
-        <code>md</code>): a square of up to 200, 280 or 360px. The donut has no text, so it stays
-        CSS-scaled to <code>min(container, size)</code> and centered.
+        The donut is a square as wide as its container, whatever the <code>size</code>.
+        <code>size</code> sets only the units it is drawn in and the height of the empty
+        composition: 200, 280 or 360px.
+      </li>
+      <li>
+        To limit the donut, set <code>height</code> or the width of the container.
+        <code>height</code> is the largest side of the square in CSS pixels, and the donut is
+        centered.
       </li>
     } @else {
       <li>
         <code>size</code> is <code>sm</code>, <code>md</code> or <code>lg</code> (default
         <code>md</code>): a plot height of 200, 280 or 360px.
+      </li>
+      <li>
+        <code>height</code> is the height of the graphic, the loading placeholder and the empty
+        composition. The legend and the table button come below it. When a low chart has no room for
+        every value label, the labels that would touch are left out.
       </li>
       <li>
         The chart measures its container with a <code>ResizeObserver</code> and draws at one user
@@ -144,6 +220,10 @@
         passing it in.
       </li>
     }
+    <li>
+      <code>height</code> is a number of pixels, not a CSS length, because the scale is computed
+      from it, also on the server. A value that is not a positive number is ignored.
+    </li>
   </ul>
 </app-doc-section>
 

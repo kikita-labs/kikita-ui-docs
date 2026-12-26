@@ -29,6 +29,11 @@
     description="Items support metadata for rendering and keywords for search matching."
   >
     <app-code-tabs [tabs]="itemTabs" />
+    <p class="command-palette-page__note">
+      <code>icon</code> is text or a symbol, and <code>glyph</code> is an SVG icon as glyph data.
+      The icon data of <code>@lucide/icons</code> has this format. <code>glyph</code> wins when both
+      are set. Both are decorative, so the <code>label</code> has to name the command.
+    </p>
   </app-doc-section>
 
   <app-doc-section

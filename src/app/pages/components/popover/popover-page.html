@@ -23,6 +23,12 @@
       <app-basic-popover-example />
     </app-live-preview>
     <app-code-tabs [tabs]="basicTabs" />
+    <p class="popover-page__note">
+      A panel that is too high for the free space on its side of the trigger scrolls its content;
+      the arrow stays in place. Set <code>--kui-popover-max-height</code> for a lower limit. A panel
+      that does not fit at its <code>placement</code> and <code>align</code> takes another alignment
+      or side, or moves sideways, to stay on the screen.
+    </p>
   </app-doc-section>
 
   <app-doc-section
@@ -83,6 +89,7 @@
         <code>mouseleave</code> starts a <code>hoverDelay</code> timer that a mouseenter on the
         panel cancels.
       </li>
+      <li>Content that scrolls is a tab stop, so the arrow keys can scroll it.</li>
       <li>
         With <code>prefers-reduced-motion</code> the panel animates opacity only, with no slide.
       </li>

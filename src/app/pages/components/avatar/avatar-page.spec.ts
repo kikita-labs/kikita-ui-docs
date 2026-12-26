@@ -46,6 +46,7 @@ describe('AvatarPage', () => {
       'import',
       'usage',
       'sizes-and-shapes',
+      'own-icon',
       'status',
       'avatar-group',
       'interactive-avatar',
@@ -75,6 +76,8 @@ describe('AvatarPage', () => {
     expect(AVATAR_DOCS_MANIFEST.exampleIds).toEqual([
       'avatar-button-example',
       'avatar-group-example',
+      'avatar-icon-example',
+      'avatar-overflow-example',
       'avatar-sizes-shapes-example',
       'avatar-status-example',
       'basic-avatar-example',

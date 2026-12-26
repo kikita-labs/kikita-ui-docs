@@ -55,9 +55,25 @@
   </app-doc-section>
 
   <app-doc-section
+    anchor="own-actions"
+    heading="Own actions"
+    description="Pass a template as actions to put your own buttons, such as Download or Share, into the toolbar before the zoom buttons. Its context holds the photo on screen and its index."
+  >
+    <app-live-preview previewLabel="Viewer with a download action">
+      <app-media-viewer-actions-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="actionsTabs" />
+    <p class="media-viewer-page__note">
+      <code>items</code> is fixed while the viewer is open. An action that removes the photo has to
+      close the viewer with <code>close()</code> of the returned reference, and can open it again
+      with the new list.
+    </p>
+  </app-doc-section>
+
+  <app-doc-section
     anchor="interaction"
     heading="Pointer, wheel and touch"
-    description="Zoom and pan follow the pointer devices."
+    description="Swipe, zoom and pan with touch, mouse and trackpad."
   >
     <ul class="media-viewer-page__notes">
       <li>
@@ -75,6 +91,15 @@
       </li>
       <li>
         A touchscreen two-finger pinch zooms continuously, scaling from where the pinch began.
+      </li>
+      <li>
+        While the photo is not zoomed in, a one-finger swipe to the left goes to the next photo and
+        one to the right to the previous. It changes the photo when the finger lifts, does not wrap,
+        and a mouse or pen drag does not do it.
+      </li>
+      <li>
+        A double click or double tap zooms to 2, or to <code>maxZoom</code> when that is lower, and
+        back to 1 when the photo is already zoomed in.
       </li>
     </ul>
   </app-doc-section>
@@ -112,6 +137,14 @@
         Close, Prev, Next, Zoom in and Zoom out are icon buttons that get the native
         <code>disabled</code> at their bounds; when the pressed button is disabled this way, the
         focus moves to the other one of its pair. Prev and Next are not rendered for a single photo.
+      </li>
+      <li>
+        Buttons from <code>actions</code> come first in the toolbar and in the tab order, but
+        opening the viewer still puts the focus on Zoom in. Give each one an accessible name.
+      </li>
+      <li>
+        The swipe and the double tap are only shortcuts: the buttons, thumbnails and arrow keys do
+        the same with a single press.
       </li>
       <li>
         Every thumbnail is a real button named <code>Go to photo N of total</code> with

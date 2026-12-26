@@ -1,0 +1,36 @@
+<label class="empty-loading-table-example__switch">
+  <input kuiSwitch type="checkbox" [checked]="loading()" (change)="loading.set(!loading())" />
+  <span>Loading</span>
+</label>
+
+<table kuiTable [data]="users()" #table="kuiTable" [attr.aria-busy]="loading() ? 'true' : null">
+  <thead>
+    <tr kuiThGroup>
+      <th kuiTh>Name</th>
+      <th kuiTh>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    @if (loading()) {
+      @for (placeholder of [1, 2, 3]; track placeholder) {
+        <tr>
+          <td kuiCell><span kuiSkeleton></span></td>
+          <td kuiCell><span kuiSkeleton shape="badge"></span></td>
+        </tr>
+      }
+    } @else {
+      @for (user of table.sortedData(); track user.id) {
+        <tr kuiRow [value]="user">
+          <td kuiCell>{{ user.name }}</td>
+          <td kuiCell>{{ user.status }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td kuiCell colspan="2">
+            <kui-empty-state context="no-results" heading="No users found" />
+          </td>
+        </tr>
+      }
+    }
+  </tbody>
+</table>

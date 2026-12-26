@@ -45,6 +45,7 @@ describe('StepperPage', () => {
     expect(sectionIds).toEqual([
       'import',
       'usage',
+      'step-icons',
       'provider-defaults',
       'theming-tokens',
       'messages',
@@ -53,6 +54,7 @@ describe('StepperPage', () => {
       'migration',
     ]);
     expect(root.querySelector('app-live-preview kui-stepper')).not.toBeNull();
+    expect(root.querySelectorAll('app-step-icon-stepper-example kui-icon')).toHaveLength(2);
     expect(root.textContent).toContain('Review');
   });
 
@@ -64,7 +66,10 @@ describe('StepperPage', () => {
 
     expect(pageType).toBe(StepperPage);
     expect(isStandalone(playgroundType)).toBe(true);
-    expect(STEPPER_DOCS_MANIFEST.exampleIds).toEqual(['basic-stepper-example']);
+    expect(STEPPER_DOCS_MANIFEST.exampleIds).toEqual([
+      'basic-stepper-example',
+      'step-icon-stepper-example',
+    ]);
     expect(Object.keys(STEPPER_EXAMPLE_SOURCES).sort()).toEqual(
       [...STEPPER_DOCS_MANIFEST.exampleIds].sort(),
     );

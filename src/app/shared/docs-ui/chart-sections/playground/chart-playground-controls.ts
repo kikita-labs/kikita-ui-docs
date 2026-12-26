@@ -1,8 +1,9 @@
 import { PLAYGROUND_MESSAGES_CONTROL } from '@shared/docs-ui/api-playground';
 
-/** Controls every chart playground shares (size, legend, formatting, naming, states). */
+/** Controls every chart playground shares (size, height, legend, formatting, naming, states). */
 export const CHART_PLAYGROUND_COMMON_CONTROLS = [
   { key: 'size', label: 'size', kind: 'enum', options: ['sm', 'md', 'lg'], defaultValue: 'md' },
+  { key: 'height', label: 'height (0 = by size)', kind: 'number', defaultValue: 0 },
   {
     key: 'legend',
     label: 'legend',

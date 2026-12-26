@@ -23,6 +23,12 @@
       <app-basic-menu-example />
     </app-live-preview>
     <app-code-tabs [tabs]="basicTabs" />
+    <p class="menu-page__note">
+      Bind <code>[(open)]</code> to open and close the menu from code, or listen to
+      <code>(openChange)</code>, for example to load the items when the menu opens. The menu opens
+      at its <code>[kuiMenuFor]</code> trigger. <code>openChange</code> emits
+      <code>false</code> after the exit animation.
+    </p>
   </app-doc-section>
 
   <app-doc-section
@@ -70,6 +76,12 @@
       <li><code>Home</code>, <code>End</code>, and arrow keys move focus inside the menu.</li>
       <li>Typing the first letters of an item moves focus to it.</li>
       <li><code>Escape</code> closes the menu and returns focus to the trigger.</li>
+      <li>
+        Writing <code>true</code> to <code>open</code> does not move focus into the menu. When the
+        keyboard starts the action, call <code>menu.openFor(element, 'first')</code>, which also
+        focuses the first item. Closing with <code>open</code> returns focus to the trigger unless
+        the user already moved it out of the menu.
+      </li>
       <li><code>Tab</code> closes the menu and moves on to the element after the trigger.</li>
       <li>
         With <code>prefers-reduced-motion: reduce</code> the menu closes immediately instead of

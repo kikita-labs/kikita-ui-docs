@@ -48,6 +48,17 @@
   </app-doc-section>
 
   <app-doc-section
+    anchor="fixed-axis"
+    heading="Fixed value axis"
+    description="yMin, yMax and yStep in axes fix the scale, so small changes stay visible. height sets the height in pixels. The narrow range needs its own valueFormat, because the default format rounds."
+  >
+    <app-live-preview previewLabel="Line chart with a fixed value axis">
+      <app-line-fixed-axis-chart-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="fixedAxisTabs" />
+  </app-doc-section>
+
+  <app-doc-section
     anchor="external-legend"
     heading="External legend"
     description="Hide the inline legend and render it anywhere with kui-chart-legend and a template reference variable."

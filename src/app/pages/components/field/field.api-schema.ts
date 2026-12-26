@@ -69,6 +69,6 @@ export const FIELD_API_ROWS: readonly ApiTableRow[] = [
     type: 'interface',
     defaultValue: '-',
     description:
-      'Shape of defaults.field: clearable, size and hideErrors. Controls inside the field take an explicit field size first, then their own defaults key, then defaults.field.size.',
+      'Shape of defaults.field: clearable, size, hideErrors and errorMessage, the text for a Signal Forms error without a message. Controls inside the field take an explicit field size first, then their own defaults key, then defaults.field.size.',
   },
 ];

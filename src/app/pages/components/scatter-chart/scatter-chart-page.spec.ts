@@ -49,6 +49,7 @@ describe('ScatterChartPage', () => {
       'states',
       'data',
       'legend',
+      'axis-bounds',
       'sizes',
       'loading-empty',
       'tooltip',

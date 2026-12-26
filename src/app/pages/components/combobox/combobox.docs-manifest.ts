@@ -13,6 +13,7 @@ export const COMBOBOX_DOCS_MANIFEST = {
     'basic-combobox-example',
     'combobox-field-states-example',
     'free-combobox-example',
+    'grouped-combobox-example',
   ],
   loadPage: () => import('./combobox-page').then((module) => module.ComboboxPage),
   loadPlayground: () =>

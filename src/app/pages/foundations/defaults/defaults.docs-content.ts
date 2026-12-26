@@ -86,8 +86,8 @@ export const DEFAULTS_OVERLAYS_ROWS = [
   },
   {
     name: 'dropdown',
-    type: 'maxHeight, offset, closeOnSelect, panelWidth',
-    description: 'Built-in: 240px, 4, true, anchor.',
+    type: 'maxHeight, offset, closeOnSelect, panelWidth, panelAlign',
+    description: 'Built-in: 240px, 4, true, anchor, start.',
   },
   {
     name: 'tooltip',
@@ -143,9 +143,14 @@ export const DEFAULTS_OTHER_ROWS = [
     description: '',
   },
   {
-    name: 'input, textarea, checkbox, radio, switch, colorInput',
+    name: 'input, textarea, checkbox, radio, switch',
     type: 'size',
     description: '',
+  },
+  {
+    name: 'colorInput',
+    type: 'size, presets',
+    description: 'presets are the swatches of the picker; an empty list hides the row.',
   },
   {
     name: 'numberInput',

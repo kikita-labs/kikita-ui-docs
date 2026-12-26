@@ -50,6 +50,31 @@
     <app-code-tabs [tabs]="confirmTabs" />
   </app-doc-section>
 
+  <app-doc-section
+    anchor="async-confirm"
+    heading="Asynchronous confirm"
+    description="Give kuiConfirm() an onConfirm when the confirmed action takes time. The dialog stays open with a busy confirm button until the returned promise resolves or the observable completes, and then closes with true."
+  >
+    <app-live-preview previewLabel="Confirm dialog that waits for a request">
+      <app-dialog-async-confirm-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="asyncConfirmTabs" />
+    <ul class="dialog-page__notes">
+      <li>
+        Return <code>false</code>, or an observable whose last value is <code>false</code>, to keep
+        the dialog open. It becomes usable again.
+      </li>
+      <li>
+        An error also keeps it open and goes to the <code>ErrorHandler</code> of Angular. The dialog
+        shows no error text, so tell the user yourself, for example with a toast.
+      </li>
+      <li>
+        Closing the dialog through its <code>KuiDialogRef</code> unsubscribes from the observable. A
+        promise cannot be cancelled; its outcome is ignored.
+      </li>
+    </ul>
+  </app-doc-section>
+
   <app-provider-defaults-section [groups]="defaults" />
 
   <app-token-tables-section
@@ -90,6 +115,11 @@
       <li>
         Backdrop dismissal only applies when the pointer interaction starts on the backdrop;
         selecting text or dragging from inside the panel cannot close the dialog accidentally.
+      </li>
+      <li>
+        While <code>onConfirm</code> runs, the confirm button is busy, the cancel button is disabled
+        and focus stays in the dialog. When the dialog becomes usable again, focus goes to the
+        confirm button.
       </li>
       <li>Page scroll is blocked via the CDK block scroll strategy while any dialog is open.</li>
       <li>

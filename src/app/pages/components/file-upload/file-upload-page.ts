@@ -17,7 +17,7 @@ import { PlaygroundRouteButton } from '@shared/docs-ui/playground-route-button';
 import { ProviderDefaultsSection } from '@shared/docs-ui/provider-defaults-section';
 import { TokenTablesSection } from '@shared/docs-ui/token-tables-section';
 
-import { BasicFileUploadExample } from './examples';
+import { BasicFileUploadExample, FileUploadItemExample } from './examples';
 import { FILE_UPLOAD_API_ROWS } from './file-upload.api-schema';
 import {
   FILE_UPLOAD_API_DESCRIPTION,
@@ -35,6 +35,7 @@ import {
     BasicFileUploadExample,
     CodeTabs,
     DocSection,
+    FileUploadItemExample,
     LivePreview,
     PageHeader,
     PlaygroundRouteButton,
@@ -52,4 +53,5 @@ export class FileUploadPage {
   protected readonly apiRows = FILE_UPLOAD_API_ROWS;
   protected readonly importTabs = FILE_UPLOAD_IMPORT_TABS;
   protected readonly basicTabs = FILE_UPLOAD_EXAMPLE_SOURCES['basic-file-upload-example'];
+  protected readonly itemTabs = FILE_UPLOAD_EXAMPLE_SOURCES['file-upload-item-example'];
 }

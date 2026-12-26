@@ -72,8 +72,26 @@
   </app-doc-section>
 
   <app-doc-section
+    anchor="template-icon"
+    heading="Template and icon"
+    description="template replaces message with your own content, such as a link, a list or bold text. Its context holds the KuiToastRef. icon replaces the icon of the appearance for one toast, and gives a neutral toast one."
+  >
+    <app-live-preview previewLabel="Toast with a template and an icon">
+      <app-toast-template-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="templateTabs" />
+    <p class="toast-page__note">
+      The toast can stay open after the component that declares the template is destroyed, for
+      example after a navigation. Its content keeps working, so do not rely on anything the
+      component releases on destroy.
+      <code>ref.update({{ '{' }} template: undefined {{ '}' }})</code> goes back to
+      <code>message</code>.
+    </p>
+  </app-doc-section>
+
+  <app-doc-section
     heading="Positions"
-    description="The toast region renders at one of six positions. top-* stacks grow downward; bottom-* stacks grow upward, keeping the newest toast closest to the viewport edge. setPosition() changes the shared region at runtime and is intended for interactive demos like this one; prefer defaults.toast.position for real app configuration."
+    description="The toast region renders at one of six positions. top-* stacks grow downward; bottom-* stacks grow upward, so the newest toast is the farthest from the viewport edge. setPosition() changes the shared region at runtime and is intended for interactive demos like this one; prefer defaults.toast.position for real app configuration."
   >
     <app-live-preview previewLabel="Position triggers">
       <app-toast-position-example />
@@ -108,6 +126,11 @@
         Toasts do not capture keyboard focus on appear, unlike Dialog. Keep critical, blocking
         confirmations in a Dialog instead of a toast.
       </li>
+      <li>
+        A <code>template</code> is part of the live region and is read with the title. Keep it
+        short, and offer every action in it elsewhere too, because the toast disappears.
+      </li>
+      <li>The icon is hidden from assistive technology, so the text has to carry its meaning.</li>
       <li>
         Hovering a toast or focusing one of its buttons pauses the auto-dismiss timer; it goes on
         with the remaining time once both the pointer and focus have left. Treat

@@ -1,0 +1,20 @@
+<kui-field label="Owner">
+  <input
+    kuiSelect
+    [(value)]="owner"
+    [kuiLabelFn]="ownerName"
+    placeholder="Select an owner..."
+    clearable
+  />
+
+  <ng-template kuiSelectValue let-label="label">
+    <kui-avatar size="xs" [name]="label" />
+    <span>{{ label }}</span>
+  </ng-template>
+
+  <kui-dropdown>
+    @for (person of people; track person.id) {
+      <div kuiOption [value]="person">{{ person.name }}</div>
+    }
+  </kui-dropdown>
+</kui-field>

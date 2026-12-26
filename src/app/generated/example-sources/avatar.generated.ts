@@ -44,6 +44,46 @@ export const AVATAR_EXAMPLE_SOURCES = {
       code: ".avatar-group-example {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}",
     },
   ],
+  "avatar-icon-example": [
+    {
+      label: "HTML",
+      filename: "avatar-icon-example.html",
+      language: "html",
+      code: "<div class=\"avatar-icon-example\">\n  <kui-avatar name=\"Design team\" shape=\"square\">\n    <kui-icon kuiAvatarIcon name=\"users\" />\n  </kui-avatar>\n  <kui-avatar name=\"Release bot\" shape=\"square\">\n    <kui-icon kuiAvatarIcon name=\"bot\" />\n  </kui-avatar>\n</div>",
+    },
+    {
+      label: "TS",
+      filename: "avatar-icon-example.ts",
+      language: "ts",
+      code: "import { Component } from '@angular/core';\n\nimport { KuiAvatar, KuiAvatarIcon, KuiIcon } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-avatar-icon-example',\n  imports: [KuiAvatar, KuiAvatarIcon, KuiIcon],\n  templateUrl: './avatar-icon-example.html',\n  styleUrl: './avatar-icon-example.scss',\n})\nexport class AvatarIconExample {}",
+    },
+    {
+      label: "SCSS",
+      filename: "avatar-icon-example.scss",
+      language: "scss",
+      code: ".avatar-icon-example {\n  display: flex;\n  flex-wrap: wrap;\n  gap: var(--kui-space-3, 12px);\n  align-items: center;\n  justify-content: center;\n}",
+    },
+  ],
+  "avatar-overflow-example": [
+    {
+      label: "HTML",
+      filename: "avatar-overflow-example.html",
+      language: "html",
+      code: "<div class=\"avatar-overflow-example\">\n  <kui-avatar-group [avatars]=\"members\" [max]=\"visible\" label=\"Project participants\">\n    <ng-template kuiAvatarOverflow let-count>\n      <button type=\"button\" [kuiPopoverFor]=\"rest\" [attr.aria-label]=\"'+' + count + ' more people'\">\n        +{{ count }}\n      </button>\n    </ng-template>\n  </kui-avatar-group>\n\n  <kui-popover #rest ariaLabel=\"Other participants\">\n    @for (member of members.slice(visible); track member.name) {\n      <div>{{ member.name }}</div>\n    }\n  </kui-popover>\n</div>",
+    },
+    {
+      label: "TS",
+      filename: "avatar-overflow-example.ts",
+      language: "ts",
+      code: "import { Component } from '@angular/core';\n\nimport {\n  KuiAvatarGroup,\n  type KuiAvatarItem,\n  KuiAvatarOverflow,\n  KuiPopover,\n  KuiPopoverFor,\n} from '@kikita-labs/ui';\n\nconst MEMBERS: readonly KuiAvatarItem[] = [\n  { name: 'Nikita Repin' },\n  { name: 'Anya Murashova' },\n  { name: 'Timur Ognev' },\n  { name: 'Vera Saltykova' },\n  { name: 'Ilya Denisov' },\n];\n\n@Component({\n  selector: 'app-avatar-overflow-example',\n  imports: [KuiAvatarGroup, KuiAvatarOverflow, KuiPopover, KuiPopoverFor],\n  templateUrl: './avatar-overflow-example.html',\n  styleUrl: './avatar-overflow-example.scss',\n})\nexport class AvatarOverflowExample {\n  protected readonly members = MEMBERS;\n  protected readonly visible = 3;\n}",
+    },
+    {
+      label: "SCSS",
+      filename: "avatar-overflow-example.scss",
+      language: "scss",
+      code: ".avatar-overflow-example {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}",
+    },
+  ],
   "avatar-sizes-shapes-example": [
     {
       label: "HTML",

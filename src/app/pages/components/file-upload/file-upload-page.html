@@ -56,6 +56,28 @@
     </ul>
   </app-doc-section>
 
+  <app-doc-section
+    anchor="row-content"
+    heading="Own row content"
+    description="ng-template[kuiFileUploadItem] draws the content of every file row, for example a caption field or a link to the uploaded file. Its context holds the file, remove, retry and previewUrl."
+  >
+    <app-live-preview previewLabel="File upload with own row content">
+      <app-file-upload-item-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="itemTabs" />
+    <ul class="file-upload-page__notes">
+      <li>
+        The template replaces everything in the row: name, size, progress, error text and the remove
+        button. The row itself stays, a flex container with its border, focus and keys.
+      </li>
+      <li>
+        <code>remove</code> keeps the keyboard focus in the list, and <code>retry</code> emits
+        <code>(retry)</code>, both like the built-in buttons. <code>previewUrl</code> is an object
+        URL of an image file, otherwise <code>null</code>; the component revokes it.
+      </li>
+    </ul>
+  </app-doc-section>
+
   <app-provider-defaults-section [groups]="defaults" />
 
   <app-token-tables-section
@@ -96,7 +118,13 @@
       </li>
       <li>
         Tab reaches file rows and actions; Delete or Backspace removes a focused file item and moves
-        focus to the next one, the last one or the trigger.
+        focus to the next one, the last one or the trigger. With <code>kuiFileUploadItem</code> the
+        keys work only on the row itself, so a text field inside it can be edited.
+      </li>
+      <li>
+        In your own row content keep the file name, because the row has no other text, and give
+        every control a name that contains the file. The list is a polite live region: use
+        <code>kui-progress</code> for a percentage, because changing text is announced each time.
       </li>
       <li>
         File Upload is not a Signal Forms control; compose required state around the files model.

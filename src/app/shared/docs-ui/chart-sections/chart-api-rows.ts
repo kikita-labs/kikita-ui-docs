@@ -8,7 +8,14 @@ export function chartSharedApiRows(fallbackName: string): readonly ApiTableRow[]
       type: `'sm' | 'md' | 'lg' | undefined`,
       defaultValue: 'undefined',
       description:
-        'Plot height of 200, 280 or 360px (a square of up to that size for the donut). Falls back to the chart defaults key, then md.',
+        'Plot height of 200, 280 or 360px. For the donut it sets only the drawing units and the height of the empty composition, not the width. Falls back to the chart defaults key, then md.',
+    },
+    {
+      name: 'height',
+      type: 'number | undefined',
+      defaultValue: 'undefined',
+      description:
+        'Height of the graphic in CSS pixels, without the legend and the table button; for the donut, the largest side of the square. Wins over size. A value that is not a positive number is ignored.',
     },
     {
       name: 'loading',
@@ -58,7 +65,16 @@ export const CHART_AXES_API_ROW: ApiTableRow = {
   type: 'KuiChartAxesOptions',
   defaultValue: '{}',
   description:
-    '{ x?, y?, gridLines?, xTitle?, yTitle? }: show or hide an axis, choose the grid lines and set the axis titles drawn in the SVG.',
+    '{ x?, y?, gridLines?, xTitle?, yTitle?, yMin?, yMax?, yStep? }: show or hide an axis, choose the grid lines, set the axis titles drawn in the SVG, and fix the ends and the step of the value axis.',
+};
+
+/** The `axes` input row of the scatter chart, which can also fix its horizontal axis. */
+export const CHART_SCATTER_AXES_API_ROW: ApiTableRow = {
+  name: 'axes',
+  type: 'KuiChartAxesOptions',
+  defaultValue: '{}',
+  description:
+    '{ x?, y?, gridLines?, xTitle?, yTitle?, xMin?, xMax?, xStep?, yMin?, yMax?, yStep? }: show or hide an axis, choose the grid lines, set the axis titles drawn in the SVG, and fix the ends and the step of both axes.',
 };
 
 /** Rows of the legend members every chart implements and of the standalone legend. */

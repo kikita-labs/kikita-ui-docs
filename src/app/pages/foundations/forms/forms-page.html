@@ -46,6 +46,31 @@
   </app-doc-section>
 
   <app-doc-section
+    heading="Errors without a message"
+    description="A validator without a message leaves a red field with no text. Set defaults.field.errorMessage once to give every such error a text by its kind."
+  >
+    <app-code-tabs [tabs]="errorTextTabs" />
+
+    <p class="forms-page__note">
+      A <code>message</code> of the validator wins, and a projected <code>kuiError</code> turns the
+      function off. Return <code>undefined</code> to show nothing. Signals read inside it, such as
+      translations, are tracked.
+    </p>
+  </app-doc-section>
+
+  <app-doc-section
+    heading="Radio groups"
+    description="Bind every radio to the same field and put kuiRadioGroup on the element around them."
+  >
+    <app-code-tabs [tabs]="radioTabs" />
+
+    <p class="forms-page__note">
+      The group takes the label of <code>kui-field</code> as its name, the hint and error as its
+      description, and the required and invalid state. It has no value of its own.
+    </p>
+  </app-doc-section>
+
+  <app-doc-section
     heading="Custom field templates"
     description="Use projected marker directives only when the field needs custom template logic."
   >
@@ -93,8 +118,9 @@
         while the field shows something other than its value.
       </li>
       <li>
-        The error carries no message, so <code>kui-field</code> has no automatic text for it. Check
-        the kind and render your own <code>kuiError</code>.
+        The error carries no message. Give its kind a text in
+        <code>defaults.field.errorMessage</code>, or check the kind and render your own
+        <code>kuiError</code>.
       </li>
       <li>Deleting the whole text sets the value to <code>null</code> and clears the error.</li>
     </ul>
@@ -123,8 +149,8 @@
         <code>kui-field</code> exposes its required state, from the explicit
         <code>required</code> input or a Signal Forms <code>required(...)</code> validator, as
         <code>aria-required</code> on Input, Textarea, Checkbox, Switch, Number Input, Color Input
-        and the other controls that support it. Snapshot tests of the rendered markup change
-        accordingly.
+        and the other controls that support it, and on <code>kuiRadioGroup</code>. Snapshot tests of
+        the rendered markup change accordingly.
       </li>
       <li>
         Signal Forms writes the raw, untouched-gated validity into the <code>invalid</code> of a
@@ -146,7 +172,8 @@
         invalid state from the field, so the label targets the control and the hint and error are
         announced. The label follows an explicit <code>id</code> of the control, and an
         <code>aria-describedby</code> written in the template is kept: the field adds its own ids to
-        it. Segmented and File Upload are named by the label of the field too.
+        it. Segmented, File Upload and <code>kuiRadioGroup</code> are named by the label of the
+        field too.
       </li>
     </ul>
   </app-doc-section>

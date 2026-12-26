@@ -28,6 +28,7 @@ import {
 import {
   BasicCalendarExample,
   CalendarDayClassExample,
+  CalendarDayTemplateExample,
   CalendarLocaleExample,
   CalendarStatesExample,
 } from './examples';
@@ -41,6 +42,7 @@ import {
     ApiTable,
     BasicCalendarExample,
     CalendarDayClassExample,
+    CalendarDayTemplateExample,
     CalendarLocaleExample,
     CalendarStatesExample,
     CodeTabs,
@@ -64,6 +66,7 @@ export class CalendarPage {
   protected readonly basicTabs = CALENDAR_EXAMPLE_SOURCES['basic-calendar-example'];
   protected readonly statesTabs = CALENDAR_EXAMPLE_SOURCES['calendar-states-example'];
   protected readonly dayClassTabs = CALENDAR_EXAMPLE_SOURCES['calendar-day-class-example'];
+  protected readonly dayTemplateTabs = CALENDAR_EXAMPLE_SOURCES['calendar-day-template-example'];
   protected readonly localeExampleTabs = CALENDAR_EXAMPLE_SOURCES['calendar-locale-example'];
   protected readonly localeProviderTabs = CALENDAR_LOCALE_TABS;
   protected readonly migrationTabs = CALENDAR_MIGRATION_TABS;

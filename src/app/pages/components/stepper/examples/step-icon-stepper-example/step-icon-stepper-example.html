@@ -1,0 +1,13 @@
+<div class="step-icon-stepper-example">
+  <kui-stepper [(currentIndex)]="currentIndex" aria-label="Checkout">
+    <kui-step label="Address">
+      <ng-template kuiStepIcon><kui-icon name="map-pin" size="sm" /></ng-template>
+    </kui-step>
+    <kui-step label="Payment">
+      <ng-template kuiStepIcon><kui-icon name="credit-card" size="sm" /></ng-template>
+    </kui-step>
+    <kui-step label="Delivery">
+      <ng-template kuiStepIcon><kui-icon name="package" size="sm" /></ng-template>
+    </kui-step>
+  </kui-stepper>
+</div>

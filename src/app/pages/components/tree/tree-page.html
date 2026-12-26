@@ -46,7 +46,35 @@
         collapses and its next expand loads the children again. Without an id every loaded node is
         reset.
       </li>
-      <li>Built-in icons are limited to folder and file; very large trees are not virtualized.</li>
+      <li>
+        The <code>icon</code> of a node is limited to folder and file; use
+        <code>kuiTreeNodeContent</code> for other icons. Very large trees are not virtualized.
+      </li>
+    </ul>
+  </app-doc-section>
+
+  <app-doc-section
+    anchor="node-content"
+    heading="Custom node content"
+    description="ng-template[kuiTreeNodeContent] draws the content of every row in place of the icon and the label. The toggle, checkbox, indent, keyboard and ARIA state stay."
+  >
+    <app-live-preview previewLabel="Tree with file sizes">
+      <app-tree-node-content-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="nodeContentTabs" />
+    <ul class="tree-page__notes">
+      <li>
+        The template is a flex row on one line and does not cut long text, so set
+        <code>text-overflow</code> on your own element.
+      </li>
+      <li>
+        <code>label</code> stays required: type-ahead and the name of the checkbox use it.
+        <code>node.data</code> is <code>unknown</code> in the template, so give it a type in code.
+      </li>
+      <li>
+        Clicks and keys on a control inside the template, such as a button or a link, belong to that
+        control and do not select, check or expand the row.
+      </li>
     </ul>
   </app-doc-section>
 
@@ -84,6 +112,12 @@
       </li>
       <li>
         Without <code>ariaLabel</code> the tree is named by the <code>tree.label</code> message.
+      </li>
+      <li>
+        With <code>kuiTreeNodeContent</code> the text of the template names the node, so keep the
+        label in it. Every control in the template is a tab stop of its own in every visible row:
+        prefer actions next to the tree for the selected node, and give each control a name that
+        includes the node.
       </li>
       <li>Use mobile mode where touch targets need the larger 44px toggle affordance.</li>
     </ul>

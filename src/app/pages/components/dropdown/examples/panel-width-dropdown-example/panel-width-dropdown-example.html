@@ -13,4 +13,9 @@
   <kui-dropdown #explicitPanel width="320px">
     <div kuiOption value="c">Always exactly 320px wide</div>
   </kui-dropdown>
+
+  <button kuiButton type="button" [kuiDropdownFor]="endPanel">panelAlign="end"</button>
+  <kui-dropdown #endPanel width="320px" panelAlign="end">
+    <div kuiOption value="d">Lines up with the end of the trigger</div>
+  </kui-dropdown>
 </div>

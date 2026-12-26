@@ -64,6 +64,26 @@ export const PAGINATION_EXAMPLE_SOURCES = {
       code: ".pagination-example {\n  display: grid;\n  gap: var(--kui-space-5, 20px);\n  justify-items: start;\n}",
     },
   ],
+  "pagination-links-example": [
+    {
+      label: "HTML",
+      filename: "pagination-links-example.html",
+      language: "html",
+      code: "<div class=\"pagination-example\">\n  <kui-pagination\n    ariaLabel=\"Linked pages\"\n    [totalPages]=\"12\"\n    [(currentPage)]=\"page\"\n    [pageHref]=\"pageHref\"\n  />\n</div>",
+    },
+    {
+      label: "TS",
+      filename: "pagination-links-example.ts",
+      language: "ts",
+      code: "import { Component, signal } from '@angular/core';\n\nimport { KuiPagination } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-pagination-links-example',\n  imports: [KuiPagination],\n  templateUrl: './pagination-links-example.html',\n  styleUrl: './pagination-links-example.scss',\n})\nexport class PaginationLinksExample {\n  protected readonly page = signal(3);\n  protected readonly pageHref = (page: number): string => `/components/pagination?page=${page}`;\n}",
+    },
+    {
+      label: "SCSS",
+      filename: "pagination-links-example.scss",
+      language: "scss",
+      code: ".pagination-example {\n  display: grid;\n  justify-items: start;\n}",
+    },
+  ],
   "pagination-table-example": [
     {
       label: "HTML",

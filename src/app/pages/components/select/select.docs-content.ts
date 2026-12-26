@@ -14,6 +14,7 @@ export const SELECT_IMPORT_TABS: readonly CodeTab[] = [
   KuiDropdown,
   KuiField,
   KuiOption,
+  KuiOptionGroup,
   KuiSelect,
   provideKuiDefaults,
 } from '@kikita-labs/ui';`,

@@ -19,6 +19,7 @@ import { TokenTablesSection } from '@shared/docs-ui/token-tables-section';
 
 import {
   BasicPaginationExample,
+  PaginationLinksExample,
   PaginationTableExample,
   PaginationVariantsExample,
   PaginationWindowExample,
@@ -40,6 +41,7 @@ import {
     LivePreview,
     MessagesSection,
     PageHeader,
+    PaginationLinksExample,
     PaginationTableExample,
     PaginationVariantsExample,
     PaginationWindowExample,
@@ -66,6 +68,8 @@ export class PaginationPage {
   protected readonly variantsTabs = PAGINATION_EXAMPLE_SOURCES['pagination-variants-example'];
 
   protected readonly windowTabs = PAGINATION_EXAMPLE_SOURCES['pagination-window-example'];
+
+  protected readonly linksTabs = PAGINATION_EXAMPLE_SOURCES['pagination-links-example'];
 
   protected readonly tableTabs = PAGINATION_EXAMPLE_SOURCES['pagination-table-example'];
 }

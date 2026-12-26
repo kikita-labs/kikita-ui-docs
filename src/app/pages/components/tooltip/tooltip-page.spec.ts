@@ -46,6 +46,7 @@ describe('TooltipPage', () => {
     expect(sectionIds).toEqual([
       'import',
       'usage',
+      'template-content',
       'behavior',
       'provider-defaults',
       'theming-tokens',
@@ -53,7 +54,7 @@ describe('TooltipPage', () => {
       'accessibility',
       'migration',
     ]);
-    expect(triggers).toHaveLength(2);
+    expect(triggers).toHaveLength(3);
     expect(root.textContent).toContain('touch input');
   });
 
@@ -65,7 +66,10 @@ describe('TooltipPage', () => {
 
     expect(pageType).toBe(TooltipPage);
     expect(isStandalone(playgroundType)).toBe(true);
-    expect(TOOLTIP_DOCS_MANIFEST.exampleIds).toEqual(['basic-tooltip-example']);
+    expect(TOOLTIP_DOCS_MANIFEST.exampleIds).toEqual([
+      'basic-tooltip-example',
+      'template-tooltip-example',
+    ]);
     expect(Object.keys(TOOLTIP_EXAMPLE_SOURCES).sort()).toEqual(
       [...TOOLTIP_DOCS_MANIFEST.exampleIds].sort(),
     );

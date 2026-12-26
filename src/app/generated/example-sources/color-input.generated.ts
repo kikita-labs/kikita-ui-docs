@@ -24,6 +24,26 @@ export const COLOR_INPUT_EXAMPLE_SOURCES = {
       code: ".basic-color-input-example {\n  display: grid;\n  max-width: 28rem;\n  min-width: 0;\n}",
     },
   ],
+  "color-input-presets-example": [
+    {
+      label: "HTML",
+      filename: "color-input-presets-example.html",
+      language: "html",
+      code: "<div class=\"color-input-presets-example\">\n  <kui-field label=\"Label color\" hint=\"Open the picker to see the presets.\">\n    <input kuiColorInput value=\"#d92d20\" autocomplete=\"off\" [presets]=\"palette\" />\n  </kui-field>\n</div>",
+    },
+    {
+      label: "TS",
+      filename: "color-input-presets-example.ts",
+      language: "ts",
+      code: "import { Component } from '@angular/core';\n\nimport { KuiColorInput, type KuiColorPreset, KuiField } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-color-input-presets-example',\n  imports: [KuiColorInput, KuiField],\n  templateUrl: './color-input-presets-example.html',\n  styleUrl: './color-input-presets-example.scss',\n})\nexport class ColorInputPresetsExample {\n  protected readonly palette: readonly KuiColorPreset[] = [\n    { value: '#d92d20', name: 'Urgent' },\n    { value: '#f79009', name: 'In review' },\n    { value: 'oklch(0.7 0.15 150)', name: 'Done' },\n  ];\n}",
+    },
+    {
+      label: "SCSS",
+      filename: "color-input-presets-example.scss",
+      language: "scss",
+      code: ".color-input-presets-example {\n  display: grid;\n  max-width: 28rem;\n  min-width: 0;\n}",
+    },
+  ],
 } as const satisfies Readonly<Record<string, readonly CodeTab[]>>;
 
 export type ColorInputExampleId = keyof typeof COLOR_INPUT_EXAMPLE_SOURCES;

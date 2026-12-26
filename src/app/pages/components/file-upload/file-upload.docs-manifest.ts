@@ -8,7 +8,7 @@ export const FILE_UPLOAD_DOCS_MANIFEST = {
   description: 'Controlled file picker.',
   importName: 'KuiFileUpload',
   status: 'available',
-  exampleIds: ['basic-file-upload-example'],
+  exampleIds: ['basic-file-upload-example', 'file-upload-item-example'],
   loadPage: () => import('./file-upload-page').then((module) => module.FileUploadPage),
   loadPlayground: () =>
     import('./playground/file-upload-playground-page').then(

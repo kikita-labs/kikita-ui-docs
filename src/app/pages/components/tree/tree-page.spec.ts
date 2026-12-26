@@ -46,6 +46,7 @@ describe('TreePage', () => {
       'import',
       'usage',
       'modes',
+      'node-content',
       'provider-defaults',
       'theming-tokens',
       'messages',
@@ -54,6 +55,7 @@ describe('TreePage', () => {
       'migration',
     ]);
     expect(root.querySelector('app-live-preview kui-tree')).not.toBeNull();
+    expect(root.querySelector('app-tree-node-content-example')?.textContent).toContain('14 KB');
     expect(root.textContent).toContain('not virtualized');
   });
 
@@ -65,7 +67,10 @@ describe('TreePage', () => {
 
     expect(pageType).toBe(TreePage);
     expect(isStandalone(playgroundType)).toBe(true);
-    expect(TREE_DOCS_MANIFEST.exampleIds).toEqual(['basic-tree-example']);
+    expect(TREE_DOCS_MANIFEST.exampleIds).toEqual([
+      'basic-tree-example',
+      'tree-node-content-example',
+    ]);
     expect(Object.keys(TREE_EXAMPLE_SOURCES).sort()).toEqual(
       [...TREE_DOCS_MANIFEST.exampleIds].sort(),
     );

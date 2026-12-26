@@ -53,6 +53,32 @@
   </app-doc-section>
 
   <app-doc-section
+    anchor="links"
+    heading="Links"
+    description="Set pageHref when every page has its own URL, for example in a public list. First, Previous, the page numbers, Next and Last become links that can be crawled, copied and opened in a new tab. The look does not change."
+  >
+    <app-live-preview previewLabel="Pagination with links">
+      <app-pagination-links-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="linksTabs" />
+    <ul class="pagination-page__notes">
+      <li>
+        A plain click only sets <code>currentPage</code> and does not follow the link. Navigate in
+        <code>(currentPageChange)</code>, for example with
+        <code>router.navigateByUrl(pageHref(page))</code>.
+      </li>
+      <li>
+        A click with <kbd>Ctrl</kbd>, <kbd>Cmd</kbd>, <kbd>Shift</kbd> or <kbd>Alt</kbd> and the
+        middle button are left to the browser.
+      </li>
+      <li>
+        <code>pageHref</code> returns the full URL. Add the base href yourself when the application
+        is not at <code>/</code>.
+      </li>
+    </ul>
+  </app-doc-section>
+
+  <app-doc-section
     anchor="table"
     heading="Usage with a table"
     description="Pagination is a sibling of table[kuiTable], not nested in it: a table only allows table parts as children and holds the full dataset without a slicing concept. Page state is owned by the consuming component, as with mat-paginator and mat-table."
@@ -84,7 +110,7 @@
 
   <app-doc-section
     heading="Accessibility"
-    description="Pagination is a set of independent buttons in a navigation landmark."
+    description="Pagination is a set of independent buttons, or links with pageHref, in a navigation landmark."
   >
     <ul class="pagination-page__notes">
       <li>
@@ -101,12 +127,19 @@
         When the pressed button is disabled this way, the focus moves to the current page button, or
         to the other arrow in <code>simple</code>.
       </li>
+      <li>
+        With <code>pageHref</code> the controls are links with the same names. An unavailable one
+        has no <code>href</code>, keeps <code>role="link"</code> with
+        <code>aria-disabled="true"</code>
+        and leaves the tab order.
+      </li>
       <li>The ellipsis is <code>aria-hidden</code> and not focusable.</li>
       <li>The full-variant summary is <code>aria-live="polite"</code>.</li>
       <li>
         There is no roving tabindex or arrow-key navigation: <kbd>Tab</kbd> and
         <kbd>Shift+Tab</kbd> move between the non-disabled controls in visual order, and
-        <kbd>Enter</kbd> or <kbd>Space</kbd> activates the focused one.
+        <kbd>Enter</kbd> or <kbd>Space</kbd> activates the focused one. A link reacts to
+        <kbd>Enter</kbd> only.
       </li>
     </ul>
   </app-doc-section>

@@ -79,6 +79,7 @@ export class BarChartPlaygroundPage {
       { name: 'stacked', value: values.stacked },
       { name: 'patterns', value: values.patterns },
       { name: 'size', value: values.size, defaultValue: 'md' },
+      playgroundBinding('height', values.height > 0 ? String(values.height) : null),
       { name: 'loading', value: values.loading },
       playgroundBinding(
         'legend',
@@ -134,6 +135,10 @@ export class BarChartPlaygroundPage {
 
   protected sizeOf(values: BarChartPlaygroundValues): 'sm' | 'md' | 'lg' {
     return values.size;
+  }
+
+  protected heightOf(values: BarChartPlaygroundValues): number | undefined {
+    return values.height > 0 ? values.height : undefined;
   }
 
   protected loadingOf(values: BarChartPlaygroundValues): boolean {

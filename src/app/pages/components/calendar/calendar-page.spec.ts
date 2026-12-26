@@ -46,6 +46,7 @@ describe('CalendarPage', () => {
       'usage',
       'states',
       'day-classes',
+      'day-template',
       'locale-and-messages',
       'provider-defaults',
       'theming-tokens',
@@ -54,7 +55,7 @@ describe('CalendarPage', () => {
       'accessibility',
       'migration',
     ]);
-    expect(root.querySelectorAll('app-live-preview kui-calendar')).toHaveLength(7);
+    expect(root.querySelectorAll('app-live-preview kui-calendar')).toHaveLength(8);
     expect(root.querySelectorAll('app-live-preview kui-calendar-range')).toHaveLength(0);
   });
 
@@ -70,11 +71,21 @@ describe('CalendarPage', () => {
       'basic-calendar-example',
       'calendar-states-example',
       'calendar-day-class-example',
+      'calendar-day-template-example',
       'calendar-locale-example',
     ]);
     expect(Object.keys(CALENDAR_EXAMPLE_SOURCES).sort()).toEqual(
       [...CALENDAR_DOCS_MANIFEST.exampleIds].sort(),
     );
+  });
+
+  it('draws the day template inside the named day buttons', () => {
+    const day = (fixture.nativeElement as HTMLElement).querySelector(
+      'app-calendar-day-template-example button.kui-calendar-day--selected',
+    );
+
+    expect(day?.textContent).toContain('$90');
+    expect(day?.getAttribute('aria-label')).toContain('July 14, 2026');
   });
 
   it('records calendar accessibility guidance for the installed grid', () => {

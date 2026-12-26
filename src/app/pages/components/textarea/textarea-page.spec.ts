@@ -49,6 +49,7 @@ describe('TextareaPage', () => {
       'import',
       'usage',
       'sizes',
+      'auto-height',
       'invalid-state',
       'signal-forms',
       'provider-defaults',
@@ -57,7 +58,7 @@ describe('TextareaPage', () => {
       'accessibility',
       'migration',
     ]);
-    expect(textareas).toHaveLength(7);
+    expect(textareas).toHaveLength(8);
     expect(textareas[0]?.rows).toBe(4);
     expect(textareas.some((textarea) => textarea.getAttribute('aria-invalid') === 'true')).toBe(
       true,
@@ -74,6 +75,7 @@ describe('TextareaPage', () => {
     expect(isStandalone(playgroundType)).toBe(true);
     expect(TEXTAREA_DOCS_MANIFEST.exampleIds).toEqual([
       'basic-textarea-example',
+      'textarea-auto-height-example',
       'textarea-invalid-example',
       'textarea-size-example',
     ]);

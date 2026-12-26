@@ -90,6 +90,26 @@ export const COMBOBOX_EXAMPLE_SOURCES = {
       code: ":host {\n  display: block;\n  max-inline-size: 320px;\n}",
     },
   ],
+  "grouped-combobox-example": [
+    {
+      label: "HTML",
+      filename: "grouped-combobox-example.html",
+      language: "html",
+      code: "<kui-field label=\"Assignee\" hint=\"Type to filter people in every team\">\n  <input\n    kuiCombobox\n    [(value)]=\"assignee\"\n    [(query)]=\"query\"\n    placeholder=\"Search people...\"\n    (search)=\"query.set($event)\"\n  />\n  <kui-dropdown>\n    @for (team of filteredTeams(); track team.name) {\n      <div kuiOptionGroup [label]=\"team.name\">\n        @for (person of team.people; track person) {\n          <button kuiOption [value]=\"person\">{{ person }}</button>\n        }\n      </div>\n    } @empty {\n      <div class=\"kui-combobox-empty\">No people found</div>\n    }\n  </kui-dropdown>\n</kui-field>",
+    },
+    {
+      label: "TS",
+      filename: "grouped-combobox-example.ts",
+      language: "ts",
+      code: "import { Component, computed, signal } from '@angular/core';\n\nimport { KuiCombobox, KuiDropdown, KuiField, KuiOption, KuiOptionGroup } from '@kikita-labs/ui';\n\ninterface Team {\n  readonly name: string;\n  readonly people: readonly string[];\n}\n\nconst TEAMS: readonly Team[] = [\n  { name: 'Design', people: ['Amelia Novak', 'Harper Singh'] },\n  { name: 'Engineering', people: ['Daniel Kowalski', 'Ines Delacroix', 'Ravi Patel'] },\n];\n\n@Component({\n  selector: 'app-grouped-combobox-example',\n  imports: [KuiCombobox, KuiDropdown, KuiField, KuiOption, KuiOptionGroup],\n  templateUrl: './grouped-combobox-example.html',\n  styleUrl: './grouped-combobox-example.scss',\n})\nexport class GroupedComboboxExample {\n  protected readonly assignee = signal<string | null>(null);\n  protected readonly query = signal('');\n\n  protected readonly filteredTeams = computed(() => {\n    const q = this.query().toLocaleLowerCase();\n\n    return TEAMS.map((team) => ({\n      ...team,\n      people: team.people.filter((person) => person.toLocaleLowerCase().includes(q)),\n    })).filter((team) => team.people.length > 0);\n  });\n}",
+    },
+    {
+      label: "SCSS",
+      filename: "grouped-combobox-example.scss",
+      language: "scss",
+      code: ":host {\n  display: block;\n  max-inline-size: 320px;\n}",
+    },
+  ],
 } as const satisfies Readonly<Record<string, readonly CodeTab[]>>;
 
 export type ComboboxExampleId = keyof typeof COMBOBOX_EXAMPLE_SOURCES;

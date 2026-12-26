@@ -18,7 +18,12 @@ import { PlaygroundRouteButton } from '@shared/docs-ui/playground-route-button';
 import { ProviderDefaultsSection } from '@shared/docs-ui/provider-defaults-section';
 import { TokenTablesSection } from '@shared/docs-ui/token-tables-section';
 
-import { BasicToastExample, ToastActionExample, ToastPositionExample } from './examples';
+import {
+  BasicToastExample,
+  ToastActionExample,
+  ToastPositionExample,
+  ToastTemplateExample,
+} from './examples';
 import { TOAST_API_ROWS } from './toast.api-schema';
 import { TOAST_API_DESCRIPTION, TOAST_IMPORT_TABS, TOAST_STATUS } from './toast.docs-content';
 
@@ -37,6 +42,7 @@ import { TOAST_API_DESCRIPTION, TOAST_IMPORT_TABS, TOAST_STATUS } from './toast.
     PlaygroundRouteButton,
     ToastActionExample,
     ToastPositionExample,
+    ToastTemplateExample,
   ],
   templateUrl: './toast-page.html',
   styleUrl: './toast-page.scss',
@@ -84,6 +90,8 @@ export class UploadComponent {
   ];
 
   protected readonly actionTabs = TOAST_EXAMPLE_SOURCES['toast-action-example'];
+
+  protected readonly templateTabs = TOAST_EXAMPLE_SOURCES['toast-template-example'];
 
   protected readonly positionTabs = TOAST_EXAMPLE_SOURCES['toast-position-example'];
 

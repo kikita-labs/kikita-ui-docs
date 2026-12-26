@@ -47,6 +47,7 @@ describe('DialogPage', () => {
       'usage',
       'sizes',
       'confirm',
+      'async-confirm',
       'provider-defaults',
       'theming-tokens',
       'messages',
@@ -54,7 +55,7 @@ describe('DialogPage', () => {
       'accessibility',
       'migration',
     ]);
-    expect(root.querySelectorAll('app-live-preview button[kuiButton]')).toHaveLength(7);
+    expect(root.querySelectorAll('app-live-preview button[kuiButton]')).toHaveLength(8);
     expect(root.querySelector('app-basic-dialog-example')).not.toBeNull();
     expect(root.querySelector('app-dialog-confirm-example')).not.toBeNull();
   });
@@ -70,6 +71,7 @@ describe('DialogPage', () => {
     expect(isStandalone(playgroundType)).toBe(true);
     expect(DIALOG_DOCS_MANIFEST.exampleIds).toEqual([
       'basic-dialog-example',
+      'dialog-async-confirm-example',
       'dialog-confirm-example',
       'dialog-sizes-example',
     ]);

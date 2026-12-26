@@ -19,7 +19,12 @@ import { TokenTablesSection } from '@shared/docs-ui/token-tables-section';
 
 import { DIALOG_API_ROWS } from './dialog.api-schema';
 import { DIALOG_API_DESCRIPTION, DIALOG_IMPORT_TABS, DIALOG_STATUS } from './dialog.docs-content';
-import { BasicDialogExample, DialogConfirmExample, DialogSizesExample } from './examples';
+import {
+  BasicDialogExample,
+  DialogAsyncConfirmExample,
+  DialogConfirmExample,
+  DialogSizesExample,
+} from './examples';
 
 @Component({
   selector: 'app-dialog-page',
@@ -30,6 +35,7 @@ import { BasicDialogExample, DialogConfirmExample, DialogSizesExample } from './
     ApiTable,
     BasicDialogExample,
     CodeTabs,
+    DialogAsyncConfirmExample,
     DialogConfirmExample,
     DialogSizesExample,
     DocSection,
@@ -51,6 +57,8 @@ export class DialogPage {
   protected readonly sizesTabs = DIALOG_EXAMPLE_SOURCES['dialog-sizes-example'];
 
   protected readonly confirmTabs = DIALOG_EXAMPLE_SOURCES['dialog-confirm-example'];
+
+  protected readonly asyncConfirmTabs = DIALOG_EXAMPLE_SOURCES['dialog-async-confirm-example'];
 
   protected readonly defaults = DIALOG_DEFAULTS;
   protected readonly colorTokenRows = DIALOG_COLOR_TOKEN_ROWS;

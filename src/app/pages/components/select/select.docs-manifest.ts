@@ -13,6 +13,8 @@ export const SELECT_DOCS_MANIFEST = {
     'multiple-select-example',
     'object-value-select-example',
     'custom-value-select-example',
+    'single-value-select-example',
+    'grouped-select-example',
   ],
   loadPage: () => import('./select-page').then((module) => module.SelectPage),
   loadPlayground: () =>

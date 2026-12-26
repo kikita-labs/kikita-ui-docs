@@ -1,0 +1,15 @@
+<div class="avatar-overflow-example">
+  <kui-avatar-group [avatars]="members" [max]="visible" label="Project participants">
+    <ng-template kuiAvatarOverflow let-count>
+      <button type="button" [kuiPopoverFor]="rest" [attr.aria-label]="'+' + count + ' more people'">
+        +{{ count }}
+      </button>
+    </ng-template>
+  </kui-avatar-group>
+
+  <kui-popover #rest ariaLabel="Other participants">
+    @for (member of members.slice(visible); track member.name) {
+      <div>{{ member.name }}</div>
+    }
+  </kui-popover>
+</div>

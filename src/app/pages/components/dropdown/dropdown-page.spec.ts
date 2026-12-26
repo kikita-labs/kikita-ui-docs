@@ -47,6 +47,7 @@ describe('DropdownPage', () => {
       'usage',
       'controlled-open',
       'field-composition',
+      'option-groups',
       'panel-width',
       'provider-defaults',
       'theming-tokens',
@@ -54,7 +55,7 @@ describe('DropdownPage', () => {
       'accessibility',
       'migration',
     ]);
-    expect(root.querySelectorAll('app-live-preview kui-dropdown')).toHaveLength(6);
+    expect(root.querySelectorAll('app-live-preview kui-dropdown')).toHaveLength(8);
     expect(root.querySelector('app-standalone-dropdown-example')).not.toBeNull();
     expect(root.querySelector('app-field-dropdown-example')).not.toBeNull();
   });
@@ -70,6 +71,7 @@ describe('DropdownPage', () => {
     expect(isStandalone(playgroundType)).toBe(true);
     expect(DROPDOWN_DOCS_MANIFEST.exampleIds).toEqual([
       'field-dropdown-example',
+      'grouped-dropdown-example',
       'panel-width-dropdown-example',
       'standalone-dropdown-example',
       'controlled-open-dropdown-example',

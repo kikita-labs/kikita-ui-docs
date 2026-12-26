@@ -1,0 +1,8 @@
+<div class="dialog-async-confirm-example">
+  <button kuiButton type="button" appearance="danger" (click)="deleteProject()">
+    Delete project
+  </button>
+  @if (deleted()) {
+    <p class="dialog-async-confirm-example__result" role="status">Project deleted.</p>
+  }
+</div>

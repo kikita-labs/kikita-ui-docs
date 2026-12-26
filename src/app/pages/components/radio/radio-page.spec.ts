@@ -55,6 +55,11 @@ describe('RadioPage', () => {
       'accessibility',
       'migration',
     ]);
+    expect(
+      root
+        .querySelector('app-radio-invalid-example [role="radiogroup"]')
+        ?.getAttribute('aria-required'),
+    ).toBe('true');
     expect(radios).toHaveLength(11);
     expect(radios.every((radio) => radio.type === 'radio')).toBe(true);
     expect(radios.some((radio) => radio.disabled)).toBe(true);

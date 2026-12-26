@@ -48,9 +48,11 @@ describe('SelectPage', () => {
     expect(sectionIds).toEqual([
       'import',
       'usage',
+      'option-groups',
       'multiple',
       'object-values',
       'custom-value',
+      'single-value',
       'provider-defaults',
       'theming-tokens',
       'messages',
@@ -76,6 +78,8 @@ describe('SelectPage', () => {
       'multiple-select-example',
       'object-value-select-example',
       'custom-value-select-example',
+      'single-value-select-example',
+      'grouped-select-example',
     ]);
     expect(Object.keys(SELECT_EXAMPLE_SOURCES).sort()).toEqual(
       [...SELECT_DOCS_MANIFEST.exampleIds].sort(),

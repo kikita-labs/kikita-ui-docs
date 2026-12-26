@@ -52,7 +52,7 @@ export const CALENDAR_API_ROWS: readonly ApiTableRow[] = [
     type: 'Date | undefined',
     defaultValue: 'undefined',
     description:
-      'Inclusive lower and upper bounds for selectable days. Models, so a paired input[kuiDatePicker] can wire them from its own bounds.',
+      'Inclusive lower and upper bounds for selectable days. Months and years with no day inside them are disabled in the month and year views. Models, so a paired input[kuiDatePicker] can wire them from its own bounds.',
   },
   {
     name: 'disabledDates',
@@ -92,6 +92,20 @@ export const CALENDAR_API_ROWS: readonly ApiTableRow[] = [
     type: 'projected content',
     defaultValue: '-',
     description: 'Replace the default header or footer with consumer-owned content.',
+  },
+  {
+    name: 'ng-template[kuiCalendarDay]',
+    type: 'KuiCalendarDay',
+    defaultValue: '-',
+    description:
+      'Draws the content of every day cell in place of the number. The button keeps its states, keyboard and accessible name, and the content becomes its description. No interactive elements inside.',
+  },
+  {
+    name: 'KuiCalendarDayContext',
+    type: 'interface',
+    defaultValue: '-',
+    description:
+      'Context of the day template: $implicit (Date), day (string), selected, disabled, today and outside (boolean).',
   },
   {
     name: 'provideKuiLocale(locale)',

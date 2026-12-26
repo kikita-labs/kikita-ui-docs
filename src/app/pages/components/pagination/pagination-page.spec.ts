@@ -47,6 +47,7 @@ describe('PaginationPage', () => {
       'usage',
       'variants',
       'window',
+      'links',
       'table',
       'provider-defaults',
       'theming-tokens',
@@ -71,6 +72,19 @@ describe('PaginationPage', () => {
 
     expect(current()).toBe('4');
     expect(root.textContent).toContain('Current page: 4');
+  });
+
+  it('renders the page controls as links with pageHref', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const example = root.querySelector<HTMLElement>('app-pagination-links-example');
+    const next = example?.querySelector<HTMLAnchorElement>('a[aria-label="Next page"]');
+
+    expect(next?.getAttribute('href')).toBe('/components/pagination?page=4');
+
+    next?.click();
+    fixture.detectChanges();
+
+    expect(example?.querySelector('[aria-current="page"]')?.textContent?.trim()).toBe('4');
   });
 
   it('disables every control of a disabled pagination', () => {

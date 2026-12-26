@@ -52,6 +52,7 @@ describe('BarChartPage', () => {
       'states',
       'data',
       'legend',
+      'axis-bounds',
       'sizes',
       'loading-empty',
       'tooltip',

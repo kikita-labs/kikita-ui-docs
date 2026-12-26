@@ -42,6 +42,16 @@ export class BasicCommandPaletteExample {
       heading: 'Project',
       items: [
         {
+          id: 'create',
+          label: 'Create project',
+          glyph: {
+            node: [
+              ['path', { d: 'M5 12h14' }],
+              ['path', { d: 'M12 5v14' }],
+            ],
+          },
+        },
+        {
           id: 'rename',
           label: 'Rename project',
           description: 'Update the display name.',

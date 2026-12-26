@@ -6,14 +6,14 @@ export const POPOVER_API_ROWS: readonly ApiTableRow[] = [
     type: `'top' | 'bottom' | 'left' | 'right' | undefined`,
     defaultValue: 'undefined',
     description:
-      'Preferred side of the anchor (defaults.popover.placement, then bottom). Auto-flips to the opposite side to fit the viewport.',
+      'Preferred side of the anchor (defaults.popover.placement, then bottom). A panel that does not fit flips to the opposite side; left and right go below the trigger, then above it, when neither side has room.',
   },
   {
     name: 'align',
     type: `'start' | 'center' | 'end' | undefined`,
     defaultValue: 'undefined',
     description:
-      'Alignment of the panel along the anchor edge (defaults.popover.align, then center). Preserved after a placement flip.',
+      'Alignment of the panel along the anchor edge (defaults.popover.align, then center). A top or bottom panel that does not fit takes another alignment; one that fits at no alignment moves sideways to stay on the screen.',
   },
   {
     name: 'arrow',
@@ -131,6 +131,13 @@ export const POPOVER_API_ROWS: readonly ApiTableRow[] = [
     type: 'CSS custom property',
     defaultValue: '320px',
     description: 'Maximum panel width.',
+  },
+  {
+    name: '--kui-popover-max-height',
+    type: 'CSS custom property',
+    defaultValue: '-',
+    description:
+      'Maximum panel height. Not set by default. The free space on the side of the trigger limits the panel too; a limited panel scrolls its content.',
   },
   {
     name: '--kui-popover-arrow-size',

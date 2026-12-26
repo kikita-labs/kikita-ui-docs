@@ -50,6 +50,7 @@ describe('FieldPage', () => {
       'import',
       'usage',
       'signal-forms',
+      'errors-without-message',
       'projected-content',
       'affixes',
       'input-group',

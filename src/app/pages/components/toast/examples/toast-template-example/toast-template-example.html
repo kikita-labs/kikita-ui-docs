@@ -1,0 +1,6 @@
+<button kuiButton type="button" shape="outline" (click)="exportReport()">Export report</button>
+
+<ng-template #exported let-toast>
+  <strong>report.pdf</strong> is ready.
+  <a kuiLink routerLink="/components" (click)="toast.close()">Open files</a>
+</ng-template>

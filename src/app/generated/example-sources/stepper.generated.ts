@@ -24,6 +24,26 @@ export const STEPPER_EXAMPLE_SOURCES = {
       code: ".basic-stepper-example {\n  display: grid;\n  min-width: 0;\n}",
     },
   ],
+  "step-icon-stepper-example": [
+    {
+      label: "HTML",
+      filename: "step-icon-stepper-example.html",
+      language: "html",
+      code: "<div class=\"step-icon-stepper-example\">\n  <kui-stepper [(currentIndex)]=\"currentIndex\" aria-label=\"Checkout\">\n    <kui-step label=\"Address\">\n      <ng-template kuiStepIcon><kui-icon name=\"map-pin\" size=\"sm\" /></ng-template>\n    </kui-step>\n    <kui-step label=\"Payment\">\n      <ng-template kuiStepIcon><kui-icon name=\"credit-card\" size=\"sm\" /></ng-template>\n    </kui-step>\n    <kui-step label=\"Delivery\">\n      <ng-template kuiStepIcon><kui-icon name=\"package\" size=\"sm\" /></ng-template>\n    </kui-step>\n  </kui-stepper>\n</div>",
+    },
+    {
+      label: "TS",
+      filename: "step-icon-stepper-example.ts",
+      language: "ts",
+      code: "import { Component, signal } from '@angular/core';\n\nimport { KuiIcon, KuiStep, KuiStepIcon, KuiStepper } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-step-icon-stepper-example',\n  imports: [KuiIcon, KuiStep, KuiStepIcon, KuiStepper],\n  templateUrl: './step-icon-stepper-example.html',\n  styleUrl: './step-icon-stepper-example.scss',\n})\nexport class StepIconStepperExample {\n  protected readonly currentIndex = signal(1);\n}",
+    },
+    {
+      label: "SCSS",
+      filename: "step-icon-stepper-example.scss",
+      language: "scss",
+      code: ".step-icon-stepper-example {\n  display: grid;\n  min-width: 0;\n}",
+    },
+  ],
 } as const satisfies Readonly<Record<string, readonly CodeTab[]>>;
 
 export type StepperExampleId = keyof typeof STEPPER_EXAMPLE_SOURCES;

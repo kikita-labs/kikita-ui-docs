@@ -33,6 +33,13 @@ const DROPDOWN_PLAYGROUND_CONTROLS = definePlaygroundControls([
     options: ['anchor', 'content', 'auto'],
     defaultValue: 'anchor',
   },
+  {
+    key: 'panelAlign',
+    label: 'panelAlign',
+    kind: 'enum',
+    options: ['start', 'end'],
+    defaultValue: 'start',
+  },
   { key: 'width', label: 'width', kind: 'string', defaultValue: '' },
   { key: 'disabledOption', label: 'disabled option', kind: 'boolean', defaultValue: false },
 ] as const);
@@ -77,6 +84,7 @@ export class DropdownPlaygroundPage {
           : `panelRole="${panelRole}"`
         : null,
       panelWidth !== 'anchor' ? `panelWidth="${panelWidth}"` : null,
+      values.panelAlign !== 'start' ? `panelAlign="${values.panelAlign}"` : null,
       width ? `width="${escapePlaygroundHtml(width)}"` : null,
     ]
       .filter((attr): attr is string => attr !== null)
@@ -128,6 +136,10 @@ export class DropdownPlaygroundPage {
 
   protected panelWidthOf(values: DropdownPlaygroundValues): 'anchor' | 'content' | 'auto' {
     return values.panelWidth;
+  }
+
+  protected panelAlignOf(values: DropdownPlaygroundValues): 'start' | 'end' {
+    return values.panelAlign;
   }
 
   protected widthOf(values: DropdownPlaygroundValues): string | null {

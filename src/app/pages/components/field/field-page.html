@@ -46,6 +46,29 @@
   </app-doc-section>
 
   <app-doc-section
+    anchor="errors-without-message"
+    heading="Errors without a message"
+    description="A validator without a message, such as required(path.email), leaves a red field with no text. Set defaults.field.errorMessage once to give every such error a text by its kind."
+  >
+    <app-code-tabs [tabs]="errorMessageTabs" />
+    <ul class="field-page__notes">
+      <li>
+        The order is the <code>error</code> input, the first <code>message</code> of the bound
+        field, then <code>errorMessage</code>. It gets the first error of a touched field; return
+        <code>undefined</code> to show nothing. The library ships no texts of its own.
+      </li>
+      <li>
+        Signals read inside the function are tracked, so a signal of translations updates the text.
+      </li>
+      <li>
+        A projected <code>kuiError</code> turns the function off, so the text does not appear twice.
+        The field shows one message at a time; to list them all, leave <code>message</code> out of
+        the validators and loop over the errors in a <code>kuiError</code>.
+      </li>
+    </ul>
+  </app-doc-section>
+
+  <app-doc-section
     anchor="projected-content"
     heading="Projected content"
     description="Use the kuiLabel, kuiHint and kuiError markers when the label, hint or error needs template logic. They keep the same field wiring."
@@ -156,8 +179,9 @@
       <li>
         Controls with a role that supports it receive <code>aria-required</code>: Input, Textarea,
         Checkbox, Switch, Number Input, Color Input, Select, Combobox, Date Picker and Time Picker.
-        A single Radio does not (the requirement belongs to the group you build), Slider does not,
-        <code>kui-otp-input</code> marks only its first cell, and <code>kui-segmented</code>
+        A single Radio does not: put <code>kuiRadioGroup</code> around the radios and the group
+        exposes it. Slider does not, <code>kui-otp-input</code> marks only its first cell, and
+        <code>kui-segmented</code>
         exposes no required state.
       </li>
     </ul>

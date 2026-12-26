@@ -1,4 +1,10 @@
-<table kuiTable [data]="rows" #table="kuiTable" [(selected)]="selected">
+<table
+  kuiTable
+  [data]="rows"
+  #table="kuiTable"
+  [isRowSelectable]="canSelect"
+  [(selected)]="selected"
+>
   <thead>
     <tr kuiThGroup>
       <th kuiSelectTh ariaLabel="Select all team members"></th>

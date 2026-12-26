@@ -71,6 +71,7 @@ export class LineChartPlaygroundPage {
       { name: 'area', value: values.area },
       { name: 'patterns', value: values.patterns },
       { name: 'size', value: values.size, defaultValue: 'md' },
+      playgroundBinding('height', values.height > 0 ? String(values.height) : null),
       { name: 'loading', value: values.loading },
       playgroundBinding(
         'legend',
@@ -126,6 +127,10 @@ export class LineChartPlaygroundPage {
 
   protected sizeOf(values: LineChartPlaygroundValues): 'sm' | 'md' | 'lg' {
     return values.size;
+  }
+
+  protected heightOf(values: LineChartPlaygroundValues): number | undefined {
+    return values.height > 0 ? values.height : undefined;
   }
 
   protected loadingOf(values: LineChartPlaygroundValues): boolean {

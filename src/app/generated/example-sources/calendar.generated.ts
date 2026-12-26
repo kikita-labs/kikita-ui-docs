@@ -64,6 +64,26 @@ export const CALENDAR_EXAMPLE_SOURCES = {
       code: ".calendar-day-class-example__holiday:not(.kui-calendar-day--selected) .kui-calendar-day-inner {\n  background: var(--kui-color-danger-soft-bg);\n  color: var(--kui-color-danger-soft-text);\n}",
     },
   ],
+  "calendar-day-template-example": [
+    {
+      label: "HTML",
+      filename: "calendar-day-template-example.html",
+      language: "html",
+      code: "<kui-calendar [(value)]=\"selectedDate\" [(viewDate)]=\"viewDate\">\n  <ng-template kuiCalendarDay let-date let-day=\"day\" let-outside=\"outside\">\n    <span class=\"booking-day\">\n      <span aria-hidden=\"true\">{{ day }}</span>\n      @if (!outside) {\n        <small>{{ priceOf(date) }}</small>\n      }\n    </span>\n  </ng-template>\n</kui-calendar>",
+    },
+    {
+      label: "TS",
+      filename: "calendar-day-template-example.ts",
+      language: "ts",
+      code: "import { Component, signal } from '@angular/core';\n\nimport { KuiCalendar, KuiCalendarDay } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-calendar-day-template-example',\n  imports: [KuiCalendar, KuiCalendarDay],\n  templateUrl: './calendar-day-template-example.html',\n  styleUrl: './calendar-day-template-example.scss',\n})\nexport class CalendarDayTemplateExample {\n  protected readonly selectedDate = signal<Date | null>(new Date(2026, 6, 14));\n  protected readonly viewDate = signal(new Date(2026, 6, 1));\n\n  protected priceOf(date: Date): string {\n    const weekend = date.getDay() === 0 || date.getDay() === 6;\n\n    return weekend ? '$120' : '$90';\n  }\n}",
+    },
+    {
+      label: "SCSS",
+      filename: "calendar-day-template-example.scss",
+      language: "scss",
+      code: ".booking-day {\n  display: grid;\n  justify-items: center;\n  line-height: 1.1;\n}",
+    },
+  ],
   "calendar-locale-example": [
     {
       label: "HTML",

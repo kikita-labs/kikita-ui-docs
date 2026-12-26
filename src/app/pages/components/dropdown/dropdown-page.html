@@ -8,7 +8,7 @@
 
   <app-doc-section
     heading="Import"
-    description="Dropdown composes a panel component, a standalone trigger directive, and an option directive."
+    description="Dropdown composes a panel component, a standalone trigger directive, an option directive, and an option group."
   >
     <app-code-tabs [tabs]="importTabs" />
   </app-doc-section>
@@ -48,6 +48,17 @@
   </app-doc-section>
 
   <app-doc-section
+    anchor="option-groups"
+    heading="Option groups"
+    description="[kuiOptionGroup] puts options under a visible label, in the panel of a Select, a Combobox or a standalone list. The label cannot be selected or focused."
+  >
+    <app-live-preview previewLabel="Grouped options">
+      <app-grouped-dropdown-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="groupedTabs" />
+  </app-doc-section>
+
+  <app-doc-section
     heading="Panel width"
     description="panelWidth chooses a sizing strategy relative to the trigger; width overrides it entirely with an explicit CSS width."
   >
@@ -55,6 +66,12 @@
       <app-panel-width-dropdown-example />
     </app-live-preview>
     <app-code-tabs [tabs]="panelWidthTabs" />
+    <p class="dropdown-page__note">
+      <code>panelAlign</code> lines a panel that is wider than its trigger up with the
+      <code>start</code> or <code>end</code> of the trigger. Use <code>end</code> for a trigger at
+      the end of a toolbar or a table row. A panel that does not fit on the screen at one edge uses
+      the opposite one.
+    </p>
   </app-doc-section>
 
   <app-provider-defaults-section [groups]="defaults" />
@@ -84,7 +101,11 @@
       <li>
         In an option list, <code>ArrowDown</code> and <code>ArrowUp</code> move between options,
         <code>Home</code> and <code>End</code> go to the first and last one, and typing the first
-        letters of an option moves focus to it. Disabled options are skipped.
+        letters of an option moves focus to it. This also works across option groups. Disabled
+        options are skipped.
+      </li>
+      <li>
+        A <code>kuiOptionGroup</code> is a <code>role="group"</code> named by its visible label.
       </li>
       <li><code>Escape</code> closes the panel.</li>
       <li>

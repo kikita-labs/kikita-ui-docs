@@ -90,6 +90,25 @@ describe('BarChartPlaygroundPage', () => {
     expect(preview()?.querySelector('.kui-chart__legend')).toBeNull();
   });
 
+  it('sets the height in pixels only when it is positive', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const group = [
+      ...root.querySelectorAll<HTMLElement>(
+        '.api-playground__text-controls .api-playground__group',
+      ),
+    ].find((candidate) => candidate.textContent?.trim().startsWith('height'));
+    const height = group?.querySelector<HTMLInputElement>('input');
+
+    expect(height).toBeTruthy();
+    expect(snippet()).not.toContain('[height]');
+
+    height!.value = '160';
+    height!.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    expect(snippet()).toContain('[height]="160"');
+  });
+
   it('hides the table button and logs the chosen mark', () => {
     const mark = preview()?.querySelector<SVGElement>('[role~="button"][aria-label]');
 

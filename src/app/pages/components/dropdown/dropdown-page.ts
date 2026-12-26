@@ -23,6 +23,7 @@ import {
 import {
   ControlledOpenDropdownExample,
   FieldDropdownExample,
+  GroupedDropdownExample,
   PanelWidthDropdownExample,
   StandaloneDropdownExample,
 } from './examples';
@@ -37,6 +38,7 @@ import {
     ControlledOpenDropdownExample,
     DocSection,
     FieldDropdownExample,
+    GroupedDropdownExample,
     LivePreview,
     PageHeader,
     PlaygroundRouteButton,
@@ -58,6 +60,8 @@ export class DropdownPage {
   protected readonly standaloneTabs = DROPDOWN_EXAMPLE_SOURCES['standalone-dropdown-example'];
 
   protected readonly fieldTabs = DROPDOWN_EXAMPLE_SOURCES['field-dropdown-example'];
+
+  protected readonly groupedTabs = DROPDOWN_EXAMPLE_SOURCES['grouped-dropdown-example'];
 
   protected readonly panelWidthTabs = DROPDOWN_EXAMPLE_SOURCES['panel-width-dropdown-example'];
 

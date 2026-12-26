@@ -54,6 +54,13 @@ export const COMBOBOX_API_ROWS: readonly ApiTableRow[] = [
       'Shows a clear affordance. Falls back to defaults.combobox, then defaults.field, then true.',
   },
   {
+    name: 'restoreOnBlur',
+    type: 'boolean | undefined',
+    defaultValue: 'false',
+    description:
+      'Puts the previous value and its label back when focus leaves after an edit that chose no option. Falls back to defaults.combobox, then false. mode="free" ignores it.',
+  },
+  {
     name: 'loading',
     type: 'boolean',
     defaultValue: 'false',
@@ -120,6 +127,13 @@ export const COMBOBOX_API_ROWS: readonly ApiTableRow[] = [
       'Marks a projected option inside kui-dropdown. Provides role="option", aria-selected, disabled state, and keyboard navigation.',
   },
   {
+    name: '[kuiOptionGroup]',
+    type: 'directive, label: string (required)',
+    defaultValue: '-',
+    description:
+      'Groups the options inside it under a visible label, which is also the accessible name of the group.',
+  },
+  {
     name: 'kuiComboboxHighlight',
     type: `pipe: (label: string, query: string | null | undefined) => readonly { text: string; match: boolean }[]`,
     defaultValue: '-',
@@ -137,7 +151,8 @@ export const COMBOBOX_API_ROWS: readonly ApiTableRow[] = [
     name: 'KuiComboboxOptions',
     type: 'interface',
     defaultValue: '-',
-    description: 'Shape of the defaults.combobox key: clearable, chevronIcon and clearIcon.',
+    description:
+      'Shape of the defaults.combobox key: clearable, restoreOnBlur, chevronIcon and clearIcon.',
   },
   {
     name: '--kui-combobox-affordance-size',

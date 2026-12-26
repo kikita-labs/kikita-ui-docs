@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 
-import { KuiField, KuiRadio, type KuiSize } from '@kikita-labs/ui';
+import { KuiField, KuiRadio, KuiRadioGroup, type KuiSize } from '@kikita-labs/ui';
 
 import { ApiPlayground } from '@shared/docs-ui/api-playground';
 import {
@@ -34,7 +34,7 @@ type RadioPlaygroundValues = PlaygroundValues<typeof RADIO_PLAYGROUND_CONTROLS>;
 
 @Component({
   selector: 'app-radio-playground-page',
-  imports: [ApiPlayground, ApiTable, KuiField, KuiRadio],
+  imports: [ApiPlayground, ApiTable, KuiField, KuiRadio, KuiRadioGroup],
   templateUrl: './radio-playground-page.html',
   styleUrl: './radio-playground-page.scss',
 })
@@ -65,7 +65,7 @@ export class RadioPlaygroundPage {
         label: 'HTML',
         language: 'html',
         code: `<kui-field label="${escapePlaygroundHtml(label || 'Plan')}">
-  <div role="radiogroup" aria-label="${escapePlaygroundHtml(label || 'Plan')}">
+  <div kuiRadioGroup>
     <label>
       <input kuiRadio type="radio" name="playground-radio"${sharedAttrString} checked />
       ${escapePlaygroundHtml(firstOption || 'Starter')}

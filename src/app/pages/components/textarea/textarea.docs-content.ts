@@ -14,6 +14,24 @@ export const TEXTAREA_IMPORT_TABS: readonly CodeTab[] = [
   },
 ];
 
+export const TEXTAREA_AUTOSIZE_TABS: readonly CodeTab[] = [
+  {
+    label: 'HTML',
+    language: 'html',
+    code: `<textarea
+  kuiTextarea
+  cdkTextareaAutosize
+  cdkAutosizeMinRows="3"
+  cdkAutosizeMaxRows="8"
+></textarea>`,
+  },
+  {
+    label: 'Import',
+    language: 'ts',
+    code: `import { CdkTextareaAutosize } from '@angular/cdk/text-field';`,
+  },
+];
+
 export const TEXTAREA_SIGNAL_FORMS_TABS: readonly CodeTab[] = [
   {
     label: 'HTML',

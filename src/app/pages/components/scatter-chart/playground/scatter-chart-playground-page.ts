@@ -65,6 +65,7 @@ export class ScatterChartPlaygroundPage {
       playgroundBinding('series', 'series'),
       { name: 'bubble', value: values.bubble },
       { name: 'size', value: values.size, defaultValue: 'md' },
+      playgroundBinding('height', values.height > 0 ? String(values.height) : null),
       { name: 'loading', value: values.loading },
       playgroundBinding(
         'legend',
@@ -115,6 +116,10 @@ export class ScatterChartPlaygroundPage {
 
   protected sizeOf(values: ScatterChartPlaygroundValues): 'sm' | 'md' | 'lg' {
     return values.size;
+  }
+
+  protected heightOf(values: ScatterChartPlaygroundValues): number | undefined {
+    return values.height > 0 ? values.height : undefined;
   }
 
   protected loadingOf(values: ScatterChartPlaygroundValues): boolean {

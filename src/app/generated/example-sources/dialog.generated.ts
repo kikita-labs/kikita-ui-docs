@@ -36,6 +36,26 @@ export const DIALOG_EXAMPLE_SOURCES = {
       code: ".basic-dialog-example {\n  display: grid;\n  gap: var(--kui-space-3, 12px);\n  justify-items: center;\n}\n\n.basic-dialog-example__result {\n  margin: 0;\n  color: var(--kui-color-text-secondary);\n  font-size: var(--kui-text-sm-size, 13px);\n}",
     },
   ],
+  "dialog-async-confirm-example": [
+    {
+      label: "HTML",
+      filename: "dialog-async-confirm-example.html",
+      language: "html",
+      code: "<div class=\"dialog-async-confirm-example\">\n  <button kuiButton type=\"button\" appearance=\"danger\" (click)=\"deleteProject()\">\n    Delete project\n  </button>\n  @if (deleted()) {\n    <p class=\"dialog-async-confirm-example__result\" role=\"status\">Project deleted.</p>\n  }\n</div>",
+    },
+    {
+      label: "TS",
+      filename: "dialog-async-confirm-example.ts",
+      language: "ts",
+      code: "import { Component, DestroyRef, inject, signal } from '@angular/core';\n\nimport { takeUntilDestroyed } from '@angular/core/rxjs-interop';\nimport { type Observable, timer } from 'rxjs';\n\nimport { KuiButton, kuiConfirm } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-dialog-async-confirm-example',\n  imports: [KuiButton],\n  templateUrl: './dialog-async-confirm-example.html',\n  styleUrl: './dialog-async-confirm-example.scss',\n})\nexport class DialogAsyncConfirmExample {\n  private readonly destroyRef = inject(DestroyRef);\n  private readonly confirm = kuiConfirm();\n\n  protected readonly deleted = signal(false);\n\n  protected deleteProject(): void {\n    this.confirm({\n      title: 'Delete project?',\n      message: 'All its files are deleted too.',\n      appearance: 'danger',\n      confirmLabel: 'Delete',\n      onConfirm: () => this.sendDeleteRequest(),\n    })\n      .pipe(takeUntilDestroyed(this.destroyRef))\n      .subscribe((ok) => this.deleted.set(ok === true));\n  }\n\n  /** Stands in for an HTTP request that takes two seconds. */\n  private sendDeleteRequest(): Observable<unknown> {\n    return timer(2000);\n  }\n}",
+    },
+    {
+      label: "SCSS",
+      filename: "dialog-async-confirm-example.scss",
+      language: "scss",
+      code: ".dialog-async-confirm-example {\n  display: grid;\n  gap: var(--kui-space-3, 12px);\n  justify-items: center;\n}\n\n.dialog-async-confirm-example__result {\n  margin: 0;\n  color: var(--kui-color-text-secondary);\n  font-size: var(--kui-text-sm-size, 13px);\n}",
+    },
+  ],
   "dialog-confirm-example": [
     {
       label: "HTML",

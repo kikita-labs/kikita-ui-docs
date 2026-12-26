@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
 
-import { KuiField, KuiRadio } from '@kikita-labs/ui';
+import { KuiField, KuiRadio, KuiRadioGroup } from '@kikita-labs/ui';
 
 @Component({
   selector: 'app-basic-radio-example',
-  imports: [KuiField, KuiRadio],
+  imports: [KuiField, KuiRadio, KuiRadioGroup],
   templateUrl: './basic-radio-example.html',
   styleUrl: './basic-radio-example.scss',
 })

@@ -54,7 +54,8 @@ export const CALENDAR_RANGE_API_ROWS: readonly ApiTableRow[] = [
     name: 'minDate / maxDate',
     type: 'Date | undefined',
     defaultValue: 'undefined',
-    description: 'Inclusive lower and upper bounds. Dates outside them are disabled.',
+    description:
+      'Inclusive lower and upper bounds. Dates outside them are disabled. Months and years with no day inside them are disabled in the month and year views.',
   },
   {
     name: 'disabledDates',
@@ -96,6 +97,20 @@ export const CALENDAR_RANGE_API_ROWS: readonly ApiTableRow[] = [
     defaultValue: '-',
     description:
       'Replace the default header or footer entirely; the built-in block (and the showFooter toggle) renders only when nothing is projected.',
+  },
+  {
+    name: 'ng-template[kuiCalendarDay]',
+    type: 'KuiCalendarDay',
+    defaultValue: '-',
+    description:
+      'Draws the content of every day cell in place of the number, the same as for kui-calendar. The button keeps its states, keyboard and accessible name.',
+  },
+  {
+    name: 'KuiCalendarDayContext',
+    type: 'interface',
+    defaultValue: '-',
+    description:
+      'Context of the day template: $implicit (Date), day (string), selected, disabled, today and outside (boolean). selected is true for the start and the end of the range.',
   },
   {
     name: '--kui-calendar-width',

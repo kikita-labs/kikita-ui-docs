@@ -8,7 +8,7 @@ export const COLOR_INPUT_DOCS_MANIFEST = {
   description: 'Color value input.',
   importName: 'KuiColorInput',
   status: 'available',
-  exampleIds: ['basic-color-input-example'],
+  exampleIds: ['basic-color-input-example', 'color-input-presets-example'],
   loadPage: () => import('./color-input-page').then((module) => module.ColorInputPage),
   loadPlayground: () =>
     import('./playground/color-input-playground-page').then(

@@ -2,12 +2,16 @@ import { Component, input } from '@angular/core';
 
 import { CodeTabs } from '../code-tabs';
 import { DocSection } from '../doc-section';
-import { CHART_LEGEND_TABS, CHART_TOOLTIP_TABS } from './constants/chart-code-tabs';
+import {
+  CHART_HIDDEN_SERIES_TABS,
+  CHART_LEGEND_TABS,
+  CHART_TOOLTIP_TABS,
+} from './constants/chart-code-tabs';
 import { type ChartDocsType } from './interfaces/chart-docs-type';
 
 /**
- * The behavior sections the four chart pages share (data contract, legend, sizes, loading and empty,
- * tooltip, alt-table, colour independence, keyboard and performance). The text follows the chart
+ * The behavior sections the four chart pages share (data contract, legend, axis bounds, sizes, loading and
+ * empty, tooltip, alt-table, colour independence, keyboard and performance). The text follows the chart
  * type, so a page only passes which chart it documents.
  */
 @Component({
@@ -21,5 +25,6 @@ export class ChartBehaviorSections {
   public readonly type = input.required<ChartDocsType>();
 
   protected readonly legendTabs = CHART_LEGEND_TABS;
+  protected readonly hiddenSeriesTabs = CHART_HIDDEN_SERIES_TABS;
   protected readonly tooltipTabs = CHART_TOOLTIP_TABS;
 }

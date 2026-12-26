@@ -114,14 +114,23 @@
 
   <app-doc-section
     heading="Clearable controls and tooltips"
-    description="A few keys resolve through a chain with a shared field key."
+    description="Options of the form controls and tooltips, and the chains some of them resolve through."
   >
     <ul class="defaults-page__notes">
       <li>
-        Clearable: local input, then
-        <code>defaults.&lt;select|combobox|datePicker|timePicker&gt;</code>, then
-        <code>defaults.field</code>, then the component default. Select defaults to
-        <code>false</code>; Combobox, Date Picker and Time Picker default to <code>true</code>.
+        Clearable: local input, then the key of the control (<code>defaults.select</code>,
+        <code>defaults.combobox</code>, <code>defaults.datePicker</code> or
+        <code>defaults.timePicker</code>), then <code>defaults.field</code>, then the component
+        default. Select defaults to <code>false</code>; Combobox, Date Picker and Time Picker
+        default to <code>true</code>.
+      </li>
+      <li>
+        <code>defaults.field.errorMessage</code> is a function that gives a Signal Forms error
+        without a <code>message</code> its text. It has no built-in default.
+      </li>
+      <li>
+        <code>defaults.combobox.restoreOnBlur</code> (built-in <code>false</code>) puts the previous
+        value of a combobox back when focus leaves it without a choice.
       </li>
       <li>
         <code>defaults.select.multipleDisplay</code> (<code>chips</code> or <code>text</code>) sets

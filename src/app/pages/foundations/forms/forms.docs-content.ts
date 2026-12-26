@@ -94,6 +94,43 @@ export const FORMS_COMPONENT_TABS = [
   },
 ] as const satisfies readonly CodeTab[];
 
+export const FORMS_ERROR_TEXT_TABS = [
+  {
+    label: 'Texts by kind',
+    filename: 'app.config.ts',
+    language: 'ts',
+    code: `const texts: Partial<Record<string, string>> = {
+  required: 'Fill in this field',
+  email: 'Enter an email',
+  kuiDate: 'Enter a date such as 05/24/2026',
+};
+
+provideKikitaUi({
+  defaults: { field: { errorMessage: (error) => texts[error.kind] } },
+});`,
+  },
+] as const satisfies readonly CodeTab[];
+
+export const FORMS_RADIO_TABS = [
+  {
+    label: 'Radio group',
+    filename: 'billing-form.html',
+    language: 'html',
+    code: `<kui-field label="Plan" hint="Choose a billing plan">
+  <div kuiRadioGroup>
+    <label>
+      <input kuiRadio type="radio" value="starter" [formField]="billingForm.plan" />
+      Starter
+    </label>
+    <label>
+      <input kuiRadio type="radio" value="pro" [formField]="billingForm.plan" />
+      Pro
+    </label>
+  </div>
+</kui-field>`,
+  },
+] as const satisfies readonly CodeTab[];
+
 export const FORMS_PARSE_ERROR_TABS = [
   {
     label: 'Template',

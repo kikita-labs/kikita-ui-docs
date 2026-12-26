@@ -14,10 +14,18 @@ export const TOAST_API_ROWS: readonly ApiTableRow[] = [
     description: 'Optional supporting text below the title.',
   },
   {
+    name: 'template',
+    type: 'TemplateRef<KuiToastTemplateContext> | undefined',
+    defaultValue: '-',
+    description:
+      'Content shown in place of message. The title, icon, action and close button stay.',
+  },
+  {
     name: 'appearance',
     type: `'neutral' | 'success' | 'warning' | 'danger' | 'info'`,
     defaultValue: `'neutral'`,
-    description: 'Visual intent. Controls the accent bar and icon color; neutral renders no icon.',
+    description:
+      'Visual intent. Controls the accent bar and icon color; neutral renders no icon unless icon is set.',
   },
   {
     name: 'actionLabel',
@@ -47,10 +55,17 @@ export const TOAST_API_ROWS: readonly ApiTableRow[] = [
     description: 'Shows the close button. App-wide default overridable via defaults.toast.',
   },
   {
+    name: 'icon',
+    type: 'KuiIconGlyph | undefined',
+    defaultValue: '-',
+    description:
+      'Icon of this toast in place of the icon of its appearance; also shown for neutral. Hidden by showIcon: false.',
+  },
+  {
     name: 'showIcon',
     type: 'boolean',
     defaultValue: 'true',
-    description: 'Shows the appearance icon. App-wide default overridable via defaults.toast.',
+    description: 'Shows the icon. App-wide default overridable via defaults.toast.',
   },
   {
     name: 'showProgress',
@@ -109,6 +124,13 @@ export const TOAST_API_ROWS: readonly ApiTableRow[] = [
     defaultValue: '-',
     description:
       'Emits once when the action button is clicked, then completes, and the toast closes. A handler that calls update() right away keeps the toast open and action$ active.',
+  },
+  {
+    name: 'KuiToastTemplateContext',
+    type: 'interface',
+    defaultValue: '-',
+    description:
+      'Context of template: $implicit is the KuiToastRef of the toast, for example to close it from a link (let-toast).',
   },
   {
     name: 'KuiToast.dismiss(id)',

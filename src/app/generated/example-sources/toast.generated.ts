@@ -64,6 +64,20 @@ export const TOAST_EXAMPLE_SOURCES = {
       code: ".toast-position-example {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: var(--kui-space-2, 8px);\n  max-inline-size: 420px;\n}",
     },
   ],
+  "toast-template-example": [
+    {
+      label: "toast-template-example.html",
+      filename: "toast-template-example.html",
+      language: "html",
+      code: "<button kuiButton type=\"button\" shape=\"outline\" (click)=\"exportReport()\">Export report</button>\n\n<ng-template #exported let-toast>\n  <strong>report.pdf</strong> is ready.\n  <a kuiLink routerLink=\"/components\" (click)=\"toast.close()\">Open files</a>\n</ng-template>",
+    },
+    {
+      label: "toast-template-example.ts",
+      filename: "toast-template-example.ts",
+      language: "ts",
+      code: "import { Component, type TemplateRef, viewChild } from '@angular/core';\nimport { RouterLink } from '@angular/router';\n\nimport {\n  KuiButton,\n  type KuiIconGlyph,\n  KuiLink,\n  kuiToast,\n  type KuiToastTemplateContext,\n} from '@kikita-labs/ui';\n\nconst FILE_ICON: KuiIconGlyph = {\n  node: [\n    ['path', { d: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z' }],\n    ['path', { d: 'M14 2v6h6' }],\n  ],\n};\n\n@Component({\n  selector: 'app-toast-template-example',\n  imports: [KuiButton, KuiLink, RouterLink],\n  templateUrl: './toast-template-example.html',\n})\nexport class ToastTemplateExample {\n  private readonly toast = kuiToast();\n  private readonly exported = viewChild.required<TemplateRef<KuiToastTemplateContext>>('exported');\n\n  protected exportReport(): void {\n    this.toast.open({\n      title: 'Export finished',\n      template: this.exported(),\n      icon: FILE_ICON,\n    });\n  }\n}",
+    },
+  ],
 } as const satisfies Readonly<Record<string, readonly CodeTab[]>>;
 
 export type ToastExampleId = keyof typeof TOAST_EXAMPLE_SOURCES;

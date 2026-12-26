@@ -13,14 +13,14 @@ export const MENU_API_ROWS: readonly ApiTableRow[] = [
     type: `'top' | 'bottom' | 'left' | 'right' | undefined`,
     defaultValue: 'undefined',
     description:
-      'Preferred side of the trigger the menu opens on. Falls back to defaults.menu.placement, then bottom. Auto-flips to the opposite side to fit the viewport.',
+      'Preferred side of the trigger the menu opens on. Falls back to defaults.menu.placement, then bottom. A menu that does not fit flips to the opposite side; left and right go below the trigger, then above it, when neither side has room.',
   },
   {
     name: 'menuAlign',
     type: `'start' | 'end' | undefined`,
     defaultValue: 'undefined',
     description:
-      'Alignment along the trigger edge (defaults.menu.menuAlign, then start). For top/bottom placement, start is left-aligned and end is right-aligned. For left/right placement, start is top-aligned and end is bottom-aligned.',
+      'Alignment along the trigger edge (defaults.menu.menuAlign, then start). For top/bottom placement, start is left-aligned and end is right-aligned. For left/right placement, start is top-aligned and end is bottom-aligned. A top or bottom menu that does not fit takes the opposite alignment; one that fits at no alignment moves sideways to stay on the screen.',
   },
   {
     name: 'offset',
@@ -35,6 +35,13 @@ export const MENU_API_ROWS: readonly ApiTableRow[] = [
     defaultValue: 'undefined',
     description:
       'Optional minimum inline size, applied to the visible panel as well as its overlay pane. Falls back to defaults.menu.minWidth, then none.',
+  },
+  {
+    name: '[(open)]',
+    type: 'boolean',
+    defaultValue: 'false',
+    description:
+      'Two-way open state. Writing true opens the menu at its [kuiMenuFor] trigger (the one used last, or the first one) and writing false closes it. Without a trigger call openFor(element).',
   },
   {
     name: '[kuiMenuFor]',
@@ -71,9 +78,10 @@ export const MENU_API_ROWS: readonly ApiTableRow[] = [
   },
   {
     name: 'isOpen',
-    type: 'WritableSignal<boolean>',
+    type: 'ModelSignal<boolean>',
     defaultValue: 'false',
-    description: 'Whether the menu is currently open. Read it from a template reference.',
+    description:
+      'Whether the menu is currently open. The same signal as open. Read it from a template reference.',
   },
   {
     name: 'openFor(anchor, focus?)',
@@ -85,7 +93,8 @@ export const MENU_API_ROWS: readonly ApiTableRow[] = [
     name: 'toggleFor(anchor)',
     type: '(anchor: HTMLElement) => void',
     defaultValue: '-',
-    description: 'Opens or closes the menu for a trigger element.',
+    description:
+      'Opens or closes the menu for a trigger element. Opens it again while its exit animation runs.',
   },
   {
     name: 'close(restoreFocus?)',

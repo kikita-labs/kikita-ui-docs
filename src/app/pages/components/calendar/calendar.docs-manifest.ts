@@ -12,6 +12,7 @@ export const CALENDAR_DOCS_MANIFEST = {
     'basic-calendar-example',
     'calendar-states-example',
     'calendar-day-class-example',
+    'calendar-day-template-example',
     'calendar-locale-example',
   ],
   loadPage: () => import('./calendar-page').then((module) => module.CalendarPage),

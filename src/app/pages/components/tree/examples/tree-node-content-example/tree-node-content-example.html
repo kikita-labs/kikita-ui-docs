@@ -1,0 +1,8 @@
+<div class="tree-node-content-example">
+  <kui-tree ariaLabel="Project files with sizes" [data]="files" [(value)]="selectedId">
+    <ng-template kuiTreeNodeContent let-node>
+      <span class="tree-node-content-example__name">{{ node.label }}</span>
+      <small>{{ sizeOf(node) }}</small>
+    </ng-template>
+  </kui-tree>
+</div>

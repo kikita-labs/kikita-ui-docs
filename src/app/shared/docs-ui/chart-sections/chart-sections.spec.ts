@@ -46,6 +46,7 @@ describe('chart sections', () => {
       expect(ids).toEqual([
         'data',
         'legend',
+        ...(type === 'donut' ? [] : ['axis-bounds']),
         'sizes',
         'loading-empty',
         'tooltip',
@@ -65,6 +66,9 @@ describe('chart sections', () => {
     expect(text('donut')).toContain('re-partitions');
     expect(text('line')).toContain('KUI_CHART_MARK_LIMIT');
     expect(text('bar')).toContain('Stacked bars');
+    expect(text('bar')).toContain('would cut a bar');
+    expect(text('scatter')).toContain('xStep');
+    expect(text('donut')).toContain('To limit the donut');
   });
 
   it('renders the accessibility and known-gaps sections', () => {
@@ -82,6 +86,7 @@ describe('chart sections', () => {
 
     expect(rows.map((row) => row.name)).toEqual([
       'size',
+      'height',
       'loading',
       'legend',
       'valueFormat',

@@ -14,10 +14,16 @@ import { PlaygroundRouteButton } from '@shared/docs-ui/playground-route-button';
 import { ProviderDefaultsSection } from '@shared/docs-ui/provider-defaults-section';
 import { TokenTablesSection } from '@shared/docs-ui/token-tables-section';
 
-import { BasicTextareaExample, TextareaInvalidExample, TextareaSizeExample } from './examples';
+import {
+  BasicTextareaExample,
+  TextareaAutoHeightExample,
+  TextareaInvalidExample,
+  TextareaSizeExample,
+} from './examples';
 import { TEXTAREA_API_ROWS } from './textarea.api-schema';
 import {
   TEXTAREA_API_DESCRIPTION,
+  TEXTAREA_AUTOSIZE_TABS,
   TEXTAREA_IMPORT_TABS,
   TEXTAREA_SIGNAL_FORMS_TABS,
   TEXTAREA_STATUS,
@@ -35,6 +41,7 @@ import {
     LivePreview,
     PageHeader,
     PlaygroundRouteButton,
+    TextareaAutoHeightExample,
     TextareaInvalidExample,
     TextareaSizeExample,
   ],
@@ -52,6 +59,10 @@ export class TextareaPage {
   protected readonly basicTabs = TEXTAREA_EXAMPLE_SOURCES['basic-textarea-example'];
 
   protected readonly sizeTabs = TEXTAREA_EXAMPLE_SOURCES['textarea-size-example'];
+
+  protected readonly autoHeightTabs = TEXTAREA_EXAMPLE_SOURCES['textarea-auto-height-example'];
+
+  protected readonly autosizeTabs = TEXTAREA_AUTOSIZE_TABS;
 
   protected readonly invalidTabs = TEXTAREA_EXAMPLE_SOURCES['textarea-invalid-example'];
 

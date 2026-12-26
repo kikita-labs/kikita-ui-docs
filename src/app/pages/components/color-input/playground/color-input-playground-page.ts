@@ -1,6 +1,12 @@
 import { Component } from '@angular/core';
 
-import { KuiColorInput, type KuiColorInputMessages, KuiField, type KuiSize } from '@kikita-labs/ui';
+import {
+  KuiColorInput,
+  type KuiColorInputMessages,
+  type KuiColorPreset,
+  KuiField,
+  type KuiSize,
+} from '@kikita-labs/ui';
 
 import {
   ApiPlayground,
@@ -15,7 +21,7 @@ import { type CodeTab } from '@shared/docs-ui/code-tabs';
 
 import { COLOR_INPUT_API_ROWS } from '../color-input.api-schema';
 import { COLOR_INPUT_API_DESCRIPTION } from '../color-input.docs-content';
-import { COLOR_INPUT_PLAYGROUND_MESSAGES } from './constants';
+import { COLOR_INPUT_PLAYGROUND_MESSAGES, COLOR_INPUT_PLAYGROUND_PRESETS } from './constants';
 
 const COLOR_INPUT_PLAYGROUND_CONTROLS = definePlaygroundControls([
   { key: 'value', label: 'value', kind: 'string', defaultValue: '#5b4fe0' },
@@ -27,6 +33,13 @@ const COLOR_INPUT_PLAYGROUND_CONTROLS = definePlaygroundControls([
     defaultValue: 'md',
   },
   PLAYGROUND_MESSAGES_CONTROL,
+  {
+    key: 'presets',
+    label: 'presets',
+    kind: 'enum',
+    options: ['theme', 'named colors', 'none'],
+    defaultValue: 'theme',
+  },
   { key: 'invalid', label: 'invalid', kind: 'boolean', defaultValue: false },
   { key: 'disabled', label: 'disabled', kind: 'boolean', defaultValue: false },
   {
@@ -60,6 +73,10 @@ export class ColorInputPlaygroundPage {
       { name: 'disabled', value: values.disabled },
       { name: 'swatchLabel', value: values.swatchLabel || null },
       playgroundBinding('messages', values.messages === 'custom' ? 'messages' : null),
+      playgroundBinding(
+        'presets',
+        values.presets === 'theme' ? null : values.presets === 'none' ? '[]' : 'palette',
+      ),
     ]);
 
     return [
@@ -91,6 +108,10 @@ export class ColorInputPlaygroundPage {
 
   protected swatchLabelOf(values: ColorInputPlaygroundValues): string | undefined {
     return values.swatchLabel || undefined;
+  }
+
+  protected presetsOf(values: ColorInputPlaygroundValues): readonly KuiColorPreset[] | undefined {
+    return COLOR_INPUT_PLAYGROUND_PRESETS[values.presets];
   }
 
   protected messagesOf(

@@ -38,6 +38,16 @@ export const COMMAND_PALETTE_ITEM_TABS: readonly CodeTab[] = [
         keywords: ['edit', 'title'],
       },
       {
+        id: 'create',
+        label: 'Create project',
+        glyph: {
+          node: [
+            ['path', { d: 'M5 12h14' }],
+            ['path', { d: 'M12 5v14' }],
+          ],
+        },
+      },
+      {
         id: 'delete',
         label: 'Delete project',
         danger: true,

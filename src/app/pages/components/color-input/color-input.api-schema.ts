@@ -34,6 +34,13 @@ export const COLOR_INPUT_API_ROWS: readonly ApiTableRow[] = [
       'Accessible label for the swatch button. Undefined when omitted: the rendered text comes from the colorInput.openPicker message (Open color picker).',
   },
   {
+    name: 'presets',
+    type: 'readonly (string | KuiColorPreset)[] | undefined',
+    defaultValue: 'seeds of the default theme',
+    description:
+      'Swatches at the end of the picker, as hex or oklch() text or as { value, name }. An empty list hides the row; an unsupported value is skipped. Falls back to defaults.colorInput.presets.',
+  },
+  {
     name: 'messages',
     type: 'Partial<KuiColorInputMessages> | undefined',
     defaultValue: 'undefined',
@@ -45,6 +52,6 @@ export const COLOR_INPUT_API_ROWS: readonly ApiTableRow[] = [
     type: 'interface',
     defaultValue: '-',
     description:
-      'Shape of defaults.colorInput: size and chevronIcon (takes precedence over defaults.icons.pickerChevron).',
+      'Shape of defaults.colorInput: size, presets and chevronIcon (takes precedence over defaults.icons.pickerChevron).',
   },
 ];

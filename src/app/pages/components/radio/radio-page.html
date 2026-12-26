@@ -8,14 +8,14 @@
 
   <app-doc-section
     heading="Import"
-    description="Use the directive on native radio inputs and pair it with kui-field for group label, hint, and error wiring."
+    description="Use kuiRadio on native radio inputs, kuiRadioGroup on the element around them, and kui-field for the group label, hint, and error."
   >
     <app-code-tabs [tabs]="importTabs" />
   </app-doc-section>
 
   <app-doc-section
     heading="Usage"
-    description="Share a native name across radio inputs to make the choice mutually exclusive. Keep a native label around each option."
+    description="Share a native name across radio inputs to make the choice mutually exclusive. Keep a native label around each option and put kuiRadioGroup around the set."
   >
     <app-playground-route-button docSectionActions />
 
@@ -23,6 +23,11 @@
       <app-basic-radio-example />
     </app-live-preview>
     <app-code-tabs [tabs]="basicTabs" />
+    <p class="radio-page__note">
+      <code>kuiRadioGroup</code> has no inputs and no value: the native <code>name</code> or
+      <code>[formField]</code> of the radios already gives one choice and the arrow keys. Without it
+      <code>kui-field</code> can only connect its label and required marker with the first radio.
+    </p>
   </app-doc-section>
 
   <app-doc-section
@@ -80,21 +85,21 @@
         navigation and mutual exclusion work without extra scripting.
       </li>
       <li>
-        Wrap the group in a <code>role="radiogroup"</code> element with an accessible name (an
-        <code>aria-label</code> or a <code>kui-field</code> label) so assistive technology announces
-        the set.
+        Put <code>kuiRadioGroup</code> on the element around the radios. It sets
+        <code>role="radiogroup"</code>, and inside <code>kui-field</code> takes the field label as
+        its name. Your own <code>aria-label</code> or <code>aria-labelledby</code> wins; outside a
+        field, write one.
       </li>
       <li>
-        Use <code>kui-field</code> for group label, hint, error, and described-by wiring. Only the
-        first radio takes the id the field label points at.
+        Inside <code>kui-field</code> the hint and error describe the group, and the radios drop
+        their own copy, so the text is read once.
       </li>
       <li>Use native checked and disabled states; do not replace the input with a custom role.</li>
       <li>Use <code>invalid</code> only when the radio is outside a field error state.</li>
       <li>
-        A required <code>kui-field</code> shows its marker but does not set
-        <code>aria-required</code> on single radio inputs; put <code>aria-required="true"</code> on
-        your <code>role="radiogroup"</code> element. A checked radio stays visible under
-        <code>forced-colors: active</code>.
+        A required <code>kui-field</code> sets <code>aria-required</code> on the
+        <code>kuiRadioGroup</code> element, not on single radio inputs. A checked radio stays
+        visible under <code>forced-colors: active</code>.
       </li>
     </ul>
   </app-doc-section>

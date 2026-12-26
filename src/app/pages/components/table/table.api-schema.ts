@@ -15,6 +15,13 @@ export const TABLE_API_ROWS: readonly ApiTableRow[] = [
       'Returns the identity of a row, for example (row) => row.id. With it a selected row stays selected when data is replaced by fresh copies; without it rows are compared by reference. Selector: table[kuiTable].',
   },
   {
+    name: 'isRowSelectable',
+    type: '((row: T) => boolean) | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Tells whether a row can be selected; every row can without it. The checkbox of any other row is disabled, and select-all leaves the row as it is. Selector: table[kuiTable].',
+  },
+  {
     name: '[(selected)]',
     type: 'readonly T[] | undefined',
     defaultValue: 'undefined',
@@ -72,18 +79,24 @@ export const TABLE_API_ROWS: readonly ApiTableRow[] = [
       'Returns whether a given row value is currently selected. Selector: table[kuiTable].',
   },
   {
+    name: 'canSelect(item)',
+    type: '(item: T) => boolean',
+    description:
+      'Returns whether isRowSelectable lets the row be selected. Selector: table[kuiTable].',
+  },
+  {
     name: 'toggle(item) / toggleAll()',
     type: 'methods',
     defaultValue: '-',
     description:
-      'Change the selection from code. toggleAll() selects every row of data, or clears them when all are selected; rows that are not in data keep their state. Selector: table[kuiTable].',
+      'Change the selection from code. toggle() does nothing for a row that cannot be selected. toggleAll() selects every row of data that can be selected, or clears them when all are selected; other rows keep their state. Selector: table[kuiTable].',
   },
   {
     name: 'allSelected / someSelected',
     type: 'Signal<boolean>',
     defaultValue: '-',
     description:
-      'Whether every row of data, or some but not all of them, are selected. Selector: table[kuiTable].',
+      'Whether every row of data that can be selected, or some but not all of them, are selected. Selector: table[kuiTable].',
   },
   {
     name: '#table="kuiTable"',

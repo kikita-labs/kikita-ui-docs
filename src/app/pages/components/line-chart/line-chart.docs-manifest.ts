@@ -12,6 +12,7 @@ export const LINE_CHART_DOCS_MANIFEST = {
     'basic-line-chart-example',
     'line-area-chart-example',
     'line-gaps-chart-example',
+    'line-fixed-axis-chart-example',
     'line-external-legend-example',
     'line-states-chart-example',
   ],

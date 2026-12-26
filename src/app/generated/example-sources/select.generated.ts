@@ -84,6 +84,46 @@ export const SELECT_EXAMPLE_SOURCES = {
       code: "",
     },
   ],
+  "single-value-select-example": [
+    {
+      label: "HTML",
+      filename: "single-value-select-example.html",
+      language: "html",
+      code: "<kui-field label=\"Owner\">\n  <input\n    kuiSelect\n    [(value)]=\"owner\"\n    [kuiLabelFn]=\"ownerName\"\n    placeholder=\"Select an owner...\"\n    clearable\n  />\n\n  <ng-template kuiSelectValue let-label=\"label\">\n    <kui-avatar size=\"xs\" [name]=\"label\" />\n    <span>{{ label }}</span>\n  </ng-template>\n\n  <kui-dropdown>\n    @for (person of people; track person.id) {\n      <div kuiOption [value]=\"person\">{{ person.name }}</div>\n    }\n  </kui-dropdown>\n</kui-field>",
+    },
+    {
+      label: "TS",
+      filename: "single-value-select-example.ts",
+      language: "ts",
+      code: "import { Component, signal } from '@angular/core';\n\nimport {\n  KuiAvatar,\n  KuiDropdown,\n  KuiField,\n  KuiOption,\n  KuiSelect,\n  KuiSelectValue,\n} from '@kikita-labs/ui';\n\ninterface Person {\n  readonly id: number;\n  readonly name: string;\n}\n\n@Component({\n  selector: 'app-single-value-select-example',\n  imports: [KuiAvatar, KuiDropdown, KuiField, KuiOption, KuiSelect, KuiSelectValue],\n  templateUrl: './single-value-select-example.html',\n  styleUrl: './single-value-select-example.scss',\n})\nexport class SingleValueSelectExample {\n  protected readonly people: readonly Person[] = [\n    { id: 1, name: 'Amelia Novak' },\n    { id: 2, name: 'Daniel Kowalski' },\n    { id: 3, name: 'Harper Singh' },\n  ];\n\n  protected readonly owner = signal<Person | null>(this.people[0] ?? null);\n\n  protected readonly ownerName = (person: Person): string => person.name;\n}",
+    },
+    {
+      label: "SCSS",
+      filename: "single-value-select-example.scss",
+      language: "scss",
+      code: ":host {\n  display: block;\n  inline-size: min(100%, 360px);\n}",
+    },
+  ],
+  "grouped-select-example": [
+    {
+      label: "HTML",
+      filename: "grouped-select-example.html",
+      language: "html",
+      code: "<kui-field label=\"Skill\">\n  <input kuiSelect [(value)]=\"skill\" placeholder=\"Select a skill...\" />\n  <kui-dropdown>\n    @for (group of skillGroups; track group.name) {\n      <div kuiOptionGroup [label]=\"group.name\">\n        @for (item of group.items; track item) {\n          <div kuiOption [value]=\"item\">{{ item }}</div>\n        }\n      </div>\n    }\n  </kui-dropdown>\n</kui-field>",
+    },
+    {
+      label: "TS",
+      filename: "grouped-select-example.ts",
+      language: "ts",
+      code: "import { Component, signal } from '@angular/core';\n\nimport { KuiDropdown, KuiField, KuiOption, KuiOptionGroup, KuiSelect } from '@kikita-labs/ui';\n\ninterface SkillGroup {\n  readonly name: string;\n  readonly items: readonly string[];\n}\n\n@Component({\n  selector: 'app-grouped-select-example',\n  imports: [KuiDropdown, KuiField, KuiOption, KuiOptionGroup, KuiSelect],\n  templateUrl: './grouped-select-example.html',\n  styleUrl: './grouped-select-example.scss',\n})\nexport class GroupedSelectExample {\n  protected readonly skill = signal<string | null>(null);\n\n  protected readonly skillGroups: readonly SkillGroup[] = [\n    { name: 'Frontend', items: ['Angular', 'CSS'] },\n    { name: 'Backend', items: ['Node', 'PostgreSQL'] },\n  ];\n}",
+    },
+    {
+      label: "SCSS",
+      filename: "grouped-select-example.scss",
+      language: "scss",
+      code: ":host {\n  display: block;\n  inline-size: min(100%, 360px);\n}",
+    },
+  ],
 } as const satisfies Readonly<Record<string, readonly CodeTab[]>>;
 
 export type SelectExampleId = keyof typeof SELECT_EXAMPLE_SOURCES;

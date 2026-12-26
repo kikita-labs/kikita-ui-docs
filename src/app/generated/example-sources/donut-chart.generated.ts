@@ -49,7 +49,7 @@ export const DONUT_CHART_EXAMPLE_SOURCES = {
       label: "HTML",
       filename: "donut-sizes-chart-example.html",
       language: "html",
-      code: "<div class=\"chart-example chart-example--stack\">\n  <kui-donut-chart ariaLabel=\"Small plan mix\" [slices]=\"slices\" size=\"sm\" [legend]=\"false\" />\n  <kui-donut-chart ariaLabel=\"Large plan mix\" [slices]=\"slices\" size=\"lg\" />\n</div>",
+      code: "<div class=\"chart-example chart-example--stack\">\n  <kui-donut-chart ariaLabel=\"Small plan mix\" [slices]=\"slices\" [height]=\"160\" [legend]=\"false\" />\n  <kui-donut-chart ariaLabel=\"Large plan mix\" [slices]=\"slices\" [height]=\"320\" />\n</div>",
     },
     {
       label: "TS",

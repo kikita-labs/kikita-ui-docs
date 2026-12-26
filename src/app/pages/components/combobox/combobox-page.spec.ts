@@ -48,8 +48,10 @@ describe('ComboboxPage', () => {
     expect(sectionIds).toEqual([
       'import',
       'usage',
+      'option-groups',
       'async',
       'free-input',
+      'restore-on-blur',
       'field-states',
       'provider-defaults',
       'theming-tokens',
@@ -76,6 +78,7 @@ describe('ComboboxPage', () => {
       'basic-combobox-example',
       'combobox-field-states-example',
       'free-combobox-example',
+      'grouped-combobox-example',
     ]);
     expect(Object.keys(COMBOBOX_EXAMPLE_SOURCES).sort()).toEqual(
       [...COMBOBOX_DOCS_MANIFEST.exampleIds].sort(),

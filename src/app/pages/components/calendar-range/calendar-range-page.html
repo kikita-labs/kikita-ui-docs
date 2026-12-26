@@ -43,6 +43,18 @@
       <app-calendar-range-states-example />
     </app-live-preview>
     <app-code-tabs [tabs]="statesTabs" />
+    <ul class="calendar-range-page__notes">
+      <li>
+        A month or year with no day between <code>minDate</code> and <code>maxDate</code> is
+        disabled in the month and year views. <code>disabledDates</code> does not affect these
+        views.
+      </li>
+      <li>
+        <code>ng-template[kuiCalendarDay]</code> draws the content of the day cells, for example a
+        price, as shown in Calendar. In a range, <code>selected</code> in its context is
+        <code>true</code> for the start and the end.
+      </li>
+    </ul>
   </app-doc-section>
 
   <app-doc-section
@@ -105,7 +117,8 @@
       <li>
         <code>aria-selected</code> sits on the gridcells of the range endpoints and any single
         committed day; today exposes <code>aria-current="date"</code> and disabled dates
-        <code>aria-disabled</code>.
+        <code>aria-disabled</code>. Disabled months and years are marked the same way and stay
+        focusable.
       </li>
       <li>
         One day cell is in the tab order at a time; the arrow keys, <code>Home</code>,

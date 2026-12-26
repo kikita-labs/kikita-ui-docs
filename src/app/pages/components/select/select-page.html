@@ -26,6 +26,17 @@
   </app-doc-section>
 
   <app-doc-section
+    anchor="option-groups"
+    heading="Option groups"
+    description="Put options into [kuiOptionGroup] to show them under a label. The value and the keyboard work the same as in a flat list."
+  >
+    <app-live-preview previewLabel="Grouped select">
+      <app-grouped-select-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="groupedTabs" />
+  </app-doc-section>
+
+  <app-doc-section
     anchor="multiple"
     heading="Multiple values"
     description="Set multiple when the value is an array. Selected values render as field chips by default."
@@ -49,13 +60,34 @@
 
   <app-doc-section
     anchor="custom-value"
-    heading="Custom selected value"
-    description="Default multiple mode renders removable kuiChip values. Use ng-template[kuiSelectValue] only when the selected value needs custom markup, per-item appearance or a different remove affordance. The template receives item, label and remove, and hidden values still collapse into the default +N chip."
+    heading="Custom chips"
+    description="Default multiple mode renders removable kuiChip values. Use ng-template[kuiSelectValue] only when a chip needs custom markup, per-item appearance or a different remove affordance. The template receives item, label and remove, and hidden values still collapse into the default +N chip."
   >
     <app-live-preview previewLabel="Custom selected value template">
       <app-custom-value-select-example />
     </app-live-preview>
     <app-code-tabs [tabs]="customValueTabs" />
+  </app-doc-section>
+
+  <app-doc-section
+    anchor="single-value"
+    heading="Custom single value"
+    description="Without multiple, the same ng-template[kuiSelectValue] replaces the visible text of the selected value, for example to show an avatar, a flag or a status next to the name."
+  >
+    <app-live-preview previewLabel="Single select with a value template">
+      <app-single-value-select-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="singleValueTabs" />
+    <ul class="select-page__notes">
+      <li>
+        The template is a visual copy: it takes no clicks and no focus, so do not put controls into
+        it. Use <code>clearable</code> to let the user clear the value.
+      </li>
+      <li>Without a value, or when the label is an empty string, the placeholder shows.</li>
+      <li>
+        The template covers the start of the field, so do not combine it with a leading affix.
+      </li>
+    </ul>
   </app-doc-section>
 
   <app-provider-defaults-section [groups]="defaults" />
@@ -83,6 +115,14 @@
       <li>
         Each <code>kuiOption</code> exposes <code>aria-selected</code> and
         <code>aria-disabled</code>.
+      </li>
+      <li>
+        <code>kuiOptionGroup</code> is a <code>role="group"</code> named by its visible label. The
+        label takes no focus, and the keys run through the options of every group.
+      </li>
+      <li>
+        The value template of a single select is hidden from assistive technology; the input keeps
+        the text from <code>kuiLabelFn</code>.
       </li>
       <li>
         The clear affordance is a native button named <code>Clear</code>, and the options toggle is

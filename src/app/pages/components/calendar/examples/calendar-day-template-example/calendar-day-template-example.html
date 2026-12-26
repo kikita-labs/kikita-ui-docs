@@ -1,0 +1,10 @@
+<kui-calendar [(value)]="selectedDate" [(viewDate)]="viewDate">
+  <ng-template kuiCalendarDay let-date let-day="day" let-outside="outside">
+    <span class="booking-day">
+      <span aria-hidden="true">{{ day }}</span>
+      @if (!outside) {
+        <small>{{ priceOf(date) }}</small>
+      }
+    </span>
+  </ng-template>
+</kui-calendar>

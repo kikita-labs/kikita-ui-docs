@@ -89,6 +89,29 @@ describe('ComboboxPlaygroundPage', () => {
     expect(snippet?.textContent).toContain('invalid');
   });
 
+  it('puts the previous value back when restoreOnBlur is on', () => {
+    const root = fixture.nativeElement as HTMLElement;
+
+    toggleSwitch(root, 'restoreOnBlur');
+    fixture.detectChanges();
+
+    const trigger = root.querySelector<HTMLInputElement>(
+      '.api-playground-viewport__resizable input[kuicombobox]',
+    );
+
+    if (!trigger) throw new Error('Missing combobox trigger');
+
+    trigger.focus();
+    trigger.value = 'Ame';
+    trigger.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+    trigger.blur();
+    fixture.detectChanges();
+
+    expect(trigger.value).toBe('');
+    expect(root.querySelector('.code-tabs__fallback code')?.textContent).toContain('restoreOnBlur');
+  });
+
   it('keeps disabled and readonly preview states in the snippet', () => {
     const root = fixture.nativeElement as HTMLElement;
 

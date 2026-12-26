@@ -23,7 +23,7 @@ import {
   COLOR_INPUT_IMPORT_TABS,
   COLOR_INPUT_STATUS,
 } from './color-input.docs-content';
-import { BasicColorInputExample } from './examples';
+import { BasicColorInputExample, ColorInputPresetsExample } from './examples';
 
 @Component({
   selector: 'app-color-input-page',
@@ -34,6 +34,7 @@ import { BasicColorInputExample } from './examples';
     ApiTable,
     BasicColorInputExample,
     CodeTabs,
+    ColorInputPresetsExample,
     DocSection,
     LivePreview,
     PageHeader,
@@ -52,4 +53,5 @@ export class ColorInputPage {
   protected readonly apiRows = COLOR_INPUT_API_ROWS;
   protected readonly importTabs = COLOR_INPUT_IMPORT_TABS;
   protected readonly basicTabs = COLOR_INPUT_EXAMPLE_SOURCES['basic-color-input-example'];
+  protected readonly presetsTabs = COLOR_INPUT_EXAMPLE_SOURCES['color-input-presets-example'];
 }

@@ -3,9 +3,10 @@ import { type ApiTableRow } from '@shared/docs-ui/api-table';
 export const TOOLTIP_API_ROWS: readonly ApiTableRow[] = [
   {
     name: '[kuiTooltip]',
-    type: 'string',
+    type: 'string | TemplateRef<void>',
     defaultValue: `''`,
-    description: 'Tooltip text content. Empty or whitespace-only text does not render a tooltip.',
+    description:
+      'Tooltip text, or a template with non-interactive content. Empty or whitespace-only text does not render a tooltip; a template always does.',
   },
   {
     name: 'placement',

@@ -114,7 +114,14 @@ export const SELECT_API_ROWS: readonly ApiTableRow[] = [
     type: 'context: { $implicit: T; label: string; remove: () => void }',
     defaultValue: '-',
     description:
-      'Replaces the default chip for each visible selected item in multiple mode. Call remove from a native button to make the item removable.',
+      'Draws the selected value. In multiple mode it replaces the default chip of each visible item, and remove makes the item removable from a native button. In a single select it replaces the visible text and takes no clicks, so do not put controls into it.',
+  },
+  {
+    name: '[kuiOptionGroup]',
+    type: 'directive, label: string (required)',
+    defaultValue: '-',
+    description:
+      'Groups the options inside it under a visible label, which is also the accessible name of the group.',
   },
   {
     name: 'KuiSelectOptions',

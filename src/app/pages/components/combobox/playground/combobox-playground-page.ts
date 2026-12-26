@@ -48,6 +48,7 @@ const COMBOBOX_PLAYGROUND_CONTROLS = definePlaygroundControls([
     defaultValue: 'filter',
   },
   { key: 'clearable', label: 'clearable', kind: 'boolean', defaultValue: true },
+  { key: 'restoreOnBlur', label: 'restoreOnBlur', kind: 'boolean', defaultValue: false },
   { key: 'loading', label: 'loading', kind: 'boolean', defaultValue: false },
   { key: 'disabled', label: 'disabled', kind: 'boolean', defaultValue: false },
   { key: 'readonly', label: 'readonly', kind: 'boolean', defaultValue: false },
@@ -97,6 +98,7 @@ export class ComboboxPlaygroundPage {
       { name: 'mode', value: values.mode, defaultValue: 'filter' },
       { name: 'placeholder', value: values.placeholder },
       { name: '[clearable]', value: values.clearable ? null : 'false' },
+      { name: 'restoreOnBlur', value: values.restoreOnBlur },
       { name: '[loading]', value: values.loading ? 'true' : null },
       { name: 'disabled', value: values.disabled },
       { name: 'readonly', value: values.readonly },
@@ -142,6 +144,10 @@ export class ComboboxPlaygroundPage {
 
   protected clearableOf(values: ComboboxPlaygroundValues): boolean {
     return values.clearable;
+  }
+
+  protected restoreOnBlurOf(values: ComboboxPlaygroundValues): boolean {
+    return values.restoreOnBlur;
   }
 
   protected loadingOf(values: ComboboxPlaygroundValues): boolean {

@@ -51,6 +51,13 @@ const AVATAR_PLAYGROUND_CONTROLS = definePlaygroundControls([
     options: ['none', 'online', 'away', 'busy', 'offline'],
     defaultValue: 'none',
   },
+  {
+    key: 'imageLoading',
+    label: 'imageLoading',
+    kind: 'enum',
+    options: ['default', 'eager', 'lazy'],
+    defaultValue: 'default',
+  },
   { key: 'loading', label: 'loading', kind: 'boolean', defaultValue: false },
 ] as const);
 
@@ -71,6 +78,13 @@ const AVATAR_GROUP_PLAYGROUND_CONTROLS = definePlaygroundControls([
     kind: 'enum',
     options: ['circle', 'square'],
     defaultValue: 'circle',
+  },
+  {
+    key: 'imageLoading',
+    label: 'imageLoading',
+    kind: 'enum',
+    options: ['default', 'eager', 'lazy'],
+    defaultValue: 'default',
   },
 ] as const);
 
@@ -111,6 +125,7 @@ export class AvatarPlaygroundPage {
       size !== 'md' ? `size="${size}"` : null,
       shape !== 'circle' ? `shape="${shape}"` : null,
       status !== 'none' ? `status="${status}"` : null,
+      values.imageLoading !== 'default' ? `imageLoading="${values.imageLoading}"` : null,
       loading ? 'loading' : null,
     ].filter((attr): attr is string => attr !== null);
 
@@ -133,6 +148,7 @@ export class AvatarPlaygroundPage {
       playgroundBinding('max', values.max === 4 ? null : String(values.max)),
       { name: 'size', value: values.size, defaultValue: 'md' },
       { name: 'shape', value: values.shape, defaultValue: 'circle' },
+      { name: 'imageLoading', value: values.imageLoading, defaultValue: 'default' },
       { name: 'label', value: values.label },
     ]);
 
@@ -201,6 +217,12 @@ export class AvatarPlaygroundPage {
     const status = values.status;
 
     return status === 'none' ? undefined : status;
+  }
+
+  protected imageLoadingOf(
+    values: AvatarPlaygroundValues | AvatarGroupPlaygroundValues,
+  ): 'eager' | 'lazy' | undefined {
+    return values.imageLoading === 'default' ? undefined : values.imageLoading;
   }
 
   protected loadingOf(values: AvatarPlaygroundValues): boolean {

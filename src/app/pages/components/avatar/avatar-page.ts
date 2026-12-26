@@ -29,6 +29,8 @@ import {
 import {
   AvatarButtonExample,
   AvatarGroupExample,
+  AvatarIconExample,
+  AvatarOverflowExample,
   AvatarSizesShapesExample,
   AvatarStatusExample,
   BasicAvatarExample,
@@ -40,6 +42,8 @@ import {
     ApiTable,
     AvatarButtonExample,
     AvatarGroupExample,
+    AvatarIconExample,
+    AvatarOverflowExample,
     AvatarSizesShapesExample,
     AvatarStatusExample,
     BasicAvatarExample,
@@ -68,6 +72,10 @@ export class AvatarPage {
   protected readonly statusTabs = AVATAR_EXAMPLE_SOURCES['avatar-status-example'];
 
   protected readonly groupTabs = AVATAR_EXAMPLE_SOURCES['avatar-group-example'];
+
+  protected readonly iconTabs = AVATAR_EXAMPLE_SOURCES['avatar-icon-example'];
+
+  protected readonly overflowTabs = AVATAR_EXAMPLE_SOURCES['avatar-overflow-example'];
 
   protected readonly buttonTabs = AVATAR_EXAMPLE_SOURCES['avatar-button-example'];
 

@@ -47,10 +47,12 @@ describe('LineChartPage', () => {
       'usage',
       'area',
       'gaps',
+      'fixed-axis',
       'external-legend',
       'states',
       'data',
       'legend',
+      'axis-bounds',
       'sizes',
       'loading-empty',
       'tooltip',
@@ -71,7 +73,7 @@ describe('LineChartPage', () => {
     const root = fixture.nativeElement as HTMLElement;
     const charts = [...root.querySelectorAll<HTMLElement>('app-live-preview kui-line-chart')];
 
-    expect(charts).toHaveLength(6);
+    expect(charts).toHaveLength(7);
     expect(
       charts.some((chart) => chart.querySelector('svg[role="graphics-document"]') !== null),
     ).toBe(true);

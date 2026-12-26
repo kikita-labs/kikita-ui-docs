@@ -64,6 +64,26 @@ export const LINE_CHART_EXAMPLE_SOURCES = {
       code: ".chart-example {\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.chart-example--stack {\n  display: grid;\n  gap: var(--kui-space-6, 24px);\n}",
     },
   ],
+  "line-fixed-axis-chart-example": [
+    {
+      label: "HTML",
+      filename: "line-fixed-axis-chart-example.html",
+      language: "html",
+      code: "<div class=\"chart-example\">\n  <kui-line-chart\n    ariaLabel=\"Uptime by month\"\n    [series]=\"series\"\n    [categories]=\"categories\"\n    [axes]=\"axes\"\n    [valueFormat]=\"percent\"\n    [height]=\"240\"\n  />\n</div>",
+    },
+    {
+      label: "TS",
+      filename: "line-fixed-axis-chart-example.ts",
+      language: "ts",
+      code: "import { Component } from '@angular/core';\n\nimport {\n  type KuiChartAxesOptions,\n  type KuiChartCartesianSeries,\n  type KuiChartValueFormat,\n  KuiLineChart,\n} from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-line-fixed-axis-chart-example',\n  imports: [KuiLineChart],\n  templateUrl: './line-fixed-axis-chart-example.html',\n  styleUrl: './line-fixed-axis-chart-example.scss',\n})\nexport class LineFixedAxisChartExample {\n  protected readonly series: readonly KuiChartCartesianSeries[] = [\n    { id: 'uptime', name: 'Uptime', data: [99.2, 99.6, 98.7, 99.4, 99.9, 99.8] },\n  ];\n  protected readonly categories = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];\n  protected readonly axes: KuiChartAxesOptions = { yMin: 98, yMax: 100, yStep: 0.5 };\n\n  protected readonly percent: KuiChartValueFormat = (value) => `${value}%`;\n}",
+    },
+    {
+      label: "SCSS",
+      filename: "line-fixed-axis-chart-example.scss",
+      language: "scss",
+      code: ".chart-example {\n  inline-size: 100%;\n  min-inline-size: 0;\n}",
+    },
+  ],
   "line-external-legend-example": [
     {
       label: "HTML",

@@ -24,6 +24,26 @@ export const FILE_UPLOAD_EXAMPLE_SOURCES = {
       code: ".basic-file-upload-example {\n  display: grid;\n  min-width: 0;\n  max-width: 32rem;\n}",
     },
   ],
+  "file-upload-item-example": [
+    {
+      label: "HTML",
+      filename: "file-upload-item-example.html",
+      language: "html",
+      code: "<div class=\"file-upload-item-example\">\n  <kui-file-upload variant=\"compact\" [(files)]=\"files\" (retry)=\"handleRetry($event)\">\n    <ng-template kuiFileUploadItem let-file let-remove=\"remove\" let-retry=\"retry\">\n      <span>{{ file.name }}</span>\n      @if (file.status === 'error') {\n        <button\n          kuiButton\n          type=\"button\"\n          size=\"sm\"\n          shape=\"outline\"\n          [attr.aria-label]=\"'Retry ' + file.name\"\n          (click)=\"retry()\"\n        >\n          Retry\n        </button>\n      } @else {\n        <input\n          kuiInput\n          class=\"caption\"\n          size=\"sm\"\n          placeholder=\"Caption\"\n          [attr.aria-label]=\"'Caption of ' + file.name\"\n        />\n      }\n      <button\n        kuiButton\n        type=\"button\"\n        size=\"sm\"\n        shape=\"ghost\"\n        [attr.aria-label]=\"'Remove ' + file.name\"\n        (click)=\"remove()\"\n      >\n        Remove\n      </button>\n    </ng-template>\n  </kui-file-upload>\n</div>",
+    },
+    {
+      label: "TS",
+      filename: "file-upload-item-example.ts",
+      language: "ts",
+      code: "import { Component, signal } from '@angular/core';\n\nimport {\n  KuiButton,\n  KuiFileUpload,\n  KuiFileUploadItem,\n  KuiInput,\n  type KuiUploadFile,\n} from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-file-upload-item-example',\n  imports: [KuiButton, KuiFileUpload, KuiFileUploadItem, KuiInput],\n  templateUrl: './file-upload-item-example.html',\n  styleUrl: './file-upload-item-example.scss',\n})\nexport class FileUploadItemExample {\n  protected readonly files = signal<readonly KuiUploadFile[]>([\n    this.entry('plan.pdf', 'success'),\n    this.entry('notes.txt', 'error'),\n  ]);\n\n  protected handleRetry(file: KuiUploadFile): void {\n    this.files.update((files) =>\n      files.map((entry) => (entry.id === file.id ? { ...entry, status: 'pending' } : entry)),\n    );\n  }\n\n  private entry(name: string, status: KuiUploadFile['status']): KuiUploadFile {\n    const file = new File(['Example'], name);\n\n    return { id: name, file, name, size: file.size, type: file.type, status };\n  }\n}",
+    },
+    {
+      label: "SCSS",
+      filename: "file-upload-item-example.scss",
+      language: "scss",
+      code: ".file-upload-item-example {\n  display: grid;\n  min-width: 0;\n  max-width: 32rem;\n}\n\n.caption {\n  flex: 1;\n  min-inline-size: 0;\n}",
+    },
+  ],
 } as const satisfies Readonly<Record<string, readonly CodeTab[]>>;
 
 export type FileUploadExampleId = keyof typeof FILE_UPLOAD_EXAMPLE_SOURCES;

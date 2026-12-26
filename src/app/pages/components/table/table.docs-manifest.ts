@@ -11,6 +11,7 @@ export const TABLE_DOCS_MANIFEST = {
   exampleIds: [
     'basic-sortable-table-example',
     'combined-table-example',
+    'empty-loading-table-example',
     'row-selection-table-example',
     'sticky-header-table-example',
   ],

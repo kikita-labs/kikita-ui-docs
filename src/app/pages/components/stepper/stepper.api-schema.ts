@@ -67,6 +67,13 @@ export const STEPPER_API_ROWS: readonly ApiTableRow[] = [
     description: 'Forces a step to render disabled.',
   },
   {
+    name: 'ng-template[kuiStepIcon]',
+    type: 'KuiStepIconContext',
+    defaultValue: '-',
+    description:
+      'Replaces the number in the circle of kui-step. Context: $implicit is the 0-based index, state the KuiStepState of the step. Not drawn for done and errored steps or in a compact stepper. Class: KuiStepIcon.',
+  },
+  {
     name: '--kui-stepper-connector-color',
     type: 'CSS custom property',
     defaultValue: '-',

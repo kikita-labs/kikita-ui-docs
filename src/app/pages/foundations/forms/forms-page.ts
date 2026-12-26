@@ -7,9 +7,11 @@ import { PageHeader } from '@shared/docs-ui/page-header';
 import {
   FORMS_COMPONENT_TABS,
   FORMS_CUSTOM_TABS,
+  FORMS_ERROR_TEXT_TABS,
   FORMS_MODEL_TABS,
   FORMS_PARSE_ERROR_TABS,
   FORMS_PATTERN_TABS,
+  FORMS_RADIO_TABS,
   FORMS_SIGNAL_TABS,
 } from './forms.docs-content';
 
@@ -21,6 +23,10 @@ import {
 })
 export class FormsPage {
   protected readonly modelTabs = FORMS_MODEL_TABS;
+
+  protected readonly errorTextTabs = FORMS_ERROR_TEXT_TABS;
+
+  protected readonly radioTabs = FORMS_RADIO_TABS;
 
   protected readonly parseErrorTabs = FORMS_PARSE_ERROR_TABS;
 

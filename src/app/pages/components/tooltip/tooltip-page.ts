@@ -14,7 +14,7 @@ import { PlaygroundRouteButton } from '@shared/docs-ui/playground-route-button';
 import { ProviderDefaultsSection } from '@shared/docs-ui/provider-defaults-section';
 import { TokenTablesSection } from '@shared/docs-ui/token-tables-section';
 
-import { BasicTooltipExample } from './examples';
+import { BasicTooltipExample, TemplateTooltipExample } from './examples';
 import { TOOLTIP_API_ROWS } from './tooltip.api-schema';
 import {
   TOOLTIP_API_DESCRIPTION,
@@ -34,6 +34,7 @@ import {
     LivePreview,
     PageHeader,
     PlaygroundRouteButton,
+    TemplateTooltipExample,
   ],
   templateUrl: './tooltip-page.html',
   styleUrl: './tooltip-page.scss',
@@ -46,4 +47,5 @@ export class TooltipPage {
   protected readonly apiRows = TOOLTIP_API_ROWS;
   protected readonly importTabs = TOOLTIP_IMPORT_TABS;
   protected readonly basicTabs = TOOLTIP_EXAMPLE_SOURCES['basic-tooltip-example'];
+  protected readonly templateTabs = TOOLTIP_EXAMPLE_SOURCES['template-tooltip-example'];
 }

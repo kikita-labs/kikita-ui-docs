@@ -11,6 +11,8 @@ export const AVATAR_DOCS_MANIFEST = {
   exampleIds: [
     'avatar-button-example',
     'avatar-group-example',
+    'avatar-icon-example',
+    'avatar-overflow-example',
     'avatar-sizes-shapes-example',
     'avatar-status-example',
     'basic-avatar-example',

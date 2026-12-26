@@ -49,6 +49,7 @@ describe('TablePage', () => {
       'selection',
       'sticky',
       'combined',
+      'empty-loading',
       'provider-defaults',
       'theming-tokens',
       'messages',
@@ -56,8 +57,11 @@ describe('TablePage', () => {
       'accessibility',
       'migration',
     ]);
-    expect(root.querySelectorAll('app-live-preview table[kuiTable]')).toHaveLength(4);
-    expect(root.querySelector('app-row-selection-table-example')).not.toBeNull();
+    expect(root.querySelectorAll('app-live-preview table[kuiTable]')).toHaveLength(5);
+    expect(
+      root.querySelectorAll('app-row-selection-table-example tbody input:disabled'),
+    ).toHaveLength(1);
+    expect(root.querySelector('app-empty-loading-table-example kui-empty-state')).not.toBeNull();
     expect(
       root.querySelectorAll('app-sticky-header-table-example td.kui-cell--sticky').length,
     ).toBeGreaterThan(0);
@@ -75,6 +79,7 @@ describe('TablePage', () => {
     expect(TABLE_DOCS_MANIFEST.exampleIds).toEqual([
       'basic-sortable-table-example',
       'combined-table-example',
+      'empty-loading-table-example',
       'row-selection-table-example',
       'sticky-header-table-example',
     ]);

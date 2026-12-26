@@ -1,7 +1,7 @@
 import { type ApiTableRow } from '@shared/docs-ui/api-table';
 import {
-  CHART_AXES_API_ROW,
   CHART_LEGEND_API_ROWS,
+  CHART_SCATTER_AXES_API_ROW,
   chartSharedApiRows,
 } from '@shared/docs-ui/chart-sections';
 
@@ -20,7 +20,7 @@ export const SCATTER_CHART_API_ROWS: readonly ApiTableRow[] = [
     description:
       'Reads r from each point as the radius in CSS pixels. It is not clamped; the consumer owns a radius that fits the plot.',
   },
-  CHART_AXES_API_ROW,
+  CHART_SCATTER_AXES_API_ROW,
   ...chartSharedApiRows('Scatter chart'),
   {
     name: 'tableToggle',

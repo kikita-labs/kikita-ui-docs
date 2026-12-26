@@ -25,6 +25,29 @@
     <app-code-tabs [tabs]="basicTabs" />
   </app-doc-section>
 
+  <app-doc-section
+    heading="Presets"
+    description="The picker ends with a row of swatches: the seeds of the default Kikita theme. presets replaces them with your own colors."
+  >
+    <app-live-preview previewLabel="Color input with presets">
+      <app-color-input-presets-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="presetsTabs" />
+    <ul class="color-input-page__notes">
+      <li>
+        Give each color a <code>name</code>: it is read as <code>Urgent: #d92d20</code> and shown in
+        the tooltip. Without it only the hex value is read.
+      </li>
+      <li>
+        An empty list hides the row, and a value the input does not support is skipped. Choosing a
+        swatch writes a hex value, like the rest of the picker.
+      </li>
+      <li>
+        <code>defaults.colorInput.presets</code> sets one list for the application or a subtree.
+      </li>
+    </ul>
+  </app-doc-section>
+
   <app-provider-defaults-section [groups]="defaults" />
 
   <app-token-tables-section

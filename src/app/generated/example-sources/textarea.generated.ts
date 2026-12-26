@@ -24,6 +24,26 @@ export const TEXTAREA_EXAMPLE_SOURCES = {
       code: ".basic-textarea-example {\n  display: grid;\n  inline-size: min(100%, 360px);\n  gap: var(--kui-space-4, 16px);\n}",
     },
   ],
+  "textarea-auto-height-example": [
+    {
+      label: "HTML",
+      filename: "textarea-auto-height-example.html",
+      language: "html",
+      code: "<kui-field label=\"Comment\" hint=\"Type a few lines to see it grow\">\n  <textarea kuiTextarea class=\"auto-height\"></textarea>\n</kui-field>",
+    },
+    {
+      label: "TS",
+      filename: "textarea-auto-height-example.ts",
+      language: "ts",
+      code: "import { Component } from '@angular/core';\n\nimport { KuiField, KuiTextarea } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-textarea-auto-height-example',\n  imports: [KuiField, KuiTextarea],\n  templateUrl: './textarea-auto-height-example.html',\n  styleUrl: './textarea-auto-height-example.scss',\n})\nexport class TextareaAutoHeightExample {}",
+    },
+    {
+      label: "SCSS",
+      filename: "textarea-auto-height-example.scss",
+      language: "scss",
+      code: ":host {\n  display: block;\n  inline-size: min(100%, 360px);\n}\n\n.auto-height {\n  field-sizing: content;\n  min-block-size: 5rem;\n  max-block-size: 12rem;\n  resize: none;\n}",
+    },
+  ],
   "textarea-invalid-example": [
     {
       label: "HTML",

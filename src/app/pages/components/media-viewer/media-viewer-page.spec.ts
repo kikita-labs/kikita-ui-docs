@@ -53,6 +53,7 @@ describe('MediaViewerPage', () => {
       'usage',
       'single-photo',
       'multi-select',
+      'own-actions',
       'interaction',
       'theming-tokens',
       'messages',
@@ -76,6 +77,20 @@ describe('MediaViewerPage', () => {
     expect(dialog?.getAttribute('aria-modal')).toBe('true');
     expect(dialog?.querySelectorAll('button[aria-current="true"]')).toHaveLength(1);
     expect(root.textContent).toContain('Last viewed index: 1');
+  });
+
+  it('draws own actions for the photo on screen', async () => {
+    const root = fixture.nativeElement as HTMLElement;
+
+    root.querySelector<HTMLButtonElement>('app-media-viewer-actions-example button')?.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const download = document.querySelector<HTMLAnchorElement>('[role="dialog"] a[download]');
+
+    expect(download?.getAttribute('aria-label')).toBe('Download photo: Sunset over the bay');
+    expect(download?.getAttribute('href')).toMatch(/^data:image/);
   });
 
   it('toggles the selection without opening the viewer', () => {

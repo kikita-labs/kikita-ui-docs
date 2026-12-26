@@ -97,6 +97,13 @@ export const FILE_UPLOAD_API_ROWS: readonly ApiTableRow[] = [
       'Set by the component when client-side validation rejects a file; the displayed text then follows the active messages. Omit it for errors you set yourself.',
   },
   {
+    name: 'ng-template[kuiFileUploadItem]',
+    type: 'context: { $implicit: KuiUploadFile; previewUrl: string | null; remove: () => void; retry: () => void }',
+    defaultValue: '-',
+    description:
+      'Draws the content of every file row in place of the name, size, progress, error text and remove button. previewUrl is an object URL of an image file, which the component revokes. The row keeps its border, focus and keys.',
+  },
+  {
     name: 'KuiFileUploadOptions',
     type: 'interface',
     defaultValue: '-',

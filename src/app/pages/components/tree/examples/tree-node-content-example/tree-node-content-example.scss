@@ -1,0 +1,10 @@
+.tree-node-content-example {
+  display: grid;
+  min-width: 0;
+  max-width: 24rem;
+}
+
+.tree-node-content-example__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

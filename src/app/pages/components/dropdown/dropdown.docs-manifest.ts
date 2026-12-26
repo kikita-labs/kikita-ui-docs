@@ -10,6 +10,7 @@ export const DROPDOWN_DOCS_MANIFEST = {
   status: 'available',
   exampleIds: [
     'field-dropdown-example',
+    'grouped-dropdown-example',
     'panel-width-dropdown-example',
     'standalone-dropdown-example',
     'controlled-open-dropdown-example',

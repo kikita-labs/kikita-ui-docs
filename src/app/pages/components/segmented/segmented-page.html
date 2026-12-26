@@ -61,7 +61,12 @@
       <li>
         <code>ArrowLeft</code>, <code>ArrowRight</code>, <code>ArrowUp</code> and
         <code>ArrowDown</code> move focus to the previous or next enabled segment and select it;
-        <code>Home</code> and <code>End</code> do the same for the first and last enabled one.
+        <code>Home</code> and <code>End</code> do the same for the first and last enabled one. The
+        arrows wrap around at both ends.
+      </li>
+      <li>
+        As with native radio buttons, the selection follows the focus, so <code>value</code> changes
+        with every arrow key.
       </li>
       <li>Each segment button renders <code>role="radio"</code> and selection state.</li>
       <li>Disabled segments cannot be selected and keyboard navigation skips them.</li>

@@ -55,6 +55,7 @@ export class DonutChartPlaygroundPage {
       playgroundBinding('slices', 'slices'),
       { name: 'patterns', value: values.patterns },
       { name: 'size', value: values.size, defaultValue: 'md' },
+      playgroundBinding('height', values.height > 0 ? String(values.height) : null),
       { name: 'loading', value: values.loading },
       playgroundBinding(
         'legend',
@@ -101,6 +102,10 @@ export class DonutChartPlaygroundPage {
 
   protected sizeOf(values: DonutChartPlaygroundValues): 'sm' | 'md' | 'lg' {
     return values.size;
+  }
+
+  protected heightOf(values: DonutChartPlaygroundValues): number | undefined {
+    return values.height > 0 ? values.height : undefined;
   }
 
   protected loadingOf(values: DonutChartPlaygroundValues): boolean {

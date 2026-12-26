@@ -80,10 +80,17 @@ export const TREE_API_ROWS: readonly ApiTableRow[] = [
       'Forgets the children loadChildren returned for a node and collapses it, so the next expand loads them again. Without an id every loaded node is reset. Call it on the component, for example through a template reference.',
   },
   {
+    name: 'ng-template[kuiTreeNodeContent]',
+    type: 'KuiTreeNodeContentContext',
+    defaultValue: '-',
+    description:
+      'Draws the content of every row in place of the icon and label. Context: $implicit is the node, level its 1-based depth, expanded whether its children are shown. Class: KuiTreeNodeContent.',
+  },
+  {
     name: 'KuiTreeNode.icon',
     type: `'folder' | 'file'`,
     defaultValue: '-',
-    description: 'Optional built-in glyph. Custom icon templates are not implemented.',
+    description: 'Optional built-in glyph. Use kuiTreeNodeContent for other icons.',
   },
   {
     name: 'KuiTreeNode.disabled',
@@ -97,6 +104,12 @@ export const TREE_API_ROWS: readonly ApiTableRow[] = [
     type: 'boolean',
     defaultValue: 'false',
     description: 'Marks the children of the node as loaded on demand through loadChildren.',
+  },
+  {
+    name: 'KuiTreeNode.data',
+    type: 'T',
+    defaultValue: 'undefined',
+    description: 'Your own payload of the node, for example for a kuiTreeNodeContent template.',
   },
   {
     name: 'KuiTreeOptions',

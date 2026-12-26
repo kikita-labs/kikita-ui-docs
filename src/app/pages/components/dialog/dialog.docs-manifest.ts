@@ -8,7 +8,12 @@ export const DIALOG_DOCS_MANIFEST = {
   description: 'Typed modal overlay service and host contract.',
   importName: 'kuiDialog',
   status: 'available',
-  exampleIds: ['basic-dialog-example', 'dialog-confirm-example', 'dialog-sizes-example'],
+  exampleIds: [
+    'basic-dialog-example',
+    'dialog-async-confirm-example',
+    'dialog-confirm-example',
+    'dialog-sizes-example',
+  ],
   loadPage: () => import('./dialog-page').then((module) => module.DialogPage),
   loadPlayground: () =>
     import('./playground/dialog-playground-page').then((module) => module.DialogPlaygroundPage),

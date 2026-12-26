@@ -51,6 +51,7 @@ describe('DropdownPlaygroundPage', () => {
     inputs[2]!.dispatchEvent(new Event('input'));
     optionButtons.find((button) => button.textContent?.trim() === 'dialog')?.click();
     optionButtons.find((button) => button.textContent?.trim() === 'content')?.click();
+    optionButtons.find((button) => button.textContent?.trim() === 'end')?.click();
     switches[0]?.click();
     switches[1]?.click();
     fixture.detectChanges();
@@ -62,7 +63,7 @@ describe('DropdownPlaygroundPage', () => {
 
     expect(trigger?.textContent?.trim()).toBe('More actions');
     expect(snippet?.textContent).toContain(
-      `<kui-dropdown #menu [maxHeight]="'320px'" [closeOnSelect]="false" panelRole="dialog" panelWidth="content" width="18rem">`,
+      `<kui-dropdown #menu [maxHeight]="'320px'" [closeOnSelect]="false" panelRole="dialog" panelWidth="content" panelAlign="end" width="18rem">`,
     );
     expect(snippet?.textContent).toContain('[disabled]="true"');
   });

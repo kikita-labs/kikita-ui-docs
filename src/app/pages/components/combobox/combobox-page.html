@@ -26,6 +26,17 @@
   </app-doc-section>
 
   <app-doc-section
+    anchor="option-groups"
+    heading="Option groups"
+    description="Put options into [kuiOptionGroup] to show them under a label. You filter the options yourself, so leave out a group without matches."
+  >
+    <app-live-preview previewLabel="Grouped combobox">
+      <app-grouped-combobox-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="groupedTabs" />
+  </app-doc-section>
+
+  <app-doc-section
     anchor="async"
     heading="Async search"
     description='Use (search) for remote requests. The directive does not own async data; update the projected options when results arrive. Use mode="async" to document that filtering happens outside the directive.'
@@ -49,6 +60,32 @@
       <app-free-combobox-example />
     </app-live-preview>
     <app-code-tabs [tabs]="freeTabs" />
+  </app-doc-section>
+
+  <app-doc-section
+    anchor="restore-on-blur"
+    heading="Restore the value on blur"
+    description="Without a choice, an edited combobox keeps the typed text and a null value. With restoreOnBlur the previous value and its label come back when focus leaves the control and its panel."
+  >
+    <app-code-tabs [tabs]="restoreTabs" />
+    <ul class="combobox-page__notes">
+      <li>
+        Text typed into a combobox without a value is cleared, and a field the user emptied stays
+        empty.
+      </li>
+      <li>
+        The value is still <code>null</code> while the user types. Moving to an option or switching
+        to another window does not end the edit.
+      </li>
+      <li>
+        <code>query</code> changes to <code>''</code> when the value comes back, and
+        <code>search</code> does not emit.
+      </li>
+      <li>
+        <code>mode="free"</code> ignores the input, because the typed text is the value. Set
+        <code>defaults.combobox.restoreOnBlur</code> for the whole application or a subtree.
+      </li>
+    </ul>
   </app-doc-section>
 
   <app-doc-section
@@ -100,6 +137,10 @@
       <li>
         <code>kuiOption</code> provides <code>role="option"</code>, <code>aria-selected</code>,
         disabled state, click selection, and keyboard navigation.
+      </li>
+      <li>
+        <code>kuiOptionGroup</code> is a <code>role="group"</code> named by its visible label. The
+        label takes no focus, and the keys run through the options of every group.
       </li>
       <li>
         Arrow keys open the dropdown and move focus to the first or last enabled option. Between

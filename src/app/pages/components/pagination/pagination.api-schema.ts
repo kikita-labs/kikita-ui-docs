@@ -29,6 +29,13 @@ export const PAGINATION_API_ROWS: readonly ApiTableRow[] = [
       'Current page, 1-based. A plain two-way model, not a form value, so pagination is never placed in kui-field. An out-of-range binding is clamped.',
   },
   {
+    name: 'pageHref',
+    type: '((page: number) => string) | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Returns the URL of a page and makes First, Previous, the page numbers, Next and Last links. A plain click still only sets currentPage, so navigate in (currentPageChange). The rows-per-page picker stays a select.',
+  },
+  {
     name: 'siblingCount',
     type: 'number | undefined',
     defaultValue: 'undefined',
@@ -67,7 +74,7 @@ export const PAGINATION_API_ROWS: readonly ApiTableRow[] = [
     type: 'boolean',
     defaultValue: 'false',
     description:
-      'Disables every control with the native attribute, removing them from the tab order.',
+      'Disables every control with the native attribute, removing them from the tab order. Links from pageHref lose their href instead.',
   },
   {
     name: 'ariaLabel',

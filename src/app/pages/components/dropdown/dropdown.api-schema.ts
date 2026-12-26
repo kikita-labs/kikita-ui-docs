@@ -44,6 +44,13 @@ export const DROPDOWN_API_ROWS: readonly ApiTableRow[] = [
       "Falls back to defaults.dropdown.panelWidth. anchor matches the trigger's width exactly (listboxes). content grows with the panel's own content but never below the trigger's width. auto ignores the trigger's width and sizes purely to content.",
   },
   {
+    name: 'panelAlign',
+    type: `'start' | 'end' | undefined`,
+    defaultValue: `'start'`,
+    description:
+      'Edge of the anchor that the panel lines up with, in the text direction. Falls back to defaults.dropdown.panelAlign. A panel that does not fit on the screen at that edge uses the opposite one.',
+  },
+  {
     name: 'width',
     type: 'string | null',
     defaultValue: 'null',
@@ -72,7 +79,7 @@ export const DROPDOWN_API_ROWS: readonly ApiTableRow[] = [
     name: 'toggle()',
     type: 'method',
     defaultValue: '-',
-    description: 'Opens when closed, closes when open.',
+    description: 'Opens when closed or closing, closes when open.',
   },
   {
     name: 'setAnchor(el, ignoreEl?, focusReturn?)',
@@ -120,6 +127,13 @@ export const DROPDOWN_API_ROWS: readonly ApiTableRow[] = [
     description: 'Emits the option value on selection, typed as the bound value.',
   },
   {
+    name: '[kuiOptionGroup] label',
+    type: 'string',
+    defaultValue: '-',
+    description:
+      'Required. Visible label of a group of options, also its accessible name. The label cannot be selected or focused.',
+  },
+  {
     name: '--kui-dropdown-bg',
     type: 'CSS custom property',
     defaultValue: 'var(--kui-color-surface-elevated)',
@@ -160,6 +174,7 @@ export const DROPDOWN_API_ROWS: readonly ApiTableRow[] = [
     name: 'KuiDropdownOptions',
     type: 'interface',
     defaultValue: '-',
-    description: 'Shape of defaults.dropdown: maxHeight, offset, closeOnSelect and panelWidth.',
+    description:
+      'Shape of defaults.dropdown: maxHeight, offset, closeOnSelect, panelWidth and panelAlign.',
   },
 ];

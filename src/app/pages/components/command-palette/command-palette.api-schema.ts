@@ -58,4 +58,16 @@ export const COMMAND_PALETTE_API_ROWS: readonly ApiTableRow[] = [
     description:
       'Required stable key, unique across every group of one palette. Development builds report empty, whitespace-containing and duplicate ids.',
   },
+  {
+    name: 'KuiCommandItem.icon',
+    type: 'string | undefined',
+    defaultValue: '-',
+    description: 'Decorative icon as text or a symbol, such as an emoji.',
+  },
+  {
+    name: 'KuiCommandItem.glyph',
+    type: 'KuiIconGlyph | undefined',
+    defaultValue: '-',
+    description: 'Decorative SVG icon as glyph data. It wins over icon.',
+  },
 ];

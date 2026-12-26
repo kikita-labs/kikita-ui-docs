@@ -9,13 +9,13 @@ export const RADIO_EXAMPLE_SOURCES = {
       label: "HTML",
       filename: "basic-radio-example.html",
       language: "html",
-      code: "<kui-field label=\"Plan\" hint=\"Choose a billing plan\">\n  <div role=\"radiogroup\" class=\"radio-group\" aria-label=\"Plan\">\n    <label class=\"radio-option\">\n      <input\n        kuiRadio\n        type=\"radio\"\n        name=\"plan\"\n        value=\"starter\"\n        [checked]=\"plan() === 'starter'\"\n        (change)=\"plan.set('starter')\"\n      />\n      <span>Starter</span>\n    </label>\n    <label class=\"radio-option\">\n      <input\n        kuiRadio\n        type=\"radio\"\n        name=\"plan\"\n        value=\"pro\"\n        [checked]=\"plan() === 'pro'\"\n        (change)=\"plan.set('pro')\"\n      />\n      <span>Pro</span>\n    </label>\n  </div>\n</kui-field>",
+      code: "<kui-field label=\"Plan\" hint=\"Choose a billing plan\">\n  <div kuiRadioGroup class=\"radio-group\">\n    <label class=\"radio-option\">\n      <input\n        kuiRadio\n        type=\"radio\"\n        name=\"plan\"\n        value=\"starter\"\n        [checked]=\"plan() === 'starter'\"\n        (change)=\"plan.set('starter')\"\n      />\n      <span>Starter</span>\n    </label>\n    <label class=\"radio-option\">\n      <input\n        kuiRadio\n        type=\"radio\"\n        name=\"plan\"\n        value=\"pro\"\n        [checked]=\"plan() === 'pro'\"\n        (change)=\"plan.set('pro')\"\n      />\n      <span>Pro</span>\n    </label>\n  </div>\n</kui-field>",
     },
     {
       label: "TS",
       filename: "basic-radio-example.ts",
       language: "ts",
-      code: "import { Component, signal } from '@angular/core';\n\nimport { KuiField, KuiRadio } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-basic-radio-example',\n  imports: [KuiField, KuiRadio],\n  templateUrl: './basic-radio-example.html',\n  styleUrl: './basic-radio-example.scss',\n})\nexport class BasicRadioExample {\n  protected readonly plan = signal('starter');\n}",
+      code: "import { Component, signal } from '@angular/core';\n\nimport { KuiField, KuiRadio, KuiRadioGroup } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-basic-radio-example',\n  imports: [KuiField, KuiRadio, KuiRadioGroup],\n  templateUrl: './basic-radio-example.html',\n  styleUrl: './basic-radio-example.scss',\n})\nexport class BasicRadioExample {\n  protected readonly plan = signal('starter');\n}",
     },
     {
       label: "SCSS",
@@ -29,13 +29,13 @@ export const RADIO_EXAMPLE_SOURCES = {
       label: "HTML",
       filename: "radio-disabled-example.html",
       language: "html",
-      code: "<div role=\"radiogroup\" class=\"radio-group\" aria-label=\"Delivery speed\">\n  <label class=\"radio-option\">\n    <input kuiRadio type=\"radio\" name=\"delivery\" value=\"standard\" checked />\n    <span>Standard</span>\n  </label>\n  <label class=\"radio-option\">\n    <input kuiRadio type=\"radio\" name=\"delivery\" value=\"express\" />\n    <span>Express</span>\n  </label>\n  <label class=\"radio-option radio-option--disabled\">\n    <input kuiRadio type=\"radio\" name=\"delivery\" value=\"same-day\" disabled />\n    <span>Same day (unavailable in this region)</span>\n  </label>\n</div>",
+      code: "<div kuiRadioGroup class=\"radio-group\" aria-label=\"Delivery speed\">\n  <label class=\"radio-option\">\n    <input kuiRadio type=\"radio\" name=\"delivery\" value=\"standard\" checked />\n    <span>Standard</span>\n  </label>\n  <label class=\"radio-option\">\n    <input kuiRadio type=\"radio\" name=\"delivery\" value=\"express\" />\n    <span>Express</span>\n  </label>\n  <label class=\"radio-option radio-option--disabled\">\n    <input kuiRadio type=\"radio\" name=\"delivery\" value=\"same-day\" disabled />\n    <span>Same day (unavailable in this region)</span>\n  </label>\n</div>",
     },
     {
       label: "TS",
       filename: "radio-disabled-example.ts",
       language: "ts",
-      code: "import { Component } from '@angular/core';\n\nimport { KuiRadio } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-radio-disabled-example',\n  imports: [KuiRadio],\n  templateUrl: './radio-disabled-example.html',\n  styleUrl: './radio-disabled-example.scss',\n})\nexport class RadioDisabledExample {}",
+      code: "import { Component } from '@angular/core';\n\nimport { KuiRadio, KuiRadioGroup } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-radio-disabled-example',\n  imports: [KuiRadio, KuiRadioGroup],\n  templateUrl: './radio-disabled-example.html',\n  styleUrl: './radio-disabled-example.scss',\n})\nexport class RadioDisabledExample {}",
     },
     {
       label: "SCSS",
@@ -49,13 +49,13 @@ export const RADIO_EXAMPLE_SOURCES = {
       label: "HTML",
       filename: "radio-invalid-example.html",
       language: "html",
-      code: "<kui-field label=\"Payment method\" error=\"Select a payment method to continue\" required>\n  <div role=\"radiogroup\" class=\"radio-group\" aria-label=\"Payment method\">\n    <label class=\"radio-option\">\n      <input kuiRadio type=\"radio\" name=\"payment\" value=\"card\" />\n      <span>Card</span>\n    </label>\n    <label class=\"radio-option\">\n      <input kuiRadio type=\"radio\" name=\"payment\" value=\"bank-transfer\" />\n      <span>Bank transfer</span>\n    </label>\n  </div>\n</kui-field>",
+      code: "<kui-field label=\"Payment method\" error=\"Select a payment method to continue\" required>\n  <div kuiRadioGroup class=\"radio-group\">\n    <label class=\"radio-option\">\n      <input kuiRadio type=\"radio\" name=\"payment\" value=\"card\" />\n      <span>Card</span>\n    </label>\n    <label class=\"radio-option\">\n      <input kuiRadio type=\"radio\" name=\"payment\" value=\"bank-transfer\" />\n      <span>Bank transfer</span>\n    </label>\n  </div>\n</kui-field>",
     },
     {
       label: "TS",
       filename: "radio-invalid-example.ts",
       language: "ts",
-      code: "import { Component } from '@angular/core';\n\nimport { KuiField, KuiRadio } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-radio-invalid-example',\n  imports: [KuiField, KuiRadio],\n  templateUrl: './radio-invalid-example.html',\n  styleUrl: './radio-invalid-example.scss',\n})\nexport class RadioInvalidExample {}",
+      code: "import { Component } from '@angular/core';\n\nimport { KuiField, KuiRadio, KuiRadioGroup } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-radio-invalid-example',\n  imports: [KuiField, KuiRadio, KuiRadioGroup],\n  templateUrl: './radio-invalid-example.html',\n  styleUrl: './radio-invalid-example.scss',\n})\nexport class RadioInvalidExample {}",
     },
     {
       label: "SCSS",

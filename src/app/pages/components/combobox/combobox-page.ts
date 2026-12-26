@@ -21,6 +21,7 @@ import { COMBOBOX_API_ROWS } from './combobox.api-schema';
 import {
   COMBOBOX_API_DESCRIPTION,
   COMBOBOX_IMPORT_TABS,
+  COMBOBOX_RESTORE_TABS,
   COMBOBOX_STATUS,
 } from './combobox.docs-content';
 import {
@@ -28,6 +29,7 @@ import {
   BasicComboboxExample,
   ComboboxFieldStatesExample,
   FreeComboboxExample,
+  GroupedComboboxExample,
 } from './examples';
 
 @Component({
@@ -43,6 +45,7 @@ import {
     ComboboxFieldStatesExample,
     DocSection,
     FreeComboboxExample,
+    GroupedComboboxExample,
     LivePreview,
     PageHeader,
     PlaygroundRouteButton,
@@ -66,6 +69,10 @@ export class ComboboxPage {
   protected readonly asyncTabs = COMBOBOX_EXAMPLE_SOURCES['async-combobox-example'];
 
   protected readonly freeTabs = COMBOBOX_EXAMPLE_SOURCES['free-combobox-example'];
+
+  protected readonly groupedTabs = COMBOBOX_EXAMPLE_SOURCES['grouped-combobox-example'];
+
+  protected readonly restoreTabs = COMBOBOX_RESTORE_TABS;
 
   protected readonly fieldStatesTabs = COMBOBOX_EXAMPLE_SOURCES['combobox-field-states-example'];
 }

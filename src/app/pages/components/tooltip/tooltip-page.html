@@ -26,6 +26,17 @@
   </app-doc-section>
 
   <app-doc-section
+    anchor="template-content"
+    heading="Template content"
+    description="Bind an ng-template instead of a string for line breaks, bold text or kbd. Placement, delay, trigger modes and ARIA stay the same."
+  >
+    <app-live-preview previewLabel="Tooltip with a template">
+      <app-template-tooltip-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="templateTabs" />
+  </app-doc-section>
+
+  <app-doc-section
     heading="Behavior"
     description="Tooltip is transient, pointer-safe, keyboard-aware, and configurable at app, subtree, or instance scope."
   >
@@ -43,7 +54,10 @@
         dense toolbar. Keyboard focus and a tap still show it at once.
       </li>
       <li>The tooltip moves to the opposite side when the preferred placement does not fit.</li>
-      <li>Whitespace-only tooltip text is ignored.</li>
+      <li>
+        Whitespace-only tooltip text is ignored. A template is shown even when it renders nothing;
+        bind an empty string to turn the tooltip off.
+      </li>
       <li>Tooltip content renders through CDK Overlay and layers above floating panels.</li>
     </ul>
   </app-doc-section>
@@ -64,6 +78,10 @@
       <li>Keep a visible label or accessible name on the trigger itself.</li>
       <li>
         Use tooltip text for short hints, not form errors or instructions required to finish a task.
+      </li>
+      <li>
+        A screen reader reads a template as one flat text. It must make sense without its markup and
+        must not contain links, buttons or fields. Use a Popover for interactive content.
       </li>
       <li>
         The tooltip adds its id to <code>aria-describedby</code> only while it exists, and keeps the

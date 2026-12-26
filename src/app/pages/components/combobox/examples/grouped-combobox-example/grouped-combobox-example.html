@@ -1,0 +1,20 @@
+<kui-field label="Assignee" hint="Type to filter people in every team">
+  <input
+    kuiCombobox
+    [(value)]="assignee"
+    [(query)]="query"
+    placeholder="Search people..."
+    (search)="query.set($event)"
+  />
+  <kui-dropdown>
+    @for (team of filteredTeams(); track team.name) {
+      <div kuiOptionGroup [label]="team.name">
+        @for (person of team.people; track person) {
+          <button kuiOption [value]="person">{{ person }}</button>
+        }
+      </div>
+    } @empty {
+      <div class="kui-combobox-empty">No people found</div>
+    }
+  </kui-dropdown>
+</kui-field>

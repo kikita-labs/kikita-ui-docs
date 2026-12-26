@@ -83,11 +83,18 @@
       </li>
       <li>
         The library ships forced-colors rules in <code>forced-colors.css</code> using system
-        colours, covering checked and indeterminate controls, Slider, Progress, selected cells,
-        Tabs, Segmented, pressed Chip, Stepper and the charts. Selected options, tree rows, table
-        checkboxes, calendar ranges, carousel dots, avatar status, viewer thumbnails and toast
-        progress stay visible as well. Browser emulation of forced colors only toggles the media
-        query, so a real Windows pass is still needed.
+        colours. The text and marks of selected, active and checked parts stay readable in Calendar,
+        Calendar Range, Time Picker, Tabs, Segmented, Chip, Select, Combobox, Command Palette, Tree,
+        Pagination, Checkbox, Radio and Switch.
+      </li>
+      <li>
+        Slider, Progress, Stepper with its compact dots, table checkboxes, carousel dots, avatar
+        status, the Splitter line, viewer thumbnails, toast progress and the charts stay visible as
+        well, and Color Input keeps showing its real colours.
+      </li>
+      <li>
+        Chromium can emulate the forced palette; WebKit emulation does not apply it, so it proves
+        nothing. A real Windows pass is still needed.
       </li>
       <li>
         Icons are drawn as inline SVG with <code>currentColor</code>, so they take the system text

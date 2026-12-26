@@ -24,6 +24,26 @@ export const TREE_EXAMPLE_SOURCES = {
       code: ".basic-tree-example {\n  display: grid;\n  min-width: 0;\n  max-width: 24rem;\n}",
     },
   ],
+  "tree-node-content-example": [
+    {
+      label: "HTML",
+      filename: "tree-node-content-example.html",
+      language: "html",
+      code: "<div class=\"tree-node-content-example\">\n  <kui-tree ariaLabel=\"Project files with sizes\" [data]=\"files\" [(value)]=\"selectedId\">\n    <ng-template kuiTreeNodeContent let-node>\n      <span class=\"tree-node-content-example__name\">{{ node.label }}</span>\n      <small>{{ sizeOf(node) }}</small>\n    </ng-template>\n  </kui-tree>\n</div>",
+    },
+    {
+      label: "TS",
+      filename: "tree-node-content-example.ts",
+      language: "ts",
+      code: "import { Component, signal } from '@angular/core';\n\nimport { KuiTree, type KuiTreeNode, KuiTreeNodeContent } from '@kikita-labs/ui';\n\ninterface FileInfo {\n  readonly size: string;\n}\n\nconst FILES: readonly KuiTreeNode<FileInfo>[] = [\n  { id: 'main-ts', label: 'main.ts', data: { size: '2 KB' } },\n  { id: 'styles-css', label: 'styles.css', data: { size: '14 KB' } },\n  { id: 'readme', label: 'README.md', data: { size: '6 KB' } },\n];\n\n@Component({\n  selector: 'app-tree-node-content-example',\n  imports: [KuiTree, KuiTreeNodeContent],\n  templateUrl: './tree-node-content-example.html',\n  styleUrl: './tree-node-content-example.scss',\n})\nexport class TreeNodeContentExample {\n  protected readonly files = FILES;\n  protected readonly selectedId = signal<string | null>('main-ts');\n  protected readonly sizeOf = (node: KuiTreeNode): string => (node.data as FileInfo).size;\n}",
+    },
+    {
+      label: "SCSS",
+      filename: "tree-node-content-example.scss",
+      language: "scss",
+      code: ".tree-node-content-example {\n  display: grid;\n  min-width: 0;\n  max-width: 24rem;\n}\n\n.tree-node-content-example__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n}",
+    },
+  ],
 } as const satisfies Readonly<Record<string, readonly CodeTab[]>>;
 
 export type TreeExampleId = keyof typeof TREE_EXAMPLE_SOURCES;

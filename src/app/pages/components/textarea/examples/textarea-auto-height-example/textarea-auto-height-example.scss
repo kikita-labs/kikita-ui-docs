@@ -1,0 +1,11 @@
+:host {
+  display: block;
+  inline-size: min(100%, 360px);
+}
+
+.auto-height {
+  field-sizing: content;
+  min-block-size: 5rem;
+  max-block-size: 12rem;
+  resize: none;
+}

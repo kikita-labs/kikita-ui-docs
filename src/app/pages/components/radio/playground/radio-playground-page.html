@@ -10,7 +10,7 @@
     [snippet]="buildPlaygroundSnippet"
   >
     <kui-field [label]="labelOf(playground.values())">
-      <div role="radiogroup" [attr.aria-label]="labelOf(playground.values())">
+      <div kuiRadioGroup>
         <label class="radio-playground-page__option">
           <input
             kuiRadio

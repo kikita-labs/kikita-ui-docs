@@ -36,6 +36,23 @@
   </app-doc-section>
 
   <app-doc-section
+    heading="Auto height"
+    description="The browser can grow the control with its text, so kuiTextarea has no input for it. Set field-sizing: content and limit the height with min-block-size and max-block-size."
+  >
+    <app-live-preview previewLabel="Textarea that grows with its text">
+      <app-textarea-auto-height-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="autoHeightTabs" />
+    <p class="textarea-page__note">
+      The text scrolls after <code>max-block-size</code>, and the <code>rows</code> attribute is
+      ignored. It works in Chrome and Edge 123, Safari 26.2 and Firefox 152. An older browser keeps
+      the fixed height, so leave out <code>resize: none</code> if your users have one. To cover
+      older browsers as well, use the directive of <code>&#64;angular/cdk</code> instead of the CSS:
+    </p>
+    <app-code-tabs [tabs]="autosizeTabs" />
+  </app-doc-section>
+
+  <app-doc-section
     heading="Invalid state"
     description="A kui-field error message infers invalid state on a projected textarea. Use the invalid input directly when the textarea is not inside a field."
   >

@@ -17,7 +17,7 @@ import { PlaygroundRouteButton } from '@shared/docs-ui/playground-route-button';
 import { ProviderDefaultsSection } from '@shared/docs-ui/provider-defaults-section';
 import { TokenTablesSection } from '@shared/docs-ui/token-tables-section';
 
-import { BasicTreeExample } from './examples';
+import { BasicTreeExample, TreeNodeContentExample } from './examples';
 import { TREE_API_ROWS } from './tree.api-schema';
 import { TREE_API_DESCRIPTION, TREE_IMPORT_TABS, TREE_STATUS } from './tree.docs-content';
 
@@ -34,6 +34,7 @@ import { TREE_API_DESCRIPTION, TREE_IMPORT_TABS, TREE_STATUS } from './tree.docs
     LivePreview,
     PageHeader,
     PlaygroundRouteButton,
+    TreeNodeContentExample,
   ],
   templateUrl: './tree-page.html',
   styleUrl: './tree-page.scss',
@@ -48,4 +49,5 @@ export class TreePage {
   protected readonly apiRows = TREE_API_ROWS;
   protected readonly importTabs = TREE_IMPORT_TABS;
   protected readonly basicTabs = TREE_EXAMPLE_SOURCES['basic-tree-example'];
+  protected readonly nodeContentTabs = TREE_EXAMPLE_SOURCES['tree-node-content-example'];
 }

@@ -70,6 +70,11 @@
         <code>data</code> is reloaded from a server. The selection then survives the new objects and
         <code>(selectionChange)</code> emits the fresh copies.
       </li>
+      <li>
+        Set <code>isRowSelectable</code> when some rows must not be selected, like the suspended
+        member above. Their checkbox is disabled, and select-all and its state cover only the other
+        rows. A locked row that you put into <code>selected</code> yourself stays selected.
+      </li>
     </ul>
   </app-doc-section>
 
@@ -93,6 +98,21 @@
       <app-combined-table-example />
     </app-live-preview>
     <app-code-tabs [tabs]="combinedTabs" />
+  </app-doc-section>
+
+  <app-doc-section
+    anchor="empty-loading"
+    heading="Empty and loading states"
+    description="The rows are yours, so the table has no input for either state. Put an empty state into the @empty block, and draw placeholder rows with kuiSkeleton while the rows load."
+  >
+    <app-live-preview previewLabel="Table without rows">
+      <app-empty-loading-table-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="emptyLoadingTabs" />
+    <ul class="table-page__notes">
+      <li>Count the selection column in <code>colspan</code> when the table has one.</li>
+      <li>Set <code>aria-busy="true"</code> on the table while the rows load.</li>
+    </ul>
   </app-doc-section>
 
   <app-provider-defaults-section [groups]="defaults" />
@@ -125,6 +145,11 @@
       <li>
         Selection uses native checkboxes; pass a human-readable <code>ariaLabel</code> on
         <code>kuiSelectTh</code> and <code>kuiSelectCell</code>.
+      </li>
+      <li>
+        A row that <code>isRowSelectable</code> rejects keeps its checkbox with the native
+        <code>disabled</code> attribute, and select-all is disabled when no row can be selected. Say
+        in the row why it cannot be selected when that is not obvious.
       </li>
       <li>
         Without an <code>ariaLabel</code> the checkboxes are named by the

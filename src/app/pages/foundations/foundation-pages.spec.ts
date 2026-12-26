@@ -174,6 +174,8 @@ const FOUNDATION_PAGE_CASES: readonly FoundationPageCase[] = [
     sections: [
       'Signal Forms first',
       'Field-first pattern',
+      'Errors without a message',
+      'Radio groups',
       'Custom field templates',
       'Controls that are not native elements',
       'Text that is not a value',

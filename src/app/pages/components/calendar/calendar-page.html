@@ -42,7 +42,9 @@
       <li>
         <code>minDate</code>, <code>maxDate</code> and <code>disabledDates</code> block days;
         <code>disabledDates</code> takes dates or a predicate. <code>minDate</code> and
-        <code>maxDate</code> are models, so a paired date picker can wire them for you.
+        <code>maxDate</code> are models, so a paired date picker can wire them for you. A month or
+        year with no day between them is disabled in the month and year views;
+        <code>disabledDates</code> does not affect these views.
       </li>
       <li>
         Use <code>flat</code> inside <code>kui-dropdown</code> so panel chrome is not doubled, and
@@ -90,6 +92,40 @@
         what a date means.
       </li>
       <li><code>kui-calendar-range</code> has the same <code>dayClass</code> input.</li>
+    </ul>
+  </app-doc-section>
+
+  <app-doc-section
+    anchor="day-template"
+    heading="Day template"
+    description="ng-template[kuiCalendarDay] draws the content of every day cell, for example a price or the number of free places."
+  >
+    <app-live-preview previewLabel="Prices in the day cells">
+      <app-calendar-day-template-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="dayTemplateTabs" />
+    <ul class="calendar-page__notes">
+      <li>
+        The template replaces the number only: the button around it keeps its states, colours,
+        keyboard and accessible name. Do not put links, buttons or other interactive elements
+        inside.
+      </li>
+      <li>
+        The context has the date as <code>$implicit</code>, <code>day</code> (the number as text),
+        <code>selected</code>, <code>disabled</code>, <code>today</code> and <code>outside</code> (a
+        day of the previous or the next month).
+      </li>
+      <li>
+        Wrap the content in one element, because the cell lays its children out in a row. A cell is
+        about 37px wide by default; widen the calendar with <code>--kui-calendar-width</code> when
+        the content needs more room.
+      </li>
+      <li>
+        A screen reader reads the full date as the name and the content as the description. Hide the
+        number with <code>aria-hidden="true"</code> so that it is not read twice, and write marks as
+        text: a coloured dot alone says nothing.
+      </li>
+      <li><code>kui-calendar-range</code> accepts the same template.</li>
     </ul>
   </app-doc-section>
 
@@ -152,7 +188,8 @@
       </li>
       <li>
         <code>aria-selected</code> sits on the selected gridcell, not on the button; today exposes
-        <code>aria-current="date"</code> and disabled dates <code>aria-disabled</code>.
+        <code>aria-current="date"</code> and disabled dates <code>aria-disabled</code>. Disabled
+        months and years are marked the same way and stay focusable.
       </li>
       <li>
         One day is in the tab order at a time: the last focused day when it is in the displayed

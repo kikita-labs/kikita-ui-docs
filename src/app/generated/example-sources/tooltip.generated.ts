@@ -24,6 +24,20 @@ export const TOOLTIP_EXAMPLE_SOURCES = {
       code: ".basic-tooltip-example {\n  display: flex;\n  justify-content: center;\n  gap: var(--kui-space-3, 12px);\n  flex-wrap: wrap;\n}",
     },
   ],
+  "template-tooltip-example": [
+    {
+      label: "template-tooltip-example.html",
+      filename: "template-tooltip-example.html",
+      language: "html",
+      code: "<button kuiButton type=\"button\" [kuiTooltip]=\"shortcut\">Search</button>\n\n<ng-template #shortcut>\n  <strong>Search everywhere</strong><br />\n  Press <kbd>Ctrl K</kbd>\n</ng-template>",
+    },
+    {
+      label: "template-tooltip-example.ts",
+      filename: "template-tooltip-example.ts",
+      language: "ts",
+      code: "import { Component } from '@angular/core';\n\nimport { KuiButton, KuiTooltip } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-template-tooltip-example',\n  imports: [KuiButton, KuiTooltip],\n  templateUrl: './template-tooltip-example.html',\n})\nexport class TemplateTooltipExample {}",
+    },
+  ],
 } as const satisfies Readonly<Record<string, readonly CodeTab[]>>;
 
 export type TooltipExampleId = keyof typeof TOOLTIP_EXAMPLE_SOURCES;

@@ -44,18 +44,38 @@ export const TABLE_EXAMPLE_SOURCES = {
       code: ".combined-table-example__scroll {\n  max-block-size: 220px;\n  overflow: auto;\n}\n\n.combined-table-example__note {\n  margin: var(--kui-space-2, 8px) 0 0;\n  color: var(--kui-color-text-secondary);\n  font-size: var(--kui-text-sm-size, 13px);\n}",
     },
   ],
+  "empty-loading-table-example": [
+    {
+      label: "HTML",
+      filename: "empty-loading-table-example.html",
+      language: "html",
+      code: "<label class=\"empty-loading-table-example__switch\">\n  <input kuiSwitch type=\"checkbox\" [checked]=\"loading()\" (change)=\"loading.set(!loading())\" />\n  <span>Loading</span>\n</label>\n\n<table kuiTable [data]=\"users()\" #table=\"kuiTable\" [attr.aria-busy]=\"loading() ? 'true' : null\">\n  <thead>\n    <tr kuiThGroup>\n      <th kuiTh>Name</th>\n      <th kuiTh>Status</th>\n    </tr>\n  </thead>\n  <tbody>\n    @if (loading()) {\n      @for (placeholder of [1, 2, 3]; track placeholder) {\n        <tr>\n          <td kuiCell><span kuiSkeleton></span></td>\n          <td kuiCell><span kuiSkeleton shape=\"badge\"></span></td>\n        </tr>\n      }\n    } @else {\n      @for (user of table.sortedData(); track user.id) {\n        <tr kuiRow [value]=\"user\">\n          <td kuiCell>{{ user.name }}</td>\n          <td kuiCell>{{ user.status }}</td>\n        </tr>\n      } @empty {\n        <tr>\n          <td kuiCell colspan=\"2\">\n            <kui-empty-state context=\"no-results\" heading=\"No users found\" />\n          </td>\n        </tr>\n      }\n    }\n  </tbody>\n</table>",
+    },
+    {
+      label: "TS",
+      filename: "empty-loading-table-example.ts",
+      language: "ts",
+      code: "import { Component, signal } from '@angular/core';\n\nimport {\n  KuiCell,\n  KuiEmptyState,\n  KuiRow,\n  KuiSkeleton,\n  KuiSwitch,\n  KuiTable,\n  KuiTh,\n  KuiThGroup,\n} from '@kikita-labs/ui';\n\ninterface User {\n  readonly id: string;\n  readonly name: string;\n  readonly status: string;\n}\n\n@Component({\n  selector: 'app-empty-loading-table-example',\n  imports: [KuiCell, KuiEmptyState, KuiRow, KuiSkeleton, KuiSwitch, KuiTable, KuiTh, KuiThGroup],\n  templateUrl: './empty-loading-table-example.html',\n  styleUrl: './empty-loading-table-example.scss',\n})\nexport class EmptyLoadingTableExample {\n  protected readonly users = signal<readonly User[]>([]);\n  protected readonly loading = signal(false);\n}",
+    },
+    {
+      label: "SCSS",
+      filename: "empty-loading-table-example.scss",
+      language: "scss",
+      code: ":host {\n  display: block;\n  overflow-x: auto;\n}\n\n.empty-loading-table-example__switch {\n  display: inline-flex;\n  gap: var(--kui-space-2, 8px);\n  align-items: center;\n  margin-block-end: var(--kui-space-3, 12px);\n}",
+    },
+  ],
   "row-selection-table-example": [
     {
       label: "HTML",
       filename: "row-selection-table-example.html",
       language: "html",
-      code: "<table kuiTable [data]=\"rows\" #table=\"kuiTable\" [(selected)]=\"selected\">\n  <thead>\n    <tr kuiThGroup>\n      <th kuiSelectTh ariaLabel=\"Select all team members\"></th>\n      <th kuiTh sortKey=\"name\">Name</th>\n      <th kuiTh sortKey=\"role\">Role</th>\n      <th kuiTh sortKey=\"status\">Status</th>\n    </tr>\n  </thead>\n  <tbody>\n    @for (row of table.sortedData(); track row.id) {\n      <tr kuiRow [value]=\"row\">\n        <td kuiSelectCell [ariaLabel]=\"'Select ' + row.name\"></td>\n        <td kuiCell>{{ row.name }}</td>\n        <td kuiCell>{{ row.role }}</td>\n        <td kuiCell>{{ row.status }}</td>\n      </tr>\n    }\n  </tbody>\n</table>\n<p class=\"row-selection-table-example__note\">\n  {{ selected().length }} of {{ rows.length }} selected\n</p>",
+      code: "<table\n  kuiTable\n  [data]=\"rows\"\n  #table=\"kuiTable\"\n  [isRowSelectable]=\"canSelect\"\n  [(selected)]=\"selected\"\n>\n  <thead>\n    <tr kuiThGroup>\n      <th kuiSelectTh ariaLabel=\"Select all team members\"></th>\n      <th kuiTh sortKey=\"name\">Name</th>\n      <th kuiTh sortKey=\"role\">Role</th>\n      <th kuiTh sortKey=\"status\">Status</th>\n    </tr>\n  </thead>\n  <tbody>\n    @for (row of table.sortedData(); track row.id) {\n      <tr kuiRow [value]=\"row\">\n        <td kuiSelectCell [ariaLabel]=\"'Select ' + row.name\"></td>\n        <td kuiCell>{{ row.name }}</td>\n        <td kuiCell>{{ row.role }}</td>\n        <td kuiCell>{{ row.status }}</td>\n      </tr>\n    }\n  </tbody>\n</table>\n<p class=\"row-selection-table-example__note\">\n  {{ selected().length }} of {{ rows.length }} selected\n</p>",
     },
     {
       label: "TS",
       filename: "row-selection-table-example.ts",
       language: "ts",
-      code: "import { Component, signal } from '@angular/core';\n\nimport {\n  KuiCell,\n  KuiRow,\n  KuiSelectCell,\n  KuiSelectTh,\n  KuiTable,\n  KuiTh,\n  KuiThGroup,\n} from '@kikita-labs/ui';\n\ninterface TeamMember {\n  readonly id: string;\n  readonly name: string;\n  readonly role: string;\n  readonly status: 'Active' | 'Invited' | 'Suspended';\n}\n\nconst TEAM_MEMBERS: TeamMember[] = [\n  { id: '1', name: 'Ava Chen', role: 'Engineer', status: 'Active' },\n  { id: '2', name: 'Liam Osei', role: 'Designer', status: 'Invited' },\n  { id: '3', name: 'Noor Malik', role: 'Product Manager', status: 'Active' },\n  { id: '4', name: 'Priya Rao', role: 'Support', status: 'Suspended' },\n  { id: '5', name: 'Tomas Silva', role: 'Engineer', status: 'Active' },\n];\n\n@Component({\n  selector: 'app-row-selection-table-example',\n  imports: [KuiCell, KuiRow, KuiSelectCell, KuiSelectTh, KuiTable, KuiTh, KuiThGroup],\n  templateUrl: './row-selection-table-example.html',\n  styleUrl: './row-selection-table-example.scss',\n})\nexport class RowSelectionTableExample {\n  protected readonly rows = TEAM_MEMBERS;\n  protected readonly selected = signal<readonly TeamMember[]>([]);\n}",
+      code: "import { Component, signal } from '@angular/core';\n\nimport {\n  KuiCell,\n  KuiRow,\n  KuiSelectCell,\n  KuiSelectTh,\n  KuiTable,\n  KuiTh,\n  KuiThGroup,\n} from '@kikita-labs/ui';\n\ninterface TeamMember {\n  readonly id: string;\n  readonly name: string;\n  readonly role: string;\n  readonly status: 'Active' | 'Invited' | 'Suspended';\n}\n\nconst TEAM_MEMBERS: TeamMember[] = [\n  { id: '1', name: 'Ava Chen', role: 'Engineer', status: 'Active' },\n  { id: '2', name: 'Liam Osei', role: 'Designer', status: 'Invited' },\n  { id: '3', name: 'Noor Malik', role: 'Product Manager', status: 'Active' },\n  { id: '4', name: 'Priya Rao', role: 'Support', status: 'Suspended' },\n  { id: '5', name: 'Tomas Silva', role: 'Engineer', status: 'Active' },\n];\n\n@Component({\n  selector: 'app-row-selection-table-example',\n  imports: [KuiCell, KuiRow, KuiSelectCell, KuiSelectTh, KuiTable, KuiTh, KuiThGroup],\n  templateUrl: './row-selection-table-example.html',\n  styleUrl: './row-selection-table-example.scss',\n})\nexport class RowSelectionTableExample {\n  protected readonly rows = TEAM_MEMBERS;\n  protected readonly selected = signal<readonly TeamMember[]>([]);\n  protected readonly canSelect = (member: TeamMember): boolean => member.status !== 'Suspended';\n}",
     },
     {
       label: "SCSS",

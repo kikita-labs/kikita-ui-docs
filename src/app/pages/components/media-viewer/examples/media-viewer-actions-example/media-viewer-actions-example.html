@@ -1,0 +1,16 @@
+<div class="media-viewer-example">
+  <button kuiButton type="button" (click)="open()">Open photos</button>
+
+  <ng-template #photoActions let-photo>
+    <a
+      kuiIconButton
+      shape="ghost"
+      size="md"
+      [href]="photo.src"
+      [download]="photo.id"
+      [attr.aria-label]="'Download photo: ' + photo.alt"
+    >
+      <kui-icon name="download" />
+    </a>
+  </ng-template>
+</div>

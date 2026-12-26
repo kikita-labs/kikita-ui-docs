@@ -24,6 +24,26 @@ export const MEDIA_VIEWER_EXAMPLE_SOURCES = {
       code: ".media-viewer-example {\n  display: flex;\n  flex-wrap: wrap;\n  gap: var(--kui-space-3, 12px);\n  align-items: center;\n}\n\n.media-viewer-example__tile {\n  display: block;\n  padding: 0;\n  border: 1px solid var(--kui-color-border);\n  border-radius: var(--kui-radius-md, 8px);\n  background: none;\n  cursor: pointer;\n  overflow: hidden;\n}\n\n.media-viewer-example__tile img {\n  display: block;\n  inline-size: 96px;\n  block-size: 64px;\n  object-fit: cover;\n}",
     },
   ],
+  "media-viewer-actions-example": [
+    {
+      label: "HTML",
+      filename: "media-viewer-actions-example.html",
+      language: "html",
+      code: "<div class=\"media-viewer-example\">\n  <button kuiButton type=\"button\" (click)=\"open()\">Open photos</button>\n\n  <ng-template #photoActions let-photo>\n    <a\n      kuiIconButton\n      shape=\"ghost\"\n      size=\"md\"\n      [href]=\"photo.src\"\n      [download]=\"photo.id\"\n      [attr.aria-label]=\"'Download photo: ' + photo.alt\"\n    >\n      <kui-icon name=\"download\" />\n    </a>\n  </ng-template>\n</div>",
+    },
+    {
+      label: "TS",
+      filename: "media-viewer-actions-example.ts",
+      language: "ts",
+      code: "import { Component, type TemplateRef, viewChild } from '@angular/core';\n\nimport {\n  KuiButton,\n  KuiIcon,\n  KuiIconButton,\n  kuiMediaViewer,\n  type KuiMediaViewerActionsContext,\n  type KuiMediaViewerItem,\n} from '@kikita-labs/ui';\n\nfunction photoSource(label: string, color: string): string {\n  const svg = `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"800\"><rect width=\"1200\" height=\"800\" fill=\"${color}\"/><text x=\"600\" y=\"420\" font-size=\"96\" text-anchor=\"middle\" fill=\"white\" font-family=\"sans-serif\">${label}</text></svg>`;\n\n  return `data:image/svg+xml,${encodeURIComponent(svg)}`;\n}\n\n@Component({\n  selector: 'app-media-viewer-actions-example',\n  imports: [KuiButton, KuiIcon, KuiIconButton],\n  templateUrl: './media-viewer-actions-example.html',\n  styleUrl: './media-viewer-actions-example.scss',\n})\nexport class MediaViewerActionsExample {\n  private readonly photos: readonly KuiMediaViewerItem[] = [\n    { id: 'sunset', src: photoSource('Sunset', '#f59e0b'), alt: 'Sunset over the bay' },\n    { id: 'skyline', src: photoSource('Skyline', '#6366f1'), alt: 'City skyline at night' },\n  ];\n  private readonly photoActions =\n    viewChild.required<TemplateRef<KuiMediaViewerActionsContext>>('photoActions');\n  private readonly openViewer = kuiMediaViewer();\n\n  protected open(): void {\n    this.openViewer({ items: this.photos, actions: this.photoActions() });\n  }\n}",
+    },
+    {
+      label: "SCSS",
+      filename: "media-viewer-actions-example.scss",
+      language: "scss",
+      code: ".media-viewer-example {\n  display: flex;\n  flex-wrap: wrap;\n  gap: var(--kui-space-3, 12px);\n  align-items: center;\n}",
+    },
+  ],
   "media-viewer-single-example": [
     {
       label: "HTML",

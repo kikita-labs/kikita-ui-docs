@@ -148,6 +148,13 @@ export const DIALOG_API_ROWS: readonly ApiTableRow[] = [
     description: 'Cancel button label. Defaults to the dialog.cancel message (Cancel).',
   },
   {
+    name: 'KuiConfirmConfig.onConfirm',
+    type: '() => void | boolean | Promise<unknown> | Observable<unknown>',
+    defaultValue: 'undefined',
+    description:
+      'Work to finish before the dialog closes. The dialog waits for the promise, or for the observable to complete, and then closes with true. It stays open when the (last) value is false or the work fails.',
+  },
+  {
     name: '.kui-dialog-icon',
     type: 'CSS class',
     defaultValue: '-',

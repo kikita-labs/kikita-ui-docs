@@ -10,7 +10,7 @@ export const RADIO_IMPORT_TABS: readonly CodeTab[] = [
     label: 'Import',
     filename: 'radio.ts',
     language: 'ts',
-    code: `import { KuiField, KuiRadio } from '@kikita-labs/ui';`,
+    code: `import { KuiField, KuiRadio, KuiRadioGroup } from '@kikita-labs/ui';`,
   },
 ];
 
@@ -19,10 +19,16 @@ export const RADIO_SIGNAL_FORMS_TABS: readonly CodeTab[] = [
     label: 'HTML',
     language: 'html',
     code: `<kui-field label="Plan" hint="Choose a billing plan">
-  <label>
-    <input kuiRadio type="radio" value="pro" [formField]="billingForm.plan" />
-    Pro
-  </label>
+  <div kuiRadioGroup>
+    <label>
+      <input kuiRadio type="radio" value="starter" [formField]="billingForm.plan" />
+      Starter
+    </label>
+    <label>
+      <input kuiRadio type="radio" value="pro" [formField]="billingForm.plan" />
+      Pro
+    </label>
+  </div>
 </kui-field>`,
   },
 ];

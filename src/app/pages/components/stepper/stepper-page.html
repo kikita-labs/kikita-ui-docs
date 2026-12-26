@@ -25,6 +25,21 @@
     <app-code-tabs [tabs]="basicTabs" />
   </app-doc-section>
 
+  <app-doc-section
+    anchor="step-icons"
+    heading="Step icons"
+    description="ng-template[kuiStepIcon] inside kui-step replaces the number in the circle. A done step keeps the check and an errored step the cross, so the state is not shown by color alone."
+  >
+    <app-live-preview previewLabel="Stepper with icons">
+      <app-step-icon-stepper-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="stepIconTabs" />
+    <p class="stepper-page__note">
+      The icon takes the color of the circle; its size is yours. A compact stepper shows dots and
+      ignores the template.
+    </p>
+  </app-doc-section>
+
   <app-provider-defaults-section [groups]="defaults" />
 
   <app-token-tables-section
@@ -54,6 +69,10 @@
         Completed steps (and upcoming steps when <code>linear</code> is false) render their circle
         as a native button named by the <code>stepper.backToStep</code> and
         <code>stepper.goToStep</code> messages; disabled steps are plain spans out of the tab order.
+      </li>
+      <li>
+        An icon from <code>kuiStepIcon</code> is decoration: keep it without a name of its own,
+        because the label already names the step, and do not put controls inside it.
       </li>
       <li>Connector lines are decorative (<code>aria-hidden="true"</code>).</li>
       <li>Use descriptive labels and optional descriptions for each step.</li>

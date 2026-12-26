@@ -45,6 +45,7 @@ describe('FileUploadPage', () => {
       'import',
       'usage',
       'states',
+      'row-content',
       'provider-defaults',
       'theming-tokens',
       'messages',
@@ -64,7 +65,10 @@ describe('FileUploadPage', () => {
 
     expect(pageType).toBe(FileUploadPage);
     expect(isStandalone(playgroundType)).toBe(true);
-    expect(FILE_UPLOAD_DOCS_MANIFEST.exampleIds).toEqual(['basic-file-upload-example']);
+    expect(FILE_UPLOAD_DOCS_MANIFEST.exampleIds).toEqual([
+      'basic-file-upload-example',
+      'file-upload-item-example',
+    ]);
     expect(Object.keys(FILE_UPLOAD_EXAMPLE_SOURCES).sort()).toEqual(
       [...FILE_UPLOAD_DOCS_MANIFEST.exampleIds].sort(),
     );

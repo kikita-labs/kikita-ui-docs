@@ -1,0 +1,37 @@
+<div class="file-upload-item-example">
+  <kui-file-upload variant="compact" [(files)]="files" (retry)="handleRetry($event)">
+    <ng-template kuiFileUploadItem let-file let-remove="remove" let-retry="retry">
+      <span>{{ file.name }}</span>
+      @if (file.status === 'error') {
+        <button
+          kuiButton
+          type="button"
+          size="sm"
+          shape="outline"
+          [attr.aria-label]="'Retry ' + file.name"
+          (click)="retry()"
+        >
+          Retry
+        </button>
+      } @else {
+        <input
+          kuiInput
+          class="caption"
+          size="sm"
+          placeholder="Caption"
+          [attr.aria-label]="'Caption of ' + file.name"
+        />
+      }
+      <button
+        kuiButton
+        type="button"
+        size="sm"
+        shape="ghost"
+        [attr.aria-label]="'Remove ' + file.name"
+        (click)="remove()"
+      >
+        Remove
+      </button>
+    </ng-template>
+  </kui-file-upload>
+</div>
