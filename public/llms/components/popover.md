@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/popover
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiPopover from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/popover.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/popover.md
 
 ## Install
 
@@ -159,8 +159,8 @@ export class HoverPopoverExample {}
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| placement | 'top' \| 'bottom' \| 'left' \| 'right' \| undefined | undefined | Preferred side of the anchor (defaults.popover.placement, then bottom). Auto-flips to the opposite side to fit the viewport. |
-| align | 'start' \| 'center' \| 'end' \| undefined | undefined | Alignment of the panel along the anchor edge (defaults.popover.align, then center). Preserved after a placement flip. |
+| placement | 'top' \| 'bottom' \| 'left' \| 'right' \| undefined | undefined | Preferred side of the anchor (defaults.popover.placement, then bottom). A panel that does not fit flips to the opposite side; left and right go below the trigger, then above it, when neither side has room. |
+| align | 'start' \| 'center' \| 'end' \| undefined | undefined | Alignment of the panel along the anchor edge (defaults.popover.align, then center). A top or bottom panel that does not fit takes another alignment; one that fits at no alignment moves sideways to stay on the screen. |
 | arrow | boolean \| undefined | undefined | Shows the arrow caret pointing to the anchor. Falls back to defaults.popover.arrow, then false. |
 | triggerType | 'click' \| 'hover' \| undefined | undefined | Falls back to defaults.popover.triggerType, then click. click toggles the panel on click and closes on outside click or ESC. hover opens on mouseenter and closes on mouseleave. |
 | ariaLabel | string \| undefined | undefined | Accessible name for the role="dialog" panel. Falls back to the popover.label message (Popover); prefer content-specific text. |
@@ -179,6 +179,7 @@ export class HoverPopoverExample {}
 | --kui-popover-padding-y | CSS custom property | var(--kui-space-4) | Panel vertical padding. |
 | --kui-popover-min-width | CSS custom property | 160px | Minimum panel width. |
 | --kui-popover-max-width | CSS custom property | 320px | Maximum panel width. |
+| --kui-popover-max-height | CSS custom property | - | Maximum panel height. Not set by default. The free space on the side of the trigger limits the panel too; a limited panel scrolls its content. |
 | --kui-popover-arrow-size | CSS custom property | 10px | Arrow caret size. |
 | --kui-z-popover | CSS custom property | 400 | Panel z-index in browsers without the Popover API. |
 | openFor(anchor) | (anchor: Element) => void | - | Opens the popover anchored to the given element. |

@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/time-picker
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiTimePicker from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/time-picker.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/time-picker.md
 
 ## Install
 
@@ -252,7 +252,7 @@ export class TimePickerInlineExample {
 | format | '24h' \| '12h' \| undefined | undefined | Display and parse format. Resolves as format, then defaults.timePicker.format, then the hour cycle of the locale (12h in en-US, 24h in ru-RU). Pushed into the panel. |
 | hourStep / minuteStep / secondStep | number | 1 | Thins the hour, minute and second columns to every Nth value; typed values snap to the step. Static numeric values are coerced and invalid or non-positive values use 1. Fall back to defaults.timePicker. Pushed into the panel. |
 | showSeconds | boolean | false | Adds a seconds column and group. Falls back to defaults.timePicker.showSeconds. |
-| minTime / maxTime | Date \| undefined | undefined | Earliest and latest selectable time of day, inclusive; only hours, minutes and seconds are read. Cells that hold no available time are disabled: with minTime 09:30 hour 9 stays available, and picking it moves the minutes to the nearest available one. A typed out-of-range time is only marked aria-invalid. |
+| minTime / maxTime | Date \| undefined | undefined | Earliest and latest selectable time of day, inclusive; only hours, minutes and seconds are read. A minTime later than maxTime is a range over midnight. Cells that hold no available time are disabled: with minTime 09:30 hour 9 stays available, and picking it moves the minutes to the nearest available one. A typed out-of-range time is only marked aria-invalid. |
 | disabledHours | (() => readonly number[]) \| undefined | undefined | Returns the hours to disable. A typed value on one is marked aria-invalid, not rejected. |
 | disabledMinutes | ((hour: number) => readonly number[]) \| undefined | undefined | Returns the minutes to disable for a given hour. |
 | disabledSeconds | ((hour: number, minute: number) => readonly number[]) \| undefined | undefined | Returns the seconds to disable for a given hour and minute; used only with showSeconds. |

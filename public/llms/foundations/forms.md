@@ -4,7 +4,7 @@
 
 - Status: available
 - Route: /foundations/forms
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 
@@ -62,6 +62,41 @@ kui-field owns the label, hint, error, required marker and aria-describedby wiri
 
 <kui-field label="Volume" hint="Use arrow keys, Home, and End">
   <input type="range" kuiSlider [formField]="form.volume" />
+</kui-field>
+```
+
+### Errors without a message
+A validator without a message leaves a red field with no text. Set defaults.field.errorMessage once to give every such error a text by its kind.
+#### app.config.ts
+
+```ts
+const texts: Partial<Record<string, string>> = {
+  required: 'Fill in this field',
+  email: 'Enter an email',
+  kuiDate: 'Enter a date such as 05/24/2026',
+};
+
+provideKikitaUi({
+  defaults: { field: { errorMessage: (error) => texts[error.kind] } },
+});
+```
+
+### Radio groups
+Bind every radio to the same field and put kuiRadioGroup on the element around them.
+#### billing-form.html
+
+```html
+<kui-field label="Plan" hint="Choose a billing plan">
+  <div kuiRadioGroup>
+    <label>
+      <input kuiRadio type="radio" value="starter" [formField]="billingForm.plan" />
+      Starter
+    </label>
+    <label>
+      <input kuiRadio type="radio" value="pro" [formField]="billingForm.plan" />
+      Pro
+    </label>
+  </div>
 </kui-field>
 ```
 

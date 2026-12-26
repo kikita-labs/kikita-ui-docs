@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/select
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiSelect from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/select.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/select.md
 
 ## Install
 
@@ -275,6 +275,136 @@ export class CustomValueSelectExample {
 
 ```
 
+### single-value-select-example
+
+#### single-value-select-example.html
+
+```html
+<kui-field label="Owner">
+  <input
+    kuiSelect
+    [(value)]="owner"
+    [kuiLabelFn]="ownerName"
+    placeholder="Select an owner..."
+    clearable
+  />
+
+  <ng-template kuiSelectValue let-label="label">
+    <kui-avatar size="xs" [name]="label" />
+    <span>{{ label }}</span>
+  </ng-template>
+
+  <kui-dropdown>
+    @for (person of people; track person.id) {
+      <div kuiOption [value]="person">{{ person.name }}</div>
+    }
+  </kui-dropdown>
+</kui-field>
+```
+
+#### single-value-select-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import {
+  KuiAvatar,
+  KuiDropdown,
+  KuiField,
+  KuiOption,
+  KuiSelect,
+  KuiSelectValue,
+} from '@kikita-labs/ui';
+
+interface Person {
+  readonly id: number;
+  readonly name: string;
+}
+
+@Component({
+  selector: 'app-single-value-select-example',
+  imports: [KuiAvatar, KuiDropdown, KuiField, KuiOption, KuiSelect, KuiSelectValue],
+  templateUrl: './single-value-select-example.html',
+  styleUrl: './single-value-select-example.scss',
+})
+export class SingleValueSelectExample {
+  protected readonly people: readonly Person[] = [
+    { id: 1, name: 'Amelia Novak' },
+    { id: 2, name: 'Daniel Kowalski' },
+    { id: 3, name: 'Harper Singh' },
+  ];
+
+  protected readonly owner = signal<Person | null>(this.people[0] ?? null);
+
+  protected readonly ownerName = (person: Person): string => person.name;
+}
+```
+
+#### single-value-select-example.scss
+
+```scss
+:host {
+  display: block;
+  inline-size: min(100%, 360px);
+}
+```
+
+### grouped-select-example
+
+#### grouped-select-example.html
+
+```html
+<kui-field label="Skill">
+  <input kuiSelect [(value)]="skill" placeholder="Select a skill..." />
+  <kui-dropdown>
+    @for (group of skillGroups; track group.name) {
+      <div kuiOptionGroup [label]="group.name">
+        @for (item of group.items; track item) {
+          <div kuiOption [value]="item">{{ item }}</div>
+        }
+      </div>
+    }
+  </kui-dropdown>
+</kui-field>
+```
+
+#### grouped-select-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import { KuiDropdown, KuiField, KuiOption, KuiOptionGroup, KuiSelect } from '@kikita-labs/ui';
+
+interface SkillGroup {
+  readonly name: string;
+  readonly items: readonly string[];
+}
+
+@Component({
+  selector: 'app-grouped-select-example',
+  imports: [KuiDropdown, KuiField, KuiOption, KuiOptionGroup, KuiSelect],
+  templateUrl: './grouped-select-example.html',
+  styleUrl: './grouped-select-example.scss',
+})
+export class GroupedSelectExample {
+  protected readonly skill = signal<string | null>(null);
+
+  protected readonly skillGroups: readonly SkillGroup[] = [
+    { name: 'Frontend', items: ['Angular', 'CSS'] },
+    { name: 'Backend', items: ['Node', 'PostgreSQL'] },
+  ];
+}
+```
+
+#### grouped-select-example.scss
+
+```scss
+:host {
+  display: block;
+  inline-size: min(100%, 360px);
+}
+```
+
 ## API
 
 | Name | Type | Default | Description |
@@ -296,19 +426,22 @@ export class CustomValueSelectExample {
 | messages | Partial<KuiSelectMessages> \| undefined | undefined | Per-instance text overrides (openOptions, closeOptions, removeItem). They win over scoped and root messages. |
 | clearable | boolean \| undefined | undefined | Shows a clear button when a value is selected. Resolved as local input, defaults.select.clearable, defaults.field.clearable, then false. |
 | touch | output: void | - | Emitted when the dropdown closes or focus leaves the control; marks the control touched for Signal Forms. |
-| ng-template[kuiSelectValue] | context: { $implicit: T; label: string; remove: () => void } | - | Replaces the default chip for each visible selected item in multiple mode. Call remove from a native button to make the item removable. |
+| ng-template[kuiSelectValue] | context: { $implicit: T; label: string; remove: () => void } | - | Draws the selected value. In multiple mode it replaces the default chip of each visible item, and remove makes the item removable from a native button. In a single select it replaces the visible text and takes no clicks, so do not put controls into it. |
+| [kuiOptionGroup] | directive, label: string (required) | - | Groups the options inside it under a visible label, which is also the accessible name of the group. |
 | KuiSelectOptions | interface | - | Shape of defaults.select: clearable, multipleDisplay, maxVisibleChips, chevronIcon and clearIcon. |
 
 ## Accessibility
 
 - The input uses `role="combobox"`, `aria-haspopup="listbox"`, and `aria-expanded`.
 - The dropdown panel uses `role="listbox"`.
+- A `kuiOptionGroup` uses `role="group"` and is named by its visible label.
 - Each `kuiOption` uses `role="option"`, `aria-selected`, and `aria-disabled`.
 - The clear button is a native button with `aria-label="Clear"`.
 - Multiple selected values render as chips with a remove button inside the field. A disabled or
   read-only select has no remove buttons.
 - The listbox of a multiple select has `aria-multiselectable="true"`.
 - Custom selected value templates receive `item`, `label`, and `remove` context values.
+- The template of a single select is hidden from assistive technology; the input holds the text.
 - `maxVisibleChips` is count-based. It does not currently auto-measure field width.
 - Use `kui-field` for label, hint, error, `aria-describedby`, and `aria-invalid` wiring.
 

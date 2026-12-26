@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/field
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiField from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/field.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/field.md
 
 ## Install
 
@@ -231,7 +231,7 @@ export class FieldInputGroupExample {}
 | [kuiFieldAffix] | directive | - | Prefix, suffix, icon or action chrome inside the field: button hosts get action styling, kui-icon an icon slot, anything else muted text (emphasis input for full color).  |
 | [kuiFieldAffixIcon] / button[kuiFieldAction] | directives | - | Deprecated, planned for removal in 3.0. Use kuiFieldAffix on a kui-icon or a button instead; it detects the look from its host. |
 | .kui-input-group / KuiInputGroup | class and directive | - | Hand-built input group chrome; the directive delegates clicks on non-interactive chrome to the first enabled control. |
-| KuiFieldOptions | interface | - | Shape of defaults.field: clearable, size and hideErrors. Controls inside the field take an explicit field size first, then their own defaults key, then defaults.field.size. |
+| KuiFieldOptions | interface | - | Shape of defaults.field: clearable, size, hideErrors and errorMessage, the text for a Signal Forms error without a message. Controls inside the field take an explicit field size first, then their own defaults key, then defaults.field.size. |
 
 ## Accessibility
 

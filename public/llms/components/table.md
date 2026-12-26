@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/table
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiTable from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/table.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/table.md
 
 ## Install
 
@@ -208,12 +208,111 @@ export class CombinedTableExample {
 }
 ```
 
+### empty-loading-table-example
+
+#### empty-loading-table-example.html
+
+```html
+<label class="empty-loading-table-example__switch">
+  <input kuiSwitch type="checkbox" [checked]="loading()" (change)="loading.set(!loading())" />
+  <span>Loading</span>
+</label>
+
+<table kuiTable [data]="users()" #table="kuiTable" [attr.aria-busy]="loading() ? 'true' : null">
+  <thead>
+    <tr kuiThGroup>
+      <th kuiTh>Name</th>
+      <th kuiTh>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    @if (loading()) {
+      @for (placeholder of [1, 2, 3]; track placeholder) {
+        <tr>
+          <td kuiCell><span kuiSkeleton></span></td>
+          <td kuiCell><span kuiSkeleton shape="badge"></span></td>
+        </tr>
+      }
+    } @else {
+      @for (user of table.sortedData(); track user.id) {
+        <tr kuiRow [value]="user">
+          <td kuiCell>{{ user.name }}</td>
+          <td kuiCell>{{ user.status }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td kuiCell colspan="2">
+            <kui-empty-state context="no-results" heading="No users found" />
+          </td>
+        </tr>
+      }
+    }
+  </tbody>
+</table>
+```
+
+#### empty-loading-table-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import {
+  KuiCell,
+  KuiEmptyState,
+  KuiRow,
+  KuiSkeleton,
+  KuiSwitch,
+  KuiTable,
+  KuiTh,
+  KuiThGroup,
+} from '@kikita-labs/ui';
+
+interface User {
+  readonly id: string;
+  readonly name: string;
+  readonly status: string;
+}
+
+@Component({
+  selector: 'app-empty-loading-table-example',
+  imports: [KuiCell, KuiEmptyState, KuiRow, KuiSkeleton, KuiSwitch, KuiTable, KuiTh, KuiThGroup],
+  templateUrl: './empty-loading-table-example.html',
+  styleUrl: './empty-loading-table-example.scss',
+})
+export class EmptyLoadingTableExample {
+  protected readonly users = signal<readonly User[]>([]);
+  protected readonly loading = signal(false);
+}
+```
+
+#### empty-loading-table-example.scss
+
+```scss
+:host {
+  display: block;
+  overflow-x: auto;
+}
+
+.empty-loading-table-example__switch {
+  display: inline-flex;
+  gap: var(--kui-space-2, 8px);
+  align-items: center;
+  margin-block-end: var(--kui-space-3, 12px);
+}
+```
+
 ### row-selection-table-example
 
 #### row-selection-table-example.html
 
 ```html
-<table kuiTable [data]="rows" #table="kuiTable" [(selected)]="selected">
+<table
+  kuiTable
+  [data]="rows"
+  #table="kuiTable"
+  [isRowSelectable]="canSelect"
+  [(selected)]="selected"
+>
   <thead>
     <tr kuiThGroup>
       <th kuiSelectTh ariaLabel="Select all team members"></th>
@@ -277,6 +376,7 @@ const TEAM_MEMBERS: TeamMember[] = [
 export class RowSelectionTableExample {
   protected readonly rows = TEAM_MEMBERS;
   protected readonly selected = signal<readonly TeamMember[]>([]);
+  protected readonly canSelect = (member: TeamMember): boolean => member.status !== 'Suspended';
 }
 ```
 
@@ -411,6 +511,7 @@ export class StickyHeaderTableExample {
 | --- | --- | --- | --- |
 | data | readonly T[] | [] | Source rows for sorting and selection. Selector: table[kuiTable]. |
 | rowKey | ((row: T) => unknown) \| undefined | undefined | Returns the identity of a row, for example (row) => row.id. With it a selected row stays selected when data is replaced by fresh copies; without it rows are compared by reference. Selector: table[kuiTable]. |
+| isRowSelectable | ((row: T) => boolean) \| undefined | undefined | Tells whether a row can be selected; every row can without it. The checkbox of any other row is disabled, and select-all leaves the row as it is. Selector: table[kuiTable]. |
 | [(selected)] | readonly T[] \| undefined | undefined | Selected rows. Bind it two-way to control the selection from outside, or bind [selected] to set the initial one. A bound value also shows the selection column. Selector: table[kuiTable]. |
 | sort | KuiSortState \| undefined | undefined | Active sort, { key, direction } or null. [sort] sets the initial sort and later changes, and the table still orders the rows. [(sort)] observes (sortChange), so the parent orders them. Selector: table[kuiTable]. |
 | messages | Partial<KuiTableMessages> \| undefined | undefined | Per-instance text overrides (row checkboxes and sort buttons). They win over scoped and root messages. Selector: table[kuiTable]. |
@@ -420,8 +521,9 @@ export class StickyHeaderTableExample {
 | sortState | Signal<KuiSortState> | - | Current sort state (null when no column is sorted). Selector: table[kuiTable]. |
 | sortedData | Signal<T[]> | - | Rows in the order to render: sorted by the table, or as given while (sortChange) is observed. Use it in the template instead of data. Selector: table[kuiTable]. |
 | isSelected(item) | (item: T) => boolean | - | Returns whether a given row value is currently selected. Selector: table[kuiTable]. |
-| toggle(item) / toggleAll() | methods | - | Change the selection from code. toggleAll() selects every row of data, or clears them when all are selected; rows that are not in data keep their state. Selector: table[kuiTable]. |
-| allSelected / someSelected | Signal<boolean> | - | Whether every row of data, or some but not all of them, are selected. Selector: table[kuiTable]. |
+| canSelect(item) | (item: T) => boolean | - | Returns whether isRowSelectable lets the row be selected. Selector: table[kuiTable]. |
+| toggle(item) / toggleAll() | methods | - | Change the selection from code. toggle() does nothing for a row that cannot be selected. toggleAll() selects every row of data that can be selected, or clears them when all are selected; other rows keep their state. Selector: table[kuiTable]. |
+| allSelected / someSelected | Signal<boolean> | - | Whether every row of data that can be selected, or some but not all of them, are selected. Selector: table[kuiTable]. |
 | #table="kuiTable" | exportAs | - | Template reference for reading sortedData(), sortState(), and selection state. |
 | sortKey | string \| undefined | - | Enables sort for this header cell; usually matches a row property name. Selector: th[kuiTh]. |
 | comparator | (a: T, b: T) => number | - | Orders two rows in ascending order, instead of the default comparison. T is inferred from it. Without it numbers and dates are ordered by value and everything else as text of the library locale; empty values come first. Selector: th[kuiTh]. |
@@ -452,7 +554,9 @@ export class StickyHeaderTableExample {
 - Keep real `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>`, and `<td>` markup.
 - Sortable headers keep `aria-sort` on `<th>` and expose the action through a
   native button.
-- Selection uses native checkboxes with accessible labels.
+- Selection uses native checkboxes with accessible labels. A row that `isRowSelectable` rejects keeps
+  its checkbox with the native `disabled` attribute. When no row can be selected, select-all is
+  disabled too. Say in the row why it cannot be selected when that is not obvious.
 - Add a native `<caption>` in product tables when the surrounding page does not
   already provide a clear table title.
 - Avoid putting complex interactive widgets inside cells unless their focus

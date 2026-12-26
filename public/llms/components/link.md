@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/link
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiLink from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/link.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/link.md
 
 ## Install
 

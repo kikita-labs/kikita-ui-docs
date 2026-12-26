@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/alert
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiAlert from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/alert.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/alert.md
 
 ## Install
 

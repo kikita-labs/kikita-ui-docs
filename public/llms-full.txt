@@ -7,7 +7,7 @@ agent ingestion. Prefer llms.txt for a curated index; use this file when you nee
 
 <!-- route: / -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/index.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Kikita UI
 
@@ -15,7 +15,7 @@ agent ingestion. Prefer llms.txt for a curated index; use this file when you nee
 
 - Status: available
 - Route: /
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Foundations
 
@@ -100,7 +100,7 @@ agent ingestion. Prefer llms.txt for a curated index; use this file when you nee
 
 <!-- route: /foundations/accessibility -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/accessibility.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Accessibility
 
@@ -108,7 +108,7 @@ agent ingestion. Prefer llms.txt for a curated index; use this file when you nee
 
 - Status: available
 - Route: /foundations/accessibility
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 
@@ -174,7 +174,7 @@ Record the actual level of review. Be explicit when only DOM smoke has run.
 
 <!-- route: /foundations/auto-focus -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/auto-focus.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Auto Focus
 
@@ -182,7 +182,7 @@ Record the actual level of review. Be explicit when only DOM smoke has run.
 
 - Status: available
 - Route: /foundations/auto-focus
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 
@@ -231,7 +231,7 @@ Automatic focus can disorient screen-reader users, so keep it off by default.
 
 <!-- route: /foundations/defaults -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/defaults.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Defaults
 
@@ -239,7 +239,7 @@ Automatic focus can disorient screen-reader users, so keep it off by default.
 
 - Status: available
 - Route: /foundations/defaults
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 
@@ -306,7 +306,7 @@ defaults.get('button'); // Signal of the effective button options
 defaults.size applies to every primitive with a size input when neither the local input nor the component key sets one.
 
 ### Clearable controls and tooltips
-A few keys resolve through a chain with a shared field key.
+Options of the form controls and tooltips, and the chains some of them resolve through.
 
 ### Overlays
 Anchored overlays share the placement and offset options and add their own.
@@ -314,7 +314,7 @@ Anchored overlays share the placement and offset options and add their own.
 | --- | --- | --- | --- |
 | popover | placement, offset, align, arrow, triggerType, hoverDelay | - | Built-in: bottom, 8, center, false, click, 100. |
 | menu | placement, offset, menuAlign, minWidth | - | Built-in: bottom, 4, start, none. |
-| dropdown | maxHeight, offset, closeOnSelect, panelWidth | - | Built-in: 240px, 4, true, anchor. |
+| dropdown | maxHeight, offset, closeOnSelect, panelWidth, panelAlign | - | Built-in: 240px, 4, true, anchor, start. |
 | tooltip | triggerType, placement, offset, showDelay | - | Built-in: auto, top, 6, 0. showDelay is in ms and applies to the pointer only. |
 | dialog | size, appearance, dismissable, closable | - | Per kuiDialog call. Built-in: md, default, true, true. |
 | drawer | side, size, closeOnBackdropClick, closeOnEscape, closable | - | Built-in: right, md, true, true, true. |
@@ -334,7 +334,8 @@ Every remaining primitive has a key. Each option resolves as local input, then d
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | badge, breadcrumbs, chip, emptyState, loader, segmented, table | size | - |  |
-| input, textarea, checkbox, radio, switch, colorInput | size | - |  |
+| input, textarea, checkbox, radio, switch | size | - |  |
+| colorInput | size, presets | - | presets are the swatches of the picker; an empty list hides the row. |
 | numberInput | size, variant | - |  |
 | slider, progress | size, color | - |  |
 | accordion | size, mode, appearance | - |  |
@@ -381,7 +382,7 @@ The injection tokens are removed and the provider functions remain as deprecated
 
 <!-- route: /foundations/density -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/density.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Density
 
@@ -389,7 +390,7 @@ The injection tokens are removed and the provider functions remain as deprecated
 
 - Status: available
 - Route: /foundations/density
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 
@@ -464,7 +465,7 @@ Density rebinds the padding tokens below; height tokens resolve from data-kui-si
 
 <!-- route: /foundations/forms -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/forms.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Forms
 
@@ -472,7 +473,7 @@ Density rebinds the padding tokens below; height tokens resolve from data-kui-si
 
 - Status: available
 - Route: /foundations/forms
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 
@@ -530,6 +531,41 @@ kui-field owns the label, hint, error, required marker and aria-describedby wiri
 
 <kui-field label="Volume" hint="Use arrow keys, Home, and End">
   <input type="range" kuiSlider [formField]="form.volume" />
+</kui-field>
+```
+
+### Errors without a message
+A validator without a message leaves a red field with no text. Set defaults.field.errorMessage once to give every such error a text by its kind.
+#### app.config.ts
+
+```ts
+const texts: Partial<Record<string, string>> = {
+  required: 'Fill in this field',
+  email: 'Enter an email',
+  kuiDate: 'Enter a date such as 05/24/2026',
+};
+
+provideKikitaUi({
+  defaults: { field: { errorMessage: (error) => texts[error.kind] } },
+});
+```
+
+### Radio groups
+Bind every radio to the same field and put kuiRadioGroup on the element around them.
+#### billing-form.html
+
+```html
+<kui-field label="Plan" hint="Choose a billing plan">
+  <div kuiRadioGroup>
+    <label>
+      <input kuiRadio type="radio" value="starter" [formField]="billingForm.plan" />
+      Starter
+    </label>
+    <label>
+      <input kuiRadio type="radio" value="pro" [formField]="billingForm.plan" />
+      Pro
+    </label>
+  </div>
 </kui-field>
 ```
 
@@ -617,7 +653,7 @@ How the field and its controls expose validation to assistive technology.
 
 <!-- route: /foundations/installation -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/installation.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Installation
 
@@ -625,7 +661,7 @@ How the field and its controls expose validation to assistive technology.
 
 - Status: available
 - Route: /foundations/installation
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 
@@ -765,7 +801,7 @@ ng update @kikita-labs/ui --migrate-only --from=1.8.0 --to=2.0.0
 
 <!-- route: /foundations/internationalization -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/internationalization.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Internationalization
 
@@ -773,7 +809,7 @@ ng update @kikita-labs/ui --migrate-only --from=1.8.0 --to=2.0.0
 
 - Status: available
 - Route: /foundations/internationalization
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 
@@ -922,7 +958,7 @@ The public API of the locale and messages layer.
 
 <!-- route: /foundations/migration -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/migration.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Migrating to 2.0
 
@@ -930,7 +966,7 @@ The public API of the locale and messages layer.
 
 - Status: available
 - Route: /foundations/migration
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 
@@ -1021,7 +1057,7 @@ Work through these checks in order after the automatic migration.
 
 <!-- route: /foundations/structural-icons -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/structural-icons.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Structural icons
 
@@ -1029,7 +1065,7 @@ Work through these checks in order after the automatic migration.
 
 - Status: available
 - Route: /foundations/structural-icons
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 
@@ -1162,7 +1198,7 @@ Use a subtree and provideKuiDefaults for per-instance needs.
 
 <!-- route: /foundations/theming -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/theming.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Theming
 
@@ -1170,7 +1206,7 @@ Use a subtree and provideKuiDefaults for per-instance needs.
 
 - Status: available
 - Route: /foundations/theming
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 
@@ -1310,7 +1346,7 @@ These public functions can generate CSS variables for docs, visual tests, or non
 
 <!-- route: /foundations/tokens -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/tokens.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Tokens
 
@@ -1318,7 +1354,7 @@ These public functions can generate CSS variables for docs, visual tests, or non
 
 - Status: available
 - Route: /foundations/tokens
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 
@@ -1499,7 +1535,7 @@ These generated tokens are gone and nothing in Kikita UI reads them any more. Se
 
 <!-- route: /foundations/typography -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/foundations/typography.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Typography
 
@@ -1507,7 +1543,7 @@ These generated tokens are gone and nothing in Kikita UI reads them any more. Se
 
 - Status: available
 - Route: /foundations/typography
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 
@@ -1624,8 +1660,8 @@ Typography should strengthen native semantics rather than replace them.
 
 <!-- route: /components/accordion -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/accordion.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/accordion.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/accordion.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Accordion
 
@@ -1633,9 +1669,9 @@ Typography should strengthen native semantics rather than replace them.
 
 - Status: available
 - Route: /components/accordion
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiAccordion from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/accordion.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/accordion.md
 
 ## Install
 
@@ -1935,8 +1971,8 @@ Available at /components/accordion/playground.
 
 <!-- route: /components/alert -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/alert.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/alert.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/alert.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Alert
 
@@ -1944,9 +1980,9 @@ Available at /components/accordion/playground.
 
 - Status: available
 - Route: /components/alert
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiAlert from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/alert.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/alert.md
 
 ## Install
 
@@ -2274,8 +2310,8 @@ Available at /components/alert/playground.
 
 <!-- route: /components/avatar -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/avatar.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/avatar.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/avatar.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Avatar
 
@@ -2283,9 +2319,9 @@ Available at /components/alert/playground.
 
 - Status: available
 - Route: /components/avatar
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiAvatar from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/avatar.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/avatar.md
 
 ## Install
 
@@ -2302,8 +2338,17 @@ ng add @kikita-labs/ui
 <kui-avatar />
 ```
 
-Image avatars render a native `<img>`. If the image fails to load, the component falls back to
-initials generated from `name`, then to the icon fallback when no initials are available.
+Image avatars render a native `<img>`. If the image fails to load, the component falls back to an
+[own icon](#own-icon) when there is one, then to initials generated from `name`, then to the icon
+fallback when no initials are available.
+
+In a long list, `imageLoading="lazy"` leaves the images outside the viewport for later. It is the native
+`loading` attribute; `loading` on the avatar itself is the skeleton state. `kui-avatar-group` takes the same
+input for all its images.
+
+```html
+<kui-avatar src="/users/nikita.png" name="Nikita Repin" imageLoading="lazy" />
+```
 
 ## Examples
 
@@ -2387,6 +2432,114 @@ export class AvatarGroupExample {
 
 ```scss
 .avatar-group-example {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+```
+
+### avatar-icon-example
+
+#### avatar-icon-example.html
+
+```html
+<div class="avatar-icon-example">
+  <kui-avatar name="Design team" shape="square">
+    <kui-icon kuiAvatarIcon name="users" />
+  </kui-avatar>
+  <kui-avatar name="Release bot" shape="square">
+    <kui-icon kuiAvatarIcon name="bot" />
+  </kui-avatar>
+</div>
+```
+
+#### avatar-icon-example.ts
+
+```ts
+import { Component } from '@angular/core';
+
+import { KuiAvatar, KuiAvatarIcon, KuiIcon } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-avatar-icon-example',
+  imports: [KuiAvatar, KuiAvatarIcon, KuiIcon],
+  templateUrl: './avatar-icon-example.html',
+  styleUrl: './avatar-icon-example.scss',
+})
+export class AvatarIconExample {}
+```
+
+#### avatar-icon-example.scss
+
+```scss
+.avatar-icon-example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kui-space-3, 12px);
+  align-items: center;
+  justify-content: center;
+}
+```
+
+### avatar-overflow-example
+
+#### avatar-overflow-example.html
+
+```html
+<div class="avatar-overflow-example">
+  <kui-avatar-group [avatars]="members" [max]="visible" label="Project participants">
+    <ng-template kuiAvatarOverflow let-count>
+      <button type="button" [kuiPopoverFor]="rest" [attr.aria-label]="'+' + count + ' more people'">
+        +{{ count }}
+      </button>
+    </ng-template>
+  </kui-avatar-group>
+
+  <kui-popover #rest ariaLabel="Other participants">
+    @for (member of members.slice(visible); track member.name) {
+      <div>{{ member.name }}</div>
+    }
+  </kui-popover>
+</div>
+```
+
+#### avatar-overflow-example.ts
+
+```ts
+import { Component } from '@angular/core';
+
+import {
+  KuiAvatarGroup,
+  type KuiAvatarItem,
+  KuiAvatarOverflow,
+  KuiPopover,
+  KuiPopoverFor,
+} from '@kikita-labs/ui';
+
+const MEMBERS: readonly KuiAvatarItem[] = [
+  { name: 'Nikita Repin' },
+  { name: 'Anya Murashova' },
+  { name: 'Timur Ognev' },
+  { name: 'Vera Saltykova' },
+  { name: 'Ilya Denisov' },
+];
+
+@Component({
+  selector: 'app-avatar-overflow-example',
+  imports: [KuiAvatarGroup, KuiAvatarOverflow, KuiPopover, KuiPopoverFor],
+  templateUrl: './avatar-overflow-example.html',
+  styleUrl: './avatar-overflow-example.scss',
+})
+export class AvatarOverflowExample {
+  protected readonly members = MEMBERS;
+  protected readonly visible = 3;
+}
+```
+
+#### avatar-overflow-example.scss
+
+```scss
+.avatar-overflow-example {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2534,7 +2687,7 @@ export class BasicAvatarExample {}
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| src | string \| undefined | undefined | Image URL. Falls back to initials, then the icon fallback, on load error. |
+| src | string \| undefined | undefined | Image URL. Falls back to an own icon, then initials, then the person icon, on load error. |
 | name | string \| undefined | undefined | Used to derive initials, the palette hash, and the accessible label. |
 | initials | string \| undefined | auto | Explicit one or two character initials, overriding the value derived from name. |
 | alt | string \| undefined | name | Image alt text and accessible label override. |
@@ -2543,11 +2696,15 @@ export class BasicAvatarExample {}
 | status | 'online' \| 'away' \| 'busy' \| 'offline' \| undefined | undefined | Optional presence indicator. Appended to the accessible label; the dot itself is decorative. |
 | paletteIndex | number \| undefined | auto | Palette slot from 1 to 7 used for the fallback background and text color. A static numeric attribute is coerced and finite values clamp to 1-7. |
 | loading | boolean | false | Renders the avatar using the internal [kuiSkeleton] loading treatment and hides avatar content. |
+| imageLoading | 'eager' \| 'lazy' \| undefined | undefined | Native loading attribute of the image. Use lazy in long lists. Not the same as loading, which is the skeleton state. |
+| [kuiAvatarIcon] | directive | - | Marks an svg or a kui-icon inside kui-avatar that replaces the initials and the person icon. It gets the size and color of the built-in icon and is hidden from assistive technology. Class: KuiAvatarIcon. |
 | messages | Partial<KuiAvatarMessages> \| undefined | undefined | Per-instance text overrides (fallback name and status words). They win over scoped and root messages. |
-| kui-avatar-group avatars | readonly KuiAvatarItem[] | [] | Items rendered by the group. Each item accepts the same fields as kui-avatar. |
+| kui-avatar-group avatars | readonly KuiAvatarItem[] | [] | Items rendered by the group. See KuiAvatarItem for the fields. |
 | kui-avatar-group max | number | 4 | Maximum visible avatars before the group collapses the rest into a +N overflow avatar. Falls back to defaults.avatarGroup.max; a static numeric attribute is coerced, and an invalid or less-than-one value resolves to 1. |
 | kui-avatar-group size | KuiAvatarSize | 'md' | Size applied to every avatar in the group, including the overflow avatar. Falls back to defaults.avatarGroup.size, then the global defaults.size. |
 | kui-avatar-group shape | KuiAvatarShape | 'circle' | Shape applied to every avatar in the group, including the overflow avatar. Falls back to defaults.avatarGroup.shape. |
+| kui-avatar-group imageLoading | 'eager' \| 'lazy' \| undefined | undefined | Native loading attribute of every image in the group. |
+| ng-template[kuiAvatarOverflow] | KuiAvatarOverflowContext | - | Draws the content of the +N circle of kui-avatar-group. Context: $implicit is the number of hidden avatars, avatars is the hidden KuiAvatarItem list. Drawn only when avatars are hidden. Class: KuiAvatarOverflow. |
 | kui-avatar-group label | string \| undefined | 'Avatar group' | Accessible label for the group container. Undefined when omitted: the rendered text comes from the avatarGroup.label message. |
 | kui-avatar-group messages | Partial<KuiAvatarGroupMessages> \| undefined | undefined | Per-instance text overrides (label and overflow text). They win over scoped and root messages. |
 | .kui-avatar-action | CSS class | - | Applied to an external native button wrapping a kui-avatar to make it interactive. kui-avatar itself must not be made clickable. |
@@ -2558,9 +2715,11 @@ export class BasicAvatarExample {}
 ## Accessibility
 
 - Image avatars render a native `<img>` with `alt` derived from `alt`, then `name`.
-- Initials and icon fallback avatars expose `role="img"` and `aria-label`.
+- Initials, a projected icon and the icon fallback expose `role="img"` and `aria-label`.
 - Status is appended to the accessible label, for example `Nikita Repin, online`.
 - The status dot is decorative.
+- With `kuiAvatarOverflow` the circle has no role and no name of its own. Give the button a name that
+  starts with the text it shows, and keep `size` at `md` or larger so that the target is at least 24px.
 - Interactive avatars must use a native `<button>` wrapper with `aria-label`.
 
 ## Playground
@@ -2571,8 +2730,8 @@ Available at /components/avatar/playground.
 
 <!-- route: /components/badge -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/badge.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/badge.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/badge.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Badge
 
@@ -2580,9 +2739,9 @@ Available at /components/avatar/playground.
 
 - Status: available
 - Route: /components/badge
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiBadge from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/badge.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/badge.md
 
 ## Install
 
@@ -2761,8 +2920,8 @@ Available at /components/badge/playground.
 
 <!-- route: /components/bar-chart -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/bar-chart.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/chart.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/chart.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Bar Chart
 
@@ -2770,9 +2929,9 @@ Available at /components/badge/playground.
 
 - Status: available
 - Route: /components/bar-chart
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiBarChart from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/chart.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/chart.md
 
 ## Install
 
@@ -3167,8 +3326,8 @@ Available at /components/bar-chart/playground.
 
 <!-- route: /components/breadcrumbs -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/breadcrumbs.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/breadcrumbs.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/breadcrumbs.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Breadcrumbs
 
@@ -3176,9 +3335,9 @@ Available at /components/bar-chart/playground.
 
 - Status: available
 - Route: /components/breadcrumbs
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiBreadcrumbs from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/breadcrumbs.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/breadcrumbs.md
 
 ## Install
 
@@ -3473,8 +3632,8 @@ Available at /components/breadcrumbs/playground.
 
 <!-- route: /components/button -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/button.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/button.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/button.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Button
 
@@ -3482,9 +3641,9 @@ Available at /components/breadcrumbs/playground.
 
 - Status: available
 - Route: /components/button
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiButton from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/button.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/button.md
 
 ## Install
 
@@ -3821,8 +3980,8 @@ Available at /components/button/playground.
 
 <!-- route: /components/calendar -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/calendar.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/calendar.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/calendar.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Calendar
 
@@ -3830,9 +3989,9 @@ Available at /components/button/playground.
 
 - Status: available
 - Route: /components/calendar
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiCalendar from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/calendar.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/calendar.md
 
 ## Install
 
@@ -3890,6 +4049,55 @@ are tracked, so the grid updates when they change. Unlayered application styles 
 calendar's own `kui.components` layer, so exclude the states you want to keep, as
 `:not(.kui-calendar-day--selected)` does above. A class is not announced by assistive technology:
 do not let colour be the only way to learn what a date means.
+
+### Day Template
+
+`ng-template[kuiCalendarDay]` draws the content of every day cell, for example a price or the number of
+free places. It works in `kui-calendar` and `kui-calendar-range`.
+
+```ts
+import { KuiCalendar, KuiCalendarDay } from '@kikita-labs/ui';
+```
+
+```html
+<kui-calendar [(value)]="selectedDate">
+  <ng-template kuiCalendarDay let-date let-day="day" let-outside="outside">
+    <span class="app-day">
+      <span aria-hidden="true">{{ day }}</span>
+      @if (!outside) {
+      <small>{{ priceOf(date) }}</small>
+      }
+    </span>
+  </ng-template>
+</kui-calendar>
+```
+
+```css
+.app-day {
+  display: grid;
+  justify-items: center;
+  line-height: 1.1;
+}
+```
+
+| Variable    | Type      | Description                                                               |
+| ----------- | --------- | ------------------------------------------------------------------------- |
+| `$implicit` | `Date`    | The date of the cell                                                      |
+| `day`       | `string`  | The day of the month, as drawn without a template                         |
+| `selected`  | `boolean` | The selected day; in `kui-calendar-range`, the start and end of the range |
+| `disabled`  | `boolean` | The day cannot be picked (`minDate`, `maxDate`, `disabledDates`)          |
+| `today`     | `boolean` | The current day                                                           |
+| `outside`   | `boolean` | The day belongs to the previous or the next month                         |
+
+The template replaces the number only: the button around it keeps its states, colours, keyboard and
+accessible name. Wrap the content in one element, because the cell lays its children out in a row. The
+cell keeps its size, about 37px in a calendar of the default width, so widen the calendar with
+`--kui-calendar-width` when the content needs more room. Do not put links, buttons or other interactive
+elements inside, since the cell is already a button.
+
+A screen reader reads the full date as the name of the button and then the content of the template as its
+description. Hide the number with `aria-hidden="true"`, as above, so that it is not read twice, and write
+marks as text: a coloured dot alone says nothing.
 
 ### Footer
 
@@ -4123,6 +4331,58 @@ export class CalendarDayClassExample {
 }
 ```
 
+### calendar-day-template-example
+
+#### calendar-day-template-example.html
+
+```html
+<kui-calendar [(value)]="selectedDate" [(viewDate)]="viewDate">
+  <ng-template kuiCalendarDay let-date let-day="day" let-outside="outside">
+    <span class="booking-day">
+      <span aria-hidden="true">{{ day }}</span>
+      @if (!outside) {
+        <small>{{ priceOf(date) }}</small>
+      }
+    </span>
+  </ng-template>
+</kui-calendar>
+```
+
+#### calendar-day-template-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import { KuiCalendar, KuiCalendarDay } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-calendar-day-template-example',
+  imports: [KuiCalendar, KuiCalendarDay],
+  templateUrl: './calendar-day-template-example.html',
+  styleUrl: './calendar-day-template-example.scss',
+})
+export class CalendarDayTemplateExample {
+  protected readonly selectedDate = signal<Date | null>(new Date(2026, 6, 14));
+  protected readonly viewDate = signal(new Date(2026, 6, 1));
+
+  protected priceOf(date: Date): string {
+    const weekend = date.getDay() === 0 || date.getDay() === 6;
+
+    return weekend ? '$120' : '$90';
+  }
+}
+```
+
+#### calendar-day-template-example.scss
+
+```scss
+.booking-day {
+  display: grid;
+  justify-items: center;
+  line-height: 1.1;
+}
+```
+
 ### calendar-locale-example
 
 #### calendar-locale-example.html
@@ -4185,13 +4445,15 @@ export class CalendarLocaleExample {
 | flat | boolean | false | Removes the calendar frame for dropdown or popover panel composition. |
 | showWeekend | boolean | true | Mutes the weekend days of the locale (Saturday and Sunday in en-US) when enabled. |
 | showFooter | boolean | false | Shows the built-in value summary and Today shortcut. |
-| [(minDate)] / [(maxDate)] | Date \| undefined | undefined | Inclusive lower and upper bounds for selectable days. Models, so a paired input[kuiDatePicker] can wire them from its own bounds. |
+| [(minDate)] / [(maxDate)] | Date \| undefined | undefined | Inclusive lower and upper bounds for selectable days. Months and years with no day inside them are disabled in the month and year views. Models, so a paired input[kuiDatePicker] can wire them from its own bounds. |
 | disabledDates | readonly Date[] \| ((date: Date) => boolean) \| undefined | undefined | Individual disabled dates or a predicate evaluated for each rendered date. |
 | dayClass | KuiCalendarDayClass \| undefined | undefined | KuiCalendarDayClass, a function (date: Date) => string \| null \| undefined that returns extra CSS classes for a day button. |
 | firstDayOfWeek | number \| undefined | undefined | First day of the week, from 0 (Sunday) to 6 (Saturday). Falls back to defaults.calendar.firstDayOfWeek, then the week start of the locale. |
 | locale | string \| undefined | KUI_LOCALE | BCP 47 locale override for month names, weekday names, the heading, week start and weekend. firstDayOfWeek overrides the week start. It wins over the locale of the nearest KuiI18n level. |
 | showPrevNav / showNextNav | boolean | true | Hide one header navigation control for linked multi-calendar layouts. |
 | [kuiCalendarHeader] / [kuiCalendarFooter] | projected content | - | Replace the default header or footer with consumer-owned content. |
+| ng-template[kuiCalendarDay] | KuiCalendarDay | - | Draws the content of every day cell in place of the number. The button keeps its states, keyboard and accessible name, and the content becomes its description. No interactive elements inside. |
+| KuiCalendarDayContext | interface | - | Context of the day template: $implicit (Date), day (string), selected, disabled, today and outside (boolean). |
 | provideKuiLocale(locale) | Provider[] | - | Sets the locale of a subtree (a tag, a Signal or a function). Use provideKikitaUi({ locale }) for the whole application. |
 | --kui-calendar-width | CSS custom property | 296px | Overrides the fixed calendar width while keeping the day grid predictable. |
 | KuiCalendarOptions / KuiCalendarViewOptions | interfaces | - | Shape of defaults.calendar (size, flat, firstDayOfWeek, showWeekend, showFooter, showPrevNav, showNextNav, previousIcon, nextIcon), shared with kui-calendar-range. |
@@ -4202,7 +4464,9 @@ export class CalendarLocaleExample {
 
 - The day grid is a complete ARIA grid: `role="grid"` containing the weekday header `role="row"` (with `role="columnheader"` cells that carry the full weekday name as `abbr`) and a `role="rowgroup"` of six `role="row"` week rows, each holding seven `role="gridcell"` elements. Each gridcell wraps one day `<button>`.
 - `aria-selected` on the selected gridcell (not on the button), `aria-current="date"` on today, `aria-disabled` on disabled dates.
+- In the month and year views, a month or year with no day between `minDate` and `maxDate` has `aria-disabled` and does nothing when activated. It stays focusable, like a disabled day. `disabledDates` does not affect these views.
 - Roving tabindex: one day cell is in the tab order at a time (the focused date). On initial render, the selected date receives focus when it is in the displayed month; otherwise today is used when visible, then the first day of the displayed month. Arrow keys, `Home`/`End`, and `PageUp`/`PageDown` move DOM focus to the new roving cell without leaving the grid.
+- With `ng-template[kuiCalendarDay]`, `aria-describedby` of each day button points to the drawn content; the full date stays its name.
 - Month/year changes are announced through an `aria-live="polite"` region.
 
 ### Keyboard
@@ -4222,8 +4486,8 @@ Available at /components/calendar/playground.
 
 <!-- route: /components/calendar-range -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/calendar-range.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/calendar-range.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/calendar-range.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Calendar Range
 
@@ -4231,9 +4495,9 @@ Available at /components/calendar/playground.
 
 - Status: available
 - Route: /components/calendar-range
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiCalendarRange from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/calendar-range.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/calendar-range.md
 
 ## Install
 
@@ -4265,6 +4529,62 @@ interface KuiDateRange {
 <kui-calendar-range [minDate]="today" [(value)]="selectedRange" />
 <kui-calendar-range [disabledDates]="[holiday1, holiday2]" [(value)]="selectedRange" />
 <kui-calendar-range [disabledDates]="isWeekend" [(value)]="selectedRange" />
+```
+
+### Range Length
+
+`disabledDates` can limit the length of the range: read the bound value in the predicate and disable the
+days that are too far from the start. The grid updates after the first click, and the keyboard follows the
+same rule. For at most 30 nights:
+
+```ts
+protected readonly range = signal<KuiDateRange | null>(null);
+protected readonly tooFar = (date: Date): boolean => {
+  const range = this.range();
+  if (!range || range.end) return false;
+  const nights = Math.abs(Math.round((date.getTime() - range.start.getTime()) / 86_400_000));
+  return nights > 30;
+};
+```
+
+```html
+<kui-calendar-range [(value)]="range" [disabledDates]="tooFar" />
+```
+
+### Presets
+
+A preset is a button of your own that sets the value and the shown month:
+
+```ts
+protected readonly range = signal<KuiDateRange | null>(null);
+protected readonly month = signal(new Date(2026, 0, 1));
+
+protected pick(start: Date, end: Date): void {
+  this.range.set({ start, end });
+  this.month.set(new Date(start.getFullYear(), start.getMonth(), 1));
+}
+```
+
+```html
+<button kuiButton type="button" (click)="pick(weekStart, weekEnd)">This week</button>
+<kui-calendar-range [(value)]="range" [(viewDate)]="month" />
+```
+
+### Day Template
+
+`ng-template[kuiCalendarDay]` draws the content of the day cells, same as
+[Calendar > Day Template](./calendar.md#day-template). `selected` is `true` for the start and the end of
+the range.
+
+```html
+<kui-calendar-range [(value)]="selectedRange">
+  <ng-template kuiCalendarDay let-date let-day="day">
+    <span class="app-day">
+      <span aria-hidden="true">{{ day }}</span>
+      <small>{{ priceOf(date) }}</small>
+    </span>
+  </ng-template>
+</kui-calendar-range>
 ```
 
 ### Footer
@@ -4597,13 +4917,15 @@ export class CalendarRangeFooterExample {
 | showWeekend | boolean \| undefined | undefined | Mutes the weekend days of the locale. Falls back to defaults.calendarRange.showWeekend, then true. |
 | showFooter | boolean \| undefined | undefined | Shows the built-in footer with the current value and the Today shortcut. Falls back to defaults.calendarRange.showFooter, then false. |
 | showPrevNav / showNextNav | boolean \| undefined | undefined | Hide the previous or next header navigation control, for two linked calendars a month apart. Fall back to defaults.calendarRange, then true. |
-| minDate / maxDate | Date \| undefined | undefined | Inclusive lower and upper bounds. Dates outside them are disabled. |
+| minDate / maxDate | Date \| undefined | undefined | Inclusive lower and upper bounds. Dates outside them are disabled. Months and years with no day inside them are disabled in the month and year views. |
 | disabledDates | readonly Date[] \| ((date: Date) => boolean) \| undefined | undefined | Individual disabled dates or a predicate evaluated for each rendered date. |
 | dayClass | KuiCalendarDayClass \| undefined | undefined | Function (date: Date) => string \| null \| undefined that returns extra CSS classes for a day button, the same as for kui-calendar. |
 | firstDayOfWeek | number \| undefined | undefined | First day of the week, from 0 (Sunday) to 6 (Saturday). Falls back to defaults.calendarRange.firstDayOfWeek, then the week start of the locale. |
 | locale | string \| undefined | undefined | BCP 47 locale for month and weekday names, heading order, week start and weekend. firstDayOfWeek overrides the week start. It overrides the locale of the nearest KuiI18n level for this instance. |
 | messages | Partial<KuiCalendarMessages> \| undefined | undefined | Per-instance text overrides, the same group as the calendar. They win over scoped and root messages. |
 | [kuiCalendarHeader] / [kuiCalendarFooter] | projected content | - | Replace the default header or footer entirely; the built-in block (and the showFooter toggle) renders only when nothing is projected. |
+| ng-template[kuiCalendarDay] | KuiCalendarDay | - | Draws the content of every day cell in place of the number, the same as for kui-calendar. The button keeps its states, keyboard and accessible name. |
+| KuiCalendarDayContext | interface | - | Context of the day template: $implicit (Date), day (string), selected, disabled, today and outside (boolean). selected is true for the start and the end of the range. |
 | --kui-calendar-width | CSS custom property | 296px | Overrides the fixed calendar width, as for kui-calendar. |
 | KuiDateRange | interface | - | The value shape: { start: Date; end: Date \| null }. |
 | KuiCalendarOptions / KuiCalendarViewOptions | interfaces | - | Shape of defaults.calendarRange (size, flat, firstDayOfWeek, showWeekend, showFooter, showPrevNav, showNextNav, previousIcon, nextIcon), shared with kui-calendar. |
@@ -4612,6 +4934,7 @@ export class CalendarRangeFooterExample {
 
 - The day grid is a complete ARIA grid, structured as in `kui-calendar`: `role="grid"`, a weekday header row of `role="columnheader"` cells, and a `role="rowgroup"` of six week `role="row"`s holding seven `role="gridcell"`s, each wrapping one day `<button>`.
 - `aria-selected` on the gridcells of the range endpoints (and any single committed day), `aria-current="date"` on today, `aria-disabled` on disabled dates.
+- In the month and year views, a month or year with no day between `minDate` and `maxDate` has `aria-disabled` and does nothing when activated. It stays focusable, like a disabled day. `disabledDates` does not affect these views.
 - Roving tabindex: one day cell is in the tab order at a time (the focused date); arrow keys, `Home`/`End`, `PageUp`/`PageDown` move focus without leaving the grid.
 - Month/year changes are announced through an `aria-live="polite"` region.
 
@@ -4632,8 +4955,8 @@ Available at /components/calendar-range/playground.
 
 <!-- route: /components/card -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/card.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/card.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/card.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Card
 
@@ -4641,9 +4964,9 @@ Available at /components/calendar-range/playground.
 
 - Status: available
 - Route: /components/card
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiCard from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/card.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/card.md
 
 ## Install
 
@@ -4881,8 +5204,8 @@ Available at /components/card/playground.
 
 <!-- route: /components/carousel -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/carousel.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/carousel.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/carousel.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Carousel
 
@@ -4890,9 +5213,9 @@ Available at /components/card/playground.
 
 - Status: available
 - Route: /components/carousel
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiCarousel from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/carousel.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/carousel.md
 
 ## Install
 
@@ -5236,8 +5559,8 @@ Available at /components/carousel/playground.
 
 <!-- route: /components/checkbox -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/checkbox.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/checkbox.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/checkbox.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Checkbox
 
@@ -5245,9 +5568,9 @@ Available at /components/carousel/playground.
 
 - Status: available
 - Route: /components/checkbox
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiCheckbox from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/checkbox.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/checkbox.md
 
 ## Install
 
@@ -5415,8 +5738,8 @@ Available at /components/checkbox/playground.
 
 <!-- route: /components/chip -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/chip.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/chip.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/chip.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Chip
 
@@ -5424,9 +5747,9 @@ Available at /components/checkbox/playground.
 
 - Status: available
 - Route: /components/chip
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiChip from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/chip.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/chip.md
 
 ## Install
 
@@ -5729,8 +6052,8 @@ Available at /components/chip/playground.
 
 <!-- route: /components/color-input -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/color-input.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/color-input.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/color-input.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Color Input
 
@@ -5738,9 +6061,9 @@ Available at /components/chip/playground.
 
 - Status: available
 - Route: /components/color-input
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiColorInput from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/color-input.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/color-input.md
 
 ## Install
 
@@ -5820,6 +6143,50 @@ export class BasicColorInputExample {}
 }
 ```
 
+### color-input-presets-example
+
+#### color-input-presets-example.html
+
+```html
+<div class="color-input-presets-example">
+  <kui-field label="Label color" hint="Open the picker to see the presets.">
+    <input kuiColorInput value="#d92d20" autocomplete="off" [presets]="palette" />
+  </kui-field>
+</div>
+```
+
+#### color-input-presets-example.ts
+
+```ts
+import { Component } from '@angular/core';
+
+import { KuiColorInput, type KuiColorPreset, KuiField } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-color-input-presets-example',
+  imports: [KuiColorInput, KuiField],
+  templateUrl: './color-input-presets-example.html',
+  styleUrl: './color-input-presets-example.scss',
+})
+export class ColorInputPresetsExample {
+  protected readonly palette: readonly KuiColorPreset[] = [
+    { value: '#d92d20', name: 'Urgent' },
+    { value: '#f79009', name: 'In review' },
+    { value: 'oklch(0.7 0.15 150)', name: 'Done' },
+  ];
+}
+```
+
+#### color-input-presets-example.scss
+
+```scss
+.color-input-presets-example {
+  display: grid;
+  max-width: 28rem;
+  min-width: 0;
+}
+```
+
 ## API
 
 | Name | Type | Default | Description |
@@ -5829,8 +6196,9 @@ export class BasicColorInputExample {}
 | invalid | boolean | false | Applies an error border and inherits invalid state from parent kui-field. |
 | id | string \| undefined | field id | Native input id override. |
 | swatchLabel | string \| undefined | colorInput.openPicker message | Accessible label for the swatch button. Undefined when omitted: the rendered text comes from the colorInput.openPicker message (Open color picker). |
+| presets | readonly (string \| KuiColorPreset)[] \| undefined | seeds of the default theme | Swatches at the end of the picker, as hex or oklch() text or as { value, name }. An empty list hides the row; an unsupported value is skipped. Falls back to defaults.colorInput.presets. |
 | messages | Partial<KuiColorInputMessages> \| undefined | undefined | Per-instance text overrides (openPicker, pickerLabel, and the other picker labels). They win over scoped and root messages. |
-| KuiColorInputOptions | interface | - | Shape of defaults.colorInput: size and chevronIcon (takes precedence over defaults.icons.pickerChevron). |
+| KuiColorInputOptions | interface | - | Shape of defaults.colorInput: size, presets and chevronIcon (takes precedence over defaults.icons.pickerChevron). |
 
 ## Accessibility
 
@@ -5840,6 +6208,7 @@ export class BasicColorInputExample {}
 - The chevron is a native button and rotates while the picker is open.
 - The 2D surface exposes slider semantics and supports arrow-key changes.
 - The hue control is a native range input.
+- A preset is a native button named by its `name` and hex value.
 - The swatch focus ring is visible and does not shift layout.
 - Invalid state is exposed through `aria-invalid`.
 - Place the input inside `kui-field` for label and description wiring.
@@ -5852,8 +6221,8 @@ Available at /components/color-input/playground.
 
 <!-- route: /components/combobox -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/combobox.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/combobox.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/combobox.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Combobox
 
@@ -5861,9 +6230,9 @@ Available at /components/color-input/playground.
 
 - Status: available
 - Route: /components/combobox
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiCombobox from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/combobox.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/combobox.md
 
 ## Install
 
@@ -6253,6 +6622,80 @@ export class FreeComboboxExample {
 }
 ```
 
+### grouped-combobox-example
+
+#### grouped-combobox-example.html
+
+```html
+<kui-field label="Assignee" hint="Type to filter people in every team">
+  <input
+    kuiCombobox
+    [(value)]="assignee"
+    [(query)]="query"
+    placeholder="Search people..."
+    (search)="query.set($event)"
+  />
+  <kui-dropdown>
+    @for (team of filteredTeams(); track team.name) {
+      <div kuiOptionGroup [label]="team.name">
+        @for (person of team.people; track person) {
+          <button kuiOption [value]="person">{{ person }}</button>
+        }
+      </div>
+    } @empty {
+      <div class="kui-combobox-empty">No people found</div>
+    }
+  </kui-dropdown>
+</kui-field>
+```
+
+#### grouped-combobox-example.ts
+
+```ts
+import { Component, computed, signal } from '@angular/core';
+
+import { KuiCombobox, KuiDropdown, KuiField, KuiOption, KuiOptionGroup } from '@kikita-labs/ui';
+
+interface Team {
+  readonly name: string;
+  readonly people: readonly string[];
+}
+
+const TEAMS: readonly Team[] = [
+  { name: 'Design', people: ['Amelia Novak', 'Harper Singh'] },
+  { name: 'Engineering', people: ['Daniel Kowalski', 'Ines Delacroix', 'Ravi Patel'] },
+];
+
+@Component({
+  selector: 'app-grouped-combobox-example',
+  imports: [KuiCombobox, KuiDropdown, KuiField, KuiOption, KuiOptionGroup],
+  templateUrl: './grouped-combobox-example.html',
+  styleUrl: './grouped-combobox-example.scss',
+})
+export class GroupedComboboxExample {
+  protected readonly assignee = signal<string | null>(null);
+  protected readonly query = signal('');
+
+  protected readonly filteredTeams = computed(() => {
+    const q = this.query().toLocaleLowerCase();
+
+    return TEAMS.map((team) => ({
+      ...team,
+      people: team.people.filter((person) => person.toLocaleLowerCase().includes(q)),
+    })).filter((team) => team.people.length > 0);
+  });
+}
+```
+
+#### grouped-combobox-example.scss
+
+```scss
+:host {
+  display: block;
+  max-inline-size: 320px;
+}
+```
+
 ## API
 
 | Name | Type | Default | Description |
@@ -6265,6 +6708,7 @@ export class FreeComboboxExample {
 | placeholder | string | '' | Native input placeholder shown when no value is selected. |
 | mode | 'filter' \| 'free' \| 'async' | 'filter' | filter clears the value while editing until a kuiOption is selected. free stores typed text as the value. async documents that filtering happens outside the directive. |
 | clearable | boolean \| undefined | true | Shows a clear affordance. Falls back to defaults.combobox, then defaults.field, then true. |
+| restoreOnBlur | boolean \| undefined | false | Puts the previous value and its label back when focus leaves after an edit that chose no option. Falls back to defaults.combobox, then false. mode="free" ignores it. |
 | loading | boolean | false | Shows a suffix loader. Loading row content inside kui-dropdown is projected by the consumer. |
 | disabled | boolean | false | Disables the native input. Set by [formField] or directly. |
 | readonly | boolean | false | Keeps the value readable but prevents editing and opening the dropdown. |
@@ -6275,9 +6719,10 @@ export class FreeComboboxExample {
 | touch | output: void | - | Emitted when the dropdown closes or focus leaves the control; marks the control touched for Signal Forms. |
 | id | string \| undefined | undefined | Explicit id override. Inside kui-field, the field id is used when omitted. |
 | kuiOption | directive | - | Marks a projected option inside kui-dropdown. Provides role="option", aria-selected, disabled state, and keyboard navigation. |
+| [kuiOptionGroup] | directive, label: string (required) | - | Groups the options inside it under a visible label, which is also the accessible name of the group. |
 | kuiComboboxHighlight | pipe: (label: string, query: string \| null \| undefined) => readonly { text: string; match: boolean }[] | - | Splits an option label into plain and matched segments for highlighting the current query. |
 | provideKuiDefaults({ combobox }) | (defaults: KuiComponentDefaults) => Provider | - | Registers combobox defaults, such as clearable, for a subtree. Use provideKikitaUi({ defaults }) for the whole application. |
-| KuiComboboxOptions | interface | - | Shape of the defaults.combobox key: clearable, chevronIcon and clearIcon. |
+| KuiComboboxOptions | interface | - | Shape of the defaults.combobox key: clearable, restoreOnBlur, chevronIcon and clearIcon. |
 | --kui-combobox-affordance-size | CSS custom property | - | Size of the suffix clear/chevron affordance controls. |
 | --kui-combobox-suffix-gap | CSS custom property | - | Gap between suffix affordances (clear button, chevron, loader). |
 | --kui-combobox-loader-size | CSS custom property | - | Diameter of the suffix loading spinner. |
@@ -6306,8 +6751,8 @@ Available at /components/combobox/playground.
 
 <!-- route: /components/command-palette -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/command-palette.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/command-palette.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/command-palette.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Command Palette
 
@@ -6315,9 +6760,9 @@ Available at /components/combobox/playground.
 
 - Status: available
 - Route: /components/command-palette
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiCommandPalette from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/command-palette.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/command-palette.md
 
 ## Install
 
@@ -6430,6 +6875,16 @@ export class BasicCommandPaletteExample {
       heading: 'Project',
       items: [
         {
+          id: 'create',
+          label: 'Create project',
+          glyph: {
+            node: [
+              ['path', { d: 'M5 12h14' }],
+              ['path', { d: 'M12 5v14' }],
+            ],
+          },
+        },
+        {
           id: 'rename',
           label: 'Rename project',
           description: 'Update the display name.',
@@ -6485,6 +6940,8 @@ export class BasicCommandPaletteExample {
 | selected | OutputEmitterRef<KuiCommandItem> | - | Emits the selected command item. |
 | messages | Partial<KuiCommandPaletteMessages> \| undefined | undefined | Per-instance text overrides (placeholder, label, empty, emptyDescription, clearSearch, key hints and the rest). They win over scoped and root messages. |
 | KuiCommandItem.id | string | - | Required stable key, unique across every group of one palette. Development builds report empty, whitespace-containing and duplicate ids. |
+| KuiCommandItem.icon | string \| undefined | - | Decorative icon as text or a symbol, such as an emoji. |
+| KuiCommandItem.glyph | KuiIconGlyph \| undefined | - | Decorative SVG icon as glyph data. It wins over icon. |
 
 ## Accessibility
 
@@ -6504,8 +6961,8 @@ Available at /components/command-palette/playground.
 
 <!-- route: /components/date-picker -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/date-picker.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/date-picker.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/date-picker.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Date Picker
 
@@ -6513,9 +6970,9 @@ Available at /components/command-palette/playground.
 
 - Status: available
 - Route: /components/date-picker
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiDatePicker from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/date-picker.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/date-picker.md
 
 ## Install
 
@@ -6721,8 +7178,8 @@ Available at /components/date-picker/playground.
 
 <!-- route: /components/dialog -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/dialog.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/dialog.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/dialog.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Dialog
 
@@ -6730,9 +7187,9 @@ Available at /components/date-picker/playground.
 
 - Status: available
 - Route: /components/dialog
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: kuiDialog from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/dialog.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/dialog.md
 
 ## Install
 
@@ -6909,6 +7366,78 @@ export class InviteTeammateDialog implements KuiDialogHost<
 }
 
 .basic-dialog-example__result {
+  margin: 0;
+  color: var(--kui-color-text-secondary);
+  font-size: var(--kui-text-sm-size, 13px);
+}
+```
+
+### dialog-async-confirm-example
+
+#### dialog-async-confirm-example.html
+
+```html
+<div class="dialog-async-confirm-example">
+  <button kuiButton type="button" appearance="danger" (click)="deleteProject()">
+    Delete project
+  </button>
+  @if (deleted()) {
+    <p class="dialog-async-confirm-example__result" role="status">Project deleted.</p>
+  }
+</div>
+```
+
+#### dialog-async-confirm-example.ts
+
+```ts
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { type Observable, timer } from 'rxjs';
+
+import { KuiButton, kuiConfirm } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-dialog-async-confirm-example',
+  imports: [KuiButton],
+  templateUrl: './dialog-async-confirm-example.html',
+  styleUrl: './dialog-async-confirm-example.scss',
+})
+export class DialogAsyncConfirmExample {
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly confirm = kuiConfirm();
+
+  protected readonly deleted = signal(false);
+
+  protected deleteProject(): void {
+    this.confirm({
+      title: 'Delete project?',
+      message: 'All its files are deleted too.',
+      appearance: 'danger',
+      confirmLabel: 'Delete',
+      onConfirm: () => this.sendDeleteRequest(),
+    })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((ok) => this.deleted.set(ok === true));
+  }
+
+  /** Stands in for an HTTP request that takes two seconds. */
+  private sendDeleteRequest(): Observable<unknown> {
+    return timer(2000);
+  }
+}
+```
+
+#### dialog-async-confirm-example.scss
+
+```scss
+.dialog-async-confirm-example {
+  display: grid;
+  gap: var(--kui-space-3, 12px);
+  justify-items: center;
+}
+
+.dialog-async-confirm-example__result {
   margin: 0;
   color: var(--kui-color-text-secondary);
   font-size: var(--kui-text-sm-size, 13px);
@@ -7100,6 +7629,7 @@ export class SizePreviewDialog implements KuiDialogHost<void, SizePreviewData> {
 | KuiConfirmConfig.appearance | KuiDialogAppearance | 'default' | Icon color and button tone. |
 | KuiConfirmConfig.confirmLabel | string \| undefined | dialog.confirm message | Confirm button label. Defaults to the dialog.confirm message (OK). |
 | KuiConfirmConfig.cancelLabel | string \| undefined | dialog.cancel message | Cancel button label. Defaults to the dialog.cancel message (Cancel). |
+| KuiConfirmConfig.onConfirm | () => void \| boolean \| Promise<unknown> \| Observable<unknown> | undefined | Work to finish before the dialog closes. The dialog waits for the promise, or for the observable to complete, and then closes with true. It stays open when the (last) value is false or the work fails. |
 | .kui-dialog-icon | CSS class | - | Add to an SVG placed before .kui-dialog-title inside .kui-dialog-header. Fixed 20x20px, colored via appearance. |
 | --kui-dialog-bg | CSS custom property | var(--kui-color-surface-elevated) | Panel background color. |
 | --kui-dialog-border | CSS custom property | var(--kui-color-border) | Panel border color. |
@@ -7128,8 +7658,8 @@ Available at /components/dialog/playground.
 
 <!-- route: /components/donut-chart -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/donut-chart.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/chart.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/chart.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Donut Chart
 
@@ -7137,9 +7667,9 @@ Available at /components/dialog/playground.
 
 - Status: available
 - Route: /components/donut-chart
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiDonutChart from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/chart.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/chart.md
 
 ## Install
 
@@ -7266,8 +7796,8 @@ export class DonutPatternsChartExample {
 
 ```html
 <div class="chart-example chart-example--stack">
-  <kui-donut-chart ariaLabel="Small plan mix" [slices]="slices" size="sm" [legend]="false" />
-  <kui-donut-chart ariaLabel="Large plan mix" [slices]="slices" size="lg" />
+  <kui-donut-chart ariaLabel="Small plan mix" [slices]="slices" [height]="160" [legend]="false" />
+  <kui-donut-chart ariaLabel="Large plan mix" [slices]="slices" [height]="320" />
 </div>
 ```
 
@@ -7397,8 +7927,8 @@ Available at /components/donut-chart/playground.
 
 <!-- route: /components/drawer -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/drawer.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/drawer.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/drawer.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Drawer
 
@@ -7406,9 +7936,9 @@ Available at /components/donut-chart/playground.
 
 - Status: available
 - Route: /components/drawer
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: kuiDrawer from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/drawer.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/drawer.md
 
 ## Install
 
@@ -7821,8 +8351,8 @@ Available at /components/drawer/playground.
 
 <!-- route: /components/dropdown -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/dropdown.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/dropdown.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/dropdown.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Dropdown
 
@@ -7830,9 +8360,9 @@ Available at /components/drawer/playground.
 
 - Status: available
 - Route: /components/dropdown
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiDropdown from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/dropdown.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/dropdown.md
 
 ## Install
 
@@ -7933,6 +8463,43 @@ export class FieldDropdownExample {
 }
 ```
 
+### grouped-dropdown-example
+
+#### grouped-dropdown-example.html
+
+```html
+<kui-field label="Technology">
+  <input kuiSelect [(value)]="technology" placeholder="Pick a technology" />
+  <kui-dropdown>
+    <div kuiOptionGroup label="Frontend">
+      <div kuiOption value="Angular">Angular</div>
+      <div kuiOption value="Svelte">Svelte</div>
+    </div>
+    <div kuiOptionGroup label="Backend">
+      <div kuiOption value="Go">Go</div>
+      <div kuiOption value="Node.js">Node.js</div>
+    </div>
+  </kui-dropdown>
+</kui-field>
+```
+
+#### grouped-dropdown-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import { KuiDropdown, KuiField, KuiOption, KuiOptionGroup, KuiSelect } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-grouped-dropdown-example',
+  imports: [KuiDropdown, KuiField, KuiOption, KuiOptionGroup, KuiSelect],
+  templateUrl: './grouped-dropdown-example.html',
+})
+export class GroupedDropdownExample {
+  protected readonly technology = signal<string | null>(null);
+}
+```
+
 ### panel-width-dropdown-example
 
 #### panel-width-dropdown-example.html
@@ -7952,6 +8519,11 @@ export class FieldDropdownExample {
   <button kuiButton type="button" [kuiDropdownFor]="explicitPanel">width="320px"</button>
   <kui-dropdown #explicitPanel width="320px">
     <div kuiOption value="c">Always exactly 320px wide</div>
+  </kui-dropdown>
+
+  <button kuiButton type="button" [kuiDropdownFor]="endPanel">panelAlign="end"</button>
+  <kui-dropdown #endPanel width="320px" panelAlign="end">
+    <div kuiOption value="d">Lines up with the end of the trigger</div>
   </kui-dropdown>
 </div>
 ```
@@ -8072,11 +8644,12 @@ export class ControlledOpenDropdownExample {
 | open | ModelSignal<boolean> | false | Controlled open state. Bind with [(open)] to keep parent state synchronized with Escape, outside-click, and off-screen-anchor dismissal. Imperative open(), close(), and toggle() remain available. |
 | panelRole | 'listbox' \| 'dialog' \| 'grid' \| null | 'listbox' | ARIA role rendered on the panel. Set to dialog (or null to omit the role) for non-listbox projected content, e.g. kui-calendar. |
 | panelWidth | 'anchor' \| 'content' \| 'auto' \| undefined | 'anchor' | Falls back to defaults.dropdown.panelWidth. anchor matches the trigger's width exactly (listboxes). content grows with the panel's own content but never below the trigger's width. auto ignores the trigger's width and sizes purely to content. |
+| panelAlign | 'start' \| 'end' \| undefined | 'start' | Edge of the anchor that the panel lines up with, in the text direction. Falls back to defaults.dropdown.panelAlign. A panel that does not fit on the screen at that edge uses the opposite one. |
 | width | string \| null | null | Explicit panel width (any CSS width, e.g. 320px). Overrides panelWidth entirely when set. |
 | isOpen | Signal<boolean> | - | Current open state. |
 | open() | method | - | Shows the panel and attaches scroll/outside-click/Escape listeners. |
 | close() | method | - | Starts the close animation and detaches listeners. |
-| toggle() | method | - | Opens when closed, closes when open. |
+| toggle() | method | - | Opens when closed or closing, closes when open. |
 | setAnchor(el, ignoreEl?, focusReturn?) | method | - | Sets the anchor imperatively. ignoreEl is an element whose clicks do not count as outside clicks. focusReturn returns the element that receives focus when the panel closes after a selection or Escape. Called by kui-field and [kuiDropdownFor]. |
 | getPanel() | method | - | Returns the rendered panel element, if attached. |
 | getPanelId() | method | - | Returns the stable panel id for ARIA wiring. |
@@ -8084,13 +8657,14 @@ export class ControlledOpenDropdownExample {
 | [kuiOption] value | T | - | Required. The value an option renders and emits; its type is the type of the bound value. Set via the `value` input on `KuiOption`, e.g. `<div kuiOption value="edit">`. |
 | [kuiOption] disabled | boolean | false | Disables click and keyboard selection for this option. |
 | kuiOptionSelect | output<T> | - | Emits the option value on selection, typed as the bound value. |
+| [kuiOptionGroup] label | string | - | Required. Visible label of a group of options, also its accessible name. The label cannot be selected or focused. |
 | --kui-dropdown-bg | CSS custom property | var(--kui-color-surface-elevated) | Panel background. |
 | --kui-dropdown-border | CSS custom property | var(--kui-color-border) | Panel border color. |
 | --kui-dropdown-radius | CSS custom property | var(--kui-radius-md) | Panel corner radius. |
 | --kui-dropdown-shadow | CSS custom property | var(--kui-shadow-lg) | Panel drop shadow. |
 | --kui-dropdown-viewport-margin | CSS custom property | var(--kui-space-6, 32px) | Margin subtracted from the viewport height when clamping the panel max-height. |
 | Known non-feature | - | - | Dropdown does not own selection or value state itself. Select, Combobox, Menu, or another host component provides that context; a bare kui-dropdown only positions the panel and manages open/close. |
-| KuiDropdownOptions | interface | - | Shape of defaults.dropdown: maxHeight, offset, closeOnSelect and panelWidth. |
+| KuiDropdownOptions | interface | - | Shape of defaults.dropdown: maxHeight, offset, closeOnSelect, panelWidth and panelAlign. |
 
 ## Accessibility
 
@@ -8098,6 +8672,7 @@ export class ControlledOpenDropdownExample {
 - Select-style hosts should expose `role="combobox"`, `aria-expanded`,
   `aria-controls`, and `aria-describedby` through their own directive.
 - Options use `role="option"` inside the dropdown `role="listbox"` panel.
+- A `kuiOptionGroup` is a `role="group"` named by its visible label.
 - Escape closes the panel. Enter/Space selects an option and, by default, closes
   it. Tab closes a listbox panel and moves on to the element next to the trigger.
 
@@ -8109,8 +8684,8 @@ Available at /components/dropdown/playground.
 
 <!-- route: /components/empty-state -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/empty-state.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/empty-state.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/empty-state.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Empty State
 
@@ -8118,9 +8693,9 @@ Available at /components/dropdown/playground.
 
 - Status: available
 - Route: /components/empty-state
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiEmptyState from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/empty-state.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/empty-state.md
 
 ## Install
 
@@ -8394,8 +8969,8 @@ Available at /components/empty-state/playground.
 
 <!-- route: /components/field -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/field.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/field.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/field.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Field
 
@@ -8403,9 +8978,9 @@ Available at /components/empty-state/playground.
 
 - Status: available
 - Route: /components/field
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiField from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/field.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/field.md
 
 ## Install
 
@@ -8630,7 +9205,7 @@ export class FieldInputGroupExample {}
 | [kuiFieldAffix] | directive | - | Prefix, suffix, icon or action chrome inside the field: button hosts get action styling, kui-icon an icon slot, anything else muted text (emphasis input for full color).  |
 | [kuiFieldAffixIcon] / button[kuiFieldAction] | directives | - | Deprecated, planned for removal in 3.0. Use kuiFieldAffix on a kui-icon or a button instead; it detects the look from its host. |
 | .kui-input-group / KuiInputGroup | class and directive | - | Hand-built input group chrome; the directive delegates clicks on non-interactive chrome to the first enabled control. |
-| KuiFieldOptions | interface | - | Shape of defaults.field: clearable, size and hideErrors. Controls inside the field take an explicit field size first, then their own defaults key, then defaults.field.size. |
+| KuiFieldOptions | interface | - | Shape of defaults.field: clearable, size, hideErrors and errorMessage, the text for a Signal Forms error without a message. Controls inside the field take an explicit field size first, then their own defaults key, then defaults.field.size. |
 
 ## Accessibility
 
@@ -8644,8 +9219,8 @@ Available at /components/field/playground.
 
 <!-- route: /components/file-upload -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/file-upload.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/file-upload.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/file-upload.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # File Upload
 
@@ -8653,9 +9228,9 @@ Available at /components/field/playground.
 
 - Status: available
 - Route: /components/file-upload
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiFileUpload from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/file-upload.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/file-upload.md
 
 ## Install
 
@@ -8756,6 +9331,104 @@ export class BasicFileUploadExample {
 }
 ```
 
+### file-upload-item-example
+
+#### file-upload-item-example.html
+
+```html
+<div class="file-upload-item-example">
+  <kui-file-upload variant="compact" [(files)]="files" (retry)="handleRetry($event)">
+    <ng-template kuiFileUploadItem let-file let-remove="remove" let-retry="retry">
+      <span>{{ file.name }}</span>
+      @if (file.status === 'error') {
+        <button
+          kuiButton
+          type="button"
+          size="sm"
+          shape="outline"
+          [attr.aria-label]="'Retry ' + file.name"
+          (click)="retry()"
+        >
+          Retry
+        </button>
+      } @else {
+        <input
+          kuiInput
+          class="caption"
+          size="sm"
+          placeholder="Caption"
+          [attr.aria-label]="'Caption of ' + file.name"
+        />
+      }
+      <button
+        kuiButton
+        type="button"
+        size="sm"
+        shape="ghost"
+        [attr.aria-label]="'Remove ' + file.name"
+        (click)="remove()"
+      >
+        Remove
+      </button>
+    </ng-template>
+  </kui-file-upload>
+</div>
+```
+
+#### file-upload-item-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import {
+  KuiButton,
+  KuiFileUpload,
+  KuiFileUploadItem,
+  KuiInput,
+  type KuiUploadFile,
+} from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-file-upload-item-example',
+  imports: [KuiButton, KuiFileUpload, KuiFileUploadItem, KuiInput],
+  templateUrl: './file-upload-item-example.html',
+  styleUrl: './file-upload-item-example.scss',
+})
+export class FileUploadItemExample {
+  protected readonly files = signal<readonly KuiUploadFile[]>([
+    this.entry('plan.pdf', 'success'),
+    this.entry('notes.txt', 'error'),
+  ]);
+
+  protected handleRetry(file: KuiUploadFile): void {
+    this.files.update((files) =>
+      files.map((entry) => (entry.id === file.id ? { ...entry, status: 'pending' } : entry)),
+    );
+  }
+
+  private entry(name: string, status: KuiUploadFile['status']): KuiUploadFile {
+    const file = new File(['Example'], name);
+
+    return { id: name, file, name, size: file.size, type: file.type, status };
+  }
+}
+```
+
+#### file-upload-item-example.scss
+
+```scss
+.file-upload-item-example {
+  display: grid;
+  min-width: 0;
+  max-width: 32rem;
+}
+
+.caption {
+  flex: 1;
+  min-inline-size: 0;
+}
+```
+
 ## API
 
 | Name | Type | Default | Description |
@@ -8775,6 +9448,7 @@ export class BasicFileUploadExample {
 | KuiUploadFile.status | 'pending' \| 'uploading' \| 'success' \| 'error' | - | Per-file state written by the component initially and then by the consumer. |
 | messages | Partial<KuiFileUploadMessages> \| undefined | undefined | Per-instance text overrides: prompt, buttons, statuses and errors. Sizes and percentages are formatted with the locale (2.5 MB, 340 kB). They win over scoped and root messages. |
 | KuiUploadFile.errorKind | 'type' \| 'size' | - | Set by the component when client-side validation rejects a file; the displayed text then follows the active messages. Omit it for errors you set yourself. |
+| ng-template[kuiFileUploadItem] | context: { $implicit: KuiUploadFile; previewUrl: string \| null; remove: () => void; retry: () => void } | - | Draws the content of every file row in place of the name, size, progress, error text and remove button. previewUrl is an object URL of an image file, which the component revokes. The row keeps its border, focus and keys. |
 | KuiFileUploadOptions | interface | - | Shape of defaults.fileUpload: size, variant, mode and removeIcon (takes precedence over defaults.icons.remove). |
 
 ## Accessibility
@@ -8802,6 +9476,10 @@ typography and an always-visible underline. It remains an action: it has
 `type="button"`, does not navigate or submit a surrounding form, and emits the
 same `retry` payload for the consumer-owned upload restart.
 
+With `kuiFileUploadItem` the content is yours: keep the file name in it, because the row has no other
+text, and give every control a name that contains the file. The list is a polite live region, so text
+that changes often inside a row, such as a percentage, is announced on each change; use `kui-progress` for it.
+
 ## Playground
 
 Available at /components/file-upload/playground.
@@ -8810,8 +9488,8 @@ Available at /components/file-upload/playground.
 
 <!-- route: /components/group -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/group.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/group.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/group.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Group
 
@@ -8819,9 +9497,9 @@ Available at /components/file-upload/playground.
 
 - Status: available
 - Route: /components/group
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiGroup from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/group.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/group.md
 
 ## Install
 
@@ -9078,8 +9756,8 @@ Available at /components/group/playground.
 
 <!-- route: /components/icon -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/icon.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/icon.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/icon.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Icon
 
@@ -9087,9 +9765,9 @@ Available at /components/group/playground.
 
 - Status: available
 - Route: /components/icon
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiIcon from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/icon.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/icon.md
 
 ## Install
 
@@ -9359,8 +10037,8 @@ Available at /components/icon/playground.
 
 <!-- route: /components/icon-button -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/icon-button.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/icon-button.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/icon-button.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Icon Button
 
@@ -9368,9 +10046,9 @@ Available at /components/icon/playground.
 
 - Status: available
 - Route: /components/icon-button
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiIconButton from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/icon-button.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/icon-button.md
 
 ## Install
 
@@ -9620,8 +10298,8 @@ Available at /components/icon-button/playground.
 
 <!-- route: /components/input -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/input.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/input.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/input.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Input
 
@@ -9629,9 +10307,9 @@ Available at /components/icon-button/playground.
 
 - Status: available
 - Route: /components/input
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiInput from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/input.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/input.md
 
 ## Install
 
@@ -9783,8 +10461,8 @@ Available at /components/input/playground.
 
 <!-- route: /components/line-chart -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/line-chart.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/chart.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/chart.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Line Chart
 
@@ -9792,9 +10470,9 @@ Available at /components/input/playground.
 
 - Status: available
 - Route: /components/line-chart
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiLineChart from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/chart.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/chart.md
 
 ## Install
 
@@ -9983,6 +10661,61 @@ export class LineGapsChartExample {
 }
 ```
 
+### line-fixed-axis-chart-example
+
+#### line-fixed-axis-chart-example.html
+
+```html
+<div class="chart-example">
+  <kui-line-chart
+    ariaLabel="Uptime by month"
+    [series]="series"
+    [categories]="categories"
+    [axes]="axes"
+    [valueFormat]="percent"
+    [height]="240"
+  />
+</div>
+```
+
+#### line-fixed-axis-chart-example.ts
+
+```ts
+import { Component } from '@angular/core';
+
+import {
+  type KuiChartAxesOptions,
+  type KuiChartCartesianSeries,
+  type KuiChartValueFormat,
+  KuiLineChart,
+} from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-line-fixed-axis-chart-example',
+  imports: [KuiLineChart],
+  templateUrl: './line-fixed-axis-chart-example.html',
+  styleUrl: './line-fixed-axis-chart-example.scss',
+})
+export class LineFixedAxisChartExample {
+  protected readonly series: readonly KuiChartCartesianSeries[] = [
+    { id: 'uptime', name: 'Uptime', data: [99.2, 99.6, 98.7, 99.4, 99.9, 99.8] },
+  ];
+  protected readonly categories = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+  protected readonly axes: KuiChartAxesOptions = { yMin: 98, yMax: 100, yStep: 0.5 };
+
+  protected readonly percent: KuiChartValueFormat = (value) => `${value}%`;
+}
+```
+
+#### line-fixed-axis-chart-example.scss
+
+```scss
+.chart-example {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+```
+
 ### line-external-legend-example
 
 #### line-external-legend-example.html
@@ -10134,8 +10867,8 @@ Available at /components/line-chart/playground.
 
 <!-- route: /components/link -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/link.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/link.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/link.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Link
 
@@ -10143,9 +10876,9 @@ Available at /components/line-chart/playground.
 
 - Status: available
 - Route: /components/link
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiLink from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/link.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/link.md
 
 ## Install
 
@@ -10475,8 +11208,8 @@ Available at /components/link/playground.
 
 <!-- route: /components/loader -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/loader.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/loader.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/loader.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Loader
 
@@ -10484,9 +11217,9 @@ Available at /components/link/playground.
 
 - Status: available
 - Route: /components/loader
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiLoader from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/loader.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/loader.md
 
 ## Install
 
@@ -10658,8 +11391,8 @@ Available at /components/loader/playground.
 
 <!-- route: /components/media-viewer -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/media-viewer.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/media-viewer.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/media-viewer.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Media Viewer
 
@@ -10667,9 +11400,9 @@ Available at /components/loader/playground.
 
 - Status: available
 - Route: /components/media-viewer
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: kuiMediaViewer from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/media-viewer.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/media-viewer.md
 
 ## Install
 
@@ -10754,6 +11487,39 @@ this.openViewer({
 `onIndexChange` fires once on open (with the clamped initial index) and again on every
 prev/next/thumbnail/keyboard navigation while the lightbox stays open.
 
+### Own actions
+
+`actions` puts your own buttons, such as Download or Share, into the toolbar before the zoom buttons.
+The context holds the photo on screen and its index, and follows the navigation.
+
+```html
+<ng-template #photoActions let-photo let-index="index">
+  <button
+    type="button"
+    kuiIconButton
+    shape="ghost"
+    size="md"
+    aria-label="Download photo"
+    (click)="download(photo)"
+  >
+    <kui-icon name="download" />
+  </button>
+</ng-template>
+```
+
+```ts
+private readonly openViewer = kuiMediaViewer();
+private readonly photoActions =
+  viewChild.required<TemplateRef<KuiMediaViewerActionsContext>>('photoActions');
+
+protected openPhotoAt(index: number): void {
+  this.openViewer({ items: this.photos, index, actions: this.photoActions() });
+}
+```
+
+`items` is fixed while the viewer is open. An action that removes the photo has to close the viewer
+with `close()` of the returned reference, and can open it again with the new list.
+
 ## Examples
 
 Rendered at /components/media-viewer:
@@ -10837,6 +11603,81 @@ export class BasicMediaViewerExample {
   inline-size: 96px;
   block-size: 64px;
   object-fit: cover;
+}
+```
+
+### media-viewer-actions-example
+
+#### media-viewer-actions-example.html
+
+```html
+<div class="media-viewer-example">
+  <button kuiButton type="button" (click)="open()">Open photos</button>
+
+  <ng-template #photoActions let-photo>
+    <a
+      kuiIconButton
+      shape="ghost"
+      size="md"
+      [href]="photo.src"
+      [download]="photo.id"
+      [attr.aria-label]="'Download photo: ' + photo.alt"
+    >
+      <kui-icon name="download" />
+    </a>
+  </ng-template>
+</div>
+```
+
+#### media-viewer-actions-example.ts
+
+```ts
+import { Component, type TemplateRef, viewChild } from '@angular/core';
+
+import {
+  KuiButton,
+  KuiIcon,
+  KuiIconButton,
+  kuiMediaViewer,
+  type KuiMediaViewerActionsContext,
+  type KuiMediaViewerItem,
+} from '@kikita-labs/ui';
+
+function photoSource(label: string, color: string): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><rect width="1200" height="800" fill="${color}"/><text x="600" y="420" font-size="96" text-anchor="middle" fill="white" font-family="sans-serif">${label}</text></svg>`;
+
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+@Component({
+  selector: 'app-media-viewer-actions-example',
+  imports: [KuiButton, KuiIcon, KuiIconButton],
+  templateUrl: './media-viewer-actions-example.html',
+  styleUrl: './media-viewer-actions-example.scss',
+})
+export class MediaViewerActionsExample {
+  private readonly photos: readonly KuiMediaViewerItem[] = [
+    { id: 'sunset', src: photoSource('Sunset', '#f59e0b'), alt: 'Sunset over the bay' },
+    { id: 'skyline', src: photoSource('Skyline', '#6366f1'), alt: 'City skyline at night' },
+  ];
+  private readonly photoActions =
+    viewChild.required<TemplateRef<KuiMediaViewerActionsContext>>('photoActions');
+  private readonly openViewer = kuiMediaViewer();
+
+  protected open(): void {
+    this.openViewer({ items: this.photos, actions: this.photoActions() });
+  }
+}
+```
+
+#### media-viewer-actions-example.scss
+
+```scss
+.media-viewer-example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kui-space-3, 12px);
+  align-items: center;
 }
 ```
 
@@ -11035,11 +11876,12 @@ export class MediaViewerSelectExample {
 | kuiMediaViewer() | () => (data: KuiMediaViewerData) => KuiDialogRef<void> | - | Returns the opener. Call it in an injection context (a constructor or field initializer), like kuiDialog(). The returned KuiDialogRef is an Observable that completes when the lightbox closes (Close button or Escape) and carries no value; its close() method closes the viewer from code. |
 | items | readonly KuiMediaViewerItem[] | - | Required. Photos to browse. An empty array shows the mediaViewer.empty message (No photos). A single item hides the counter, Prev, Next and the thumbnail strip, leaving zoom and Close. |
 | index | number \| undefined | 0 | Index to open on, clamped to the valid range. |
-| maxZoom | number \| undefined | 3 | Upper zoom bound. |
+| maxZoom | number \| undefined | 3 | Upper zoom bound, also for the double click and double tap zoom. |
 | zoomStep | number \| undefined | 0.5 | Zoom increment per Zoom in or Zoom out click and per wheel event. |
 | ariaLabel | string \| undefined | mediaViewer.label message | Base accessible name of the lightbox (Photo viewer). The position, photo N of total, is appended automatically. |
 | messages | Partial<KuiMediaViewerMessages> \| undefined | undefined | Text overrides for this viewer: name, zoom, close, previous, next, thumbnail, position, load error and empty texts. They win over scoped and root messages. |
-| onIndexChange | (index: number) => void | - | Called once on open with the clamped initial index and on every Prev, Next, thumbnail or keyboard navigation. |
+| actions | TemplateRef<KuiMediaViewerActionsContext> \| undefined | undefined | Own buttons in the toolbar, before the zoom buttons. Context: $implicit is the KuiMediaViewerItem on screen, index its position in items. Not drawn when items is empty. |
+| onIndexChange | (index: number) => void | - | Called once on open with the clamped initial index and on every navigation: Prev, Next, thumbnail, swipe or keyboard. |
 | KuiMediaViewerItem.id | string \| undefined | src | Stable identifier for tracking and thumbnail keys. Pass it only when two items can share a src. |
 | KuiMediaViewerItem.src | string | - | Image URL. The viewer never fetches or transforms it. |
 | KuiMediaViewerItem.alt | string | - | Alt text. Required; pass an empty string explicitly for a decorative photo. |
@@ -11058,8 +11900,14 @@ export class MediaViewerSelectExample {
   native `disabled` at their bounds instead of only a dimmed appearance; when the pressed button is
   disabled this way, the focus moves to the other one of the pair. Prev/Next are not rendered
   at all for a single photo, rather than shown permanently disabled.
+- Buttons from `actions` come first in the toolbar and in the Tab order. Opening the
+  viewer still puts the focus on Zoom in, never on one of them. Give each an accessible name; the
+  arrow, Home and End keys keep navigating the photos while one of them has the focus.
 - Every thumbnail is a real `<button>` with an `aria-label` ("Go to photo N of total") and
   `aria-current="true"` on the currently viewed one.
+
+The swipe and the double tap are only shortcuts: Previous, Next, the thumbnails, the arrow keys and the
+zoom buttons do the same with a single press (WCAG 2.5.1).
 
 | Key             | Action                                                             |
 | --------------- | ------------------------------------------------------------------ |
@@ -11077,8 +11925,8 @@ Available at /components/media-viewer/playground.
 
 <!-- route: /components/menu -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/menu.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/menu.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/menu.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Menu
 
@@ -11086,9 +11934,9 @@ Available at /components/media-viewer/playground.
 
 - Status: available
 - Route: /components/menu
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiMenu from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/menu.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/menu.md
 
 ## Install
 
@@ -11233,18 +12081,19 @@ export class MenuContentExample {}
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | ariaLabel | string \| undefined | undefined | Accessible name for the menu panel. Falls back to the menu.label message (Actions). |
-| placement | 'top' \| 'bottom' \| 'left' \| 'right' \| undefined | undefined | Preferred side of the trigger the menu opens on. Falls back to defaults.menu.placement, then bottom. Auto-flips to the opposite side to fit the viewport. |
-| menuAlign | 'start' \| 'end' \| undefined | undefined | Alignment along the trigger edge (defaults.menu.menuAlign, then start). For top/bottom placement, start is left-aligned and end is right-aligned. For left/right placement, start is top-aligned and end is bottom-aligned. |
+| placement | 'top' \| 'bottom' \| 'left' \| 'right' \| undefined | undefined | Preferred side of the trigger the menu opens on. Falls back to defaults.menu.placement, then bottom. A menu that does not fit flips to the opposite side; left and right go below the trigger, then above it, when neither side has room. |
+| menuAlign | 'start' \| 'end' \| undefined | undefined | Alignment along the trigger edge (defaults.menu.menuAlign, then start). For top/bottom placement, start is left-aligned and end is right-aligned. For left/right placement, start is top-aligned and end is bottom-aligned. A top or bottom menu that does not fit takes the opposite alignment; one that fits at no alignment moves sideways to stay on the screen. |
 | offset | number \| undefined | undefined | Pixel gap between the trigger and the menu panel. Falls back to defaults.menu.offset, then 4. A static numeric string is coerced. |
 | minWidth | string \| null \| undefined | undefined | Optional minimum inline size, applied to the visible panel as well as its overlay pane. Falls back to defaults.menu.minWidth, then none. |
+| [(open)] | boolean | false | Two-way open state. Writing true opens the menu at its [kuiMenuFor] trigger (the one used last, or the first one) and writing false closes it. Without a trigger call openFor(element). |
 | [kuiMenuFor] | KuiMenu \| undefined | - | Wires a native trigger to a menu instance and manages trigger ARIA state. |
 | kuiMenuHeader | - | - | Marks a non-interactive group heading inside the menu panel. Renders with role="presentation". |
 | kuiSeparator | - | - | Native hr[kuiSeparator] divider between menu item groups. See the Separator page for spacing and appearance inputs. |
 | kuiMenuItem.appearance | 'neutral' \| 'destructive' | 'neutral' | Visual treatment for an action item. Use destructive for dangerous actions. |
 | kuiMenuItem.disabled | boolean | false | Prevents activation, including (click) handlers of an anchor item, and applies disabled/aria-disabled semantics. Disabled items are skipped by keyboard navigation. |
-| isOpen | WritableSignal<boolean> | false | Whether the menu is currently open. Read it from a template reference. |
+| isOpen | ModelSignal<boolean> | false | Whether the menu is currently open. The same signal as open. Read it from a template reference. |
 | openFor(anchor, focus?) | (anchor: HTMLElement, focus?: 'first' \| 'last' \| 'none') => void | - | Opens the menu for a trigger element and chooses which item gets focus. |
-| toggleFor(anchor) | (anchor: HTMLElement) => void | - | Opens or closes the menu for a trigger element. |
+| toggleFor(anchor) | (anchor: HTMLElement) => void | - | Opens or closes the menu for a trigger element. Opens it again while its exit animation runs. |
 | close(restoreFocus?) | (restoreFocus?: boolean) => void | - | Closes the menu, optionally returning focus to the trigger. |
 | KuiMenuOptions | interface | - | Shape of defaults.menu: placement, offset, menuAlign and minWidth. |
 
@@ -11259,6 +12108,7 @@ export class MenuContentExample {}
 - Inside the menu, `ArrowDown`, `ArrowUp`, `Home`, and `End` move focus.
 - Typing the first letters of an item moves focus to it.
 - `Escape` closes the menu and returns focus to the trigger.
+- Closing with `open` returns focus to the trigger unless the user already moved it out of the menu.
 - `Tab` closes the menu and moves on to the element next to the trigger.
 - When `prefers-reduced-motion: reduce` is active, closing completes without waiting for an exit
   animation.
@@ -11271,8 +12121,8 @@ Available at /components/menu/playground.
 
 <!-- route: /components/number-input -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/number-input.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/number-input.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/number-input.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Number Input
 
@@ -11280,9 +12130,9 @@ Available at /components/menu/playground.
 
 - Status: available
 - Route: /components/number-input
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiNumberInput from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/number-input.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/number-input.md
 
 ## Install
 
@@ -11560,8 +12410,8 @@ Available at /components/number-input/playground.
 
 <!-- route: /components/otp-input -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/otp-input.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/otp-input.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/otp-input.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # OTP Input
 
@@ -11569,9 +12419,9 @@ Available at /components/number-input/playground.
 
 - Status: available
 - Route: /components/otp-input
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiOtpInput from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/otp-input.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/otp-input.md
 
 ## Install
 
@@ -11806,8 +12656,8 @@ Available at /components/otp-input/playground.
 
 <!-- route: /components/pagination -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/pagination.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/pagination.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/pagination.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Pagination
 
@@ -11815,9 +12665,9 @@ Available at /components/otp-input/playground.
 
 - Status: available
 - Route: /components/pagination
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiPagination from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/pagination.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/pagination.md
 
 ## Install
 
@@ -11993,6 +12843,49 @@ export class PaginationWindowExample {
 }
 ```
 
+### pagination-links-example
+
+#### pagination-links-example.html
+
+```html
+<div class="pagination-example">
+  <kui-pagination
+    ariaLabel="Linked pages"
+    [totalPages]="12"
+    [(currentPage)]="page"
+    [pageHref]="pageHref"
+  />
+</div>
+```
+
+#### pagination-links-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import { KuiPagination } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-pagination-links-example',
+  imports: [KuiPagination],
+  templateUrl: './pagination-links-example.html',
+  styleUrl: './pagination-links-example.scss',
+})
+export class PaginationLinksExample {
+  protected readonly page = signal(3);
+  protected readonly pageHref = (page: number): string => `/components/pagination?page=${page}`;
+}
+```
+
+#### pagination-links-example.scss
+
+```scss
+.pagination-example {
+  display: grid;
+  justify-items: start;
+}
+```
+
 ### pagination-table-example
 
 #### pagination-table-example.html
@@ -12081,12 +12974,13 @@ table {
 | size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Control size on the Button scale. Falls back to the root defaults.size, then md. |
 | totalPages | number | - | Required total page count. Static numeric values are coerced; an invalid or non-positive value uses 1. |
 | [(currentPage)] | number | 1 | Current page, 1-based. A plain two-way model, not a form value, so pagination is never placed in kui-field. An out-of-range binding is clamped. |
+| pageHref | ((page: number) => string) \| undefined | undefined | Returns the URL of a page and makes First, Previous, the page numbers, Next and Last links. A plain click still only sets currentPage, so navigate in (currentPageChange). The rows-per-page picker stays a select. |
 | siblingCount | number \| undefined | undefined | Page numbers shown beside the current page before an ellipsis (defaults.pagination.siblingCount, then 1). |
 | boundaryCount | number \| undefined | undefined | Page numbers always shown at each edge (defaults.pagination.boundaryCount, then 1). |
 | [(pageSize)] | number | 25 | Rows per page, used by the full variant. Changing the picker sets pageSize and resets currentPage to 1 in the same update. |
 | pageSizeOptions | readonly number[] \| undefined | undefined | Choices of the rows-per-page picker, full variant only (defaults.pagination.pageSizeOptions, then [10, 25, 50, 100]). |
 | totalItems | number \| undefined | totalPages * pageSize | Total item count for the "Showing X-Y of Z" summary, full variant only. |
-| disabled | boolean | false | Disables every control with the native attribute, removing them from the tab order. |
+| disabled | boolean | false | Disables every control with the native attribute, removing them from the tab order. Links from pageHref lose their href instead. |
 | ariaLabel | string \| undefined | undefined | Accessible name of the nav landmark. Falls back to the pagination.label message (Pagination). |
 | messages | Partial<KuiPaginationMessages> \| undefined | undefined | Per-instance text overrides: button names, rowsPerPage, summary and page. They win over scoped and root messages. |
 | (currentPageChange) | number | - | Emitted whenever currentPage changes (model output). |
@@ -12103,6 +12997,8 @@ table {
   (`"Page N, current"`) -- state is not carried by `shape="solid"`/`appearance="primary"` color
   alone.
 - First/Prev/Next/Last are `button[kuiIconButton]` with a required `aria-label`, no visible text.
+- With `pageHref` the same controls are links with the same names. An unavailable one has no `href` and
+  keeps `role="link"` with `aria-disabled="true"`, out of the tab order.
 - The ellipsis is `<span aria-hidden="true">`, excluded from both the accessibility tree and the
   tab order -- it is never a button.
 - Range boundaries use the native `disabled` attribute on First/Prev (`currentPage === 1`) and
@@ -12119,7 +13015,7 @@ table {
 | Key               | Action                                                                                                           |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `Tab`/`Shift+Tab` | Moves between every non-disabled control in visual order (First → Prev → numbers → Next → Last → rows-per-page). |
-| `Enter`/`Space`   | Activates the focused page/step button.                                                                          |
+| `Enter`/`Space`   | Activates the focused page/step button. A link (`pageHref`) reacts to `Enter` only.                              |
 
 ## Playground
 
@@ -12129,8 +13025,8 @@ Available at /components/pagination/playground.
 
 <!-- route: /components/popover -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/popover.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/popover.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/popover.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Popover
 
@@ -12138,9 +13034,9 @@ Available at /components/pagination/playground.
 
 - Status: available
 - Route: /components/popover
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiPopover from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/popover.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/popover.md
 
 ## Install
 
@@ -12293,8 +13189,8 @@ export class HoverPopoverExample {}
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| placement | 'top' \| 'bottom' \| 'left' \| 'right' \| undefined | undefined | Preferred side of the anchor (defaults.popover.placement, then bottom). Auto-flips to the opposite side to fit the viewport. |
-| align | 'start' \| 'center' \| 'end' \| undefined | undefined | Alignment of the panel along the anchor edge (defaults.popover.align, then center). Preserved after a placement flip. |
+| placement | 'top' \| 'bottom' \| 'left' \| 'right' \| undefined | undefined | Preferred side of the anchor (defaults.popover.placement, then bottom). A panel that does not fit flips to the opposite side; left and right go below the trigger, then above it, when neither side has room. |
+| align | 'start' \| 'center' \| 'end' \| undefined | undefined | Alignment of the panel along the anchor edge (defaults.popover.align, then center). A top or bottom panel that does not fit takes another alignment; one that fits at no alignment moves sideways to stay on the screen. |
 | arrow | boolean \| undefined | undefined | Shows the arrow caret pointing to the anchor. Falls back to defaults.popover.arrow, then false. |
 | triggerType | 'click' \| 'hover' \| undefined | undefined | Falls back to defaults.popover.triggerType, then click. click toggles the panel on click and closes on outside click or ESC. hover opens on mouseenter and closes on mouseleave. |
 | ariaLabel | string \| undefined | undefined | Accessible name for the role="dialog" panel. Falls back to the popover.label message (Popover); prefer content-specific text. |
@@ -12313,6 +13209,7 @@ export class HoverPopoverExample {}
 | --kui-popover-padding-y | CSS custom property | var(--kui-space-4) | Panel vertical padding. |
 | --kui-popover-min-width | CSS custom property | 160px | Minimum panel width. |
 | --kui-popover-max-width | CSS custom property | 320px | Maximum panel width. |
+| --kui-popover-max-height | CSS custom property | - | Maximum panel height. Not set by default. The free space on the side of the trigger limits the panel too; a limited panel scrolls its content. |
 | --kui-popover-arrow-size | CSS custom property | 10px | Arrow caret size. |
 | --kui-z-popover | CSS custom property | 400 | Panel z-index in browsers without the Popover API. |
 | openFor(anchor) | (anchor: Element) => void | - | Opens the popover anchored to the given element. |
@@ -12334,8 +13231,8 @@ Available at /components/popover/playground.
 
 <!-- route: /components/progress -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/progress.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/progress.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/progress.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Progress
 
@@ -12343,9 +13240,9 @@ Available at /components/popover/playground.
 
 - Status: available
 - Route: /components/progress
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiProgress from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/progress.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/progress.md
 
 ## Install
 
@@ -12543,8 +13440,8 @@ Available at /components/progress/playground.
 
 <!-- route: /components/radio -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/radio.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/radio.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/radio.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Radio
 
@@ -12552,9 +13449,9 @@ Available at /components/progress/playground.
 
 - Status: available
 - Route: /components/radio
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiRadio from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/radio.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/radio.md
 
 ## Install
 
@@ -12567,7 +13464,7 @@ ng add @kikita-labs/ui
 
 ```html
 <kui-field label="Plan" hint="Choose a billing plan">
-  <div role="radiogroup">
+  <div kuiRadioGroup>
     <label>
       <input kuiRadio type="radio" name="plan" value="starter" />
       Starter
@@ -12581,8 +13478,7 @@ ng add @kikita-labs/ui
 ```
 
 Use a shared native `name` for mutually exclusive radio choices. Use `kui-field` for the
-field-level label, hint, error, and description wiring; keep native labels for each option. Only the
-first radio takes the id the field label points at.
+field-level label, hint, error, and description wiring; keep native labels for each option.
 
 ## Examples
 
@@ -12594,7 +13490,7 @@ Rendered at /components/radio:
 
 ```html
 <kui-field label="Plan" hint="Choose a billing plan">
-  <div role="radiogroup" class="radio-group" aria-label="Plan">
+  <div kuiRadioGroup class="radio-group">
     <label class="radio-option">
       <input
         kuiRadio
@@ -12626,11 +13522,11 @@ Rendered at /components/radio:
 ```ts
 import { Component, signal } from '@angular/core';
 
-import { KuiField, KuiRadio } from '@kikita-labs/ui';
+import { KuiField, KuiRadio, KuiRadioGroup } from '@kikita-labs/ui';
 
 @Component({
   selector: 'app-basic-radio-example',
-  imports: [KuiField, KuiRadio],
+  imports: [KuiField, KuiRadio, KuiRadioGroup],
   templateUrl: './basic-radio-example.html',
   styleUrl: './basic-radio-example.scss',
 })
@@ -12665,7 +13561,7 @@ export class BasicRadioExample {
 #### radio-disabled-example.html
 
 ```html
-<div role="radiogroup" class="radio-group" aria-label="Delivery speed">
+<div kuiRadioGroup class="radio-group" aria-label="Delivery speed">
   <label class="radio-option">
     <input kuiRadio type="radio" name="delivery" value="standard" checked />
     <span>Standard</span>
@@ -12686,11 +13582,11 @@ export class BasicRadioExample {
 ```ts
 import { Component } from '@angular/core';
 
-import { KuiRadio } from '@kikita-labs/ui';
+import { KuiRadio, KuiRadioGroup } from '@kikita-labs/ui';
 
 @Component({
   selector: 'app-radio-disabled-example',
-  imports: [KuiRadio],
+  imports: [KuiRadio, KuiRadioGroup],
   templateUrl: './radio-disabled-example.html',
   styleUrl: './radio-disabled-example.scss',
 })
@@ -12723,7 +13619,7 @@ export class RadioDisabledExample {}
 
 ```html
 <kui-field label="Payment method" error="Select a payment method to continue" required>
-  <div role="radiogroup" class="radio-group" aria-label="Payment method">
+  <div kuiRadioGroup class="radio-group">
     <label class="radio-option">
       <input kuiRadio type="radio" name="payment" value="card" />
       <span>Card</span>
@@ -12741,11 +13637,11 @@ export class RadioDisabledExample {}
 ```ts
 import { Component } from '@angular/core';
 
-import { KuiField, KuiRadio } from '@kikita-labs/ui';
+import { KuiField, KuiRadio, KuiRadioGroup } from '@kikita-labs/ui';
 
 @Component({
   selector: 'app-radio-invalid-example',
-  imports: [KuiField, KuiRadio],
+  imports: [KuiField, KuiRadio, KuiRadioGroup],
   templateUrl: './radio-invalid-example.html',
   styleUrl: './radio-invalid-example.scss',
 })
@@ -12838,6 +13734,7 @@ export class RadioSizeExample {}
 | size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Radio size. Without it: the size set on the parent kui-field, then defaults.radio.size, then the size the field resolves from its own defaults, then the global defaults.size, then md. |
 | invalid | boolean | false | Marks the radio invalid outside a kui-field error state. With [formField] the Field state wins. |
 | id | string \| undefined | undefined | Explicit id override. Inside kui-field only the first radio without its own id takes the id the field label points at. |
+| [kuiRadioGroup] | directive | - | Goes on the element around the radios and sets role="radiogroup". Inside kui-field the group takes the field label as its name, the hint and error as its description, and aria-required and aria-invalid. It has no inputs and no value. |
 | KuiRadioOptions | interface | - | Shape of defaults.radio: size. |
 
 ## Accessibility
@@ -12852,8 +13749,8 @@ Available at /components/radio/playground.
 
 <!-- route: /components/scatter-chart -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/scatter-chart.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/chart.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/chart.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Scatter Chart
 
@@ -12861,9 +13758,9 @@ Available at /components/radio/playground.
 
 - Status: available
 - Route: /components/scatter-chart
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiScatterChart from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/chart.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/chart.md
 
 ## Install
 
@@ -13113,8 +14010,8 @@ Available at /components/scatter-chart/playground.
 
 <!-- route: /components/scrollbar -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/scrollbar.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/scrollbar.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/scrollbar.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Scrollbar
 
@@ -13122,9 +14019,9 @@ Available at /components/scatter-chart/playground.
 
 - Status: available
 - Route: /components/scrollbar
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: .kui-scroll from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/scrollbar.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/scrollbar.md
 
 ## Install
 
@@ -13234,8 +14131,8 @@ No playground for this component.
 
 <!-- route: /components/segmented -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/segmented.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/segmented.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/segmented.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Segmented
 
@@ -13243,9 +14140,9 @@ No playground for this component.
 
 - Status: available
 - Route: /components/segmented
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiSegmented from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/segmented.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/segmented.md
 
 ## Install
 
@@ -13372,8 +14269,8 @@ Available at /components/segmented/playground.
 
 <!-- route: /components/select -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/select.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/select.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/select.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Select
 
@@ -13381,9 +14278,9 @@ Available at /components/segmented/playground.
 
 - Status: available
 - Route: /components/select
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiSelect from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/select.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/select.md
 
 ## Install
 
@@ -13652,6 +14549,136 @@ export class CustomValueSelectExample {
 
 ```
 
+### single-value-select-example
+
+#### single-value-select-example.html
+
+```html
+<kui-field label="Owner">
+  <input
+    kuiSelect
+    [(value)]="owner"
+    [kuiLabelFn]="ownerName"
+    placeholder="Select an owner..."
+    clearable
+  />
+
+  <ng-template kuiSelectValue let-label="label">
+    <kui-avatar size="xs" [name]="label" />
+    <span>{{ label }}</span>
+  </ng-template>
+
+  <kui-dropdown>
+    @for (person of people; track person.id) {
+      <div kuiOption [value]="person">{{ person.name }}</div>
+    }
+  </kui-dropdown>
+</kui-field>
+```
+
+#### single-value-select-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import {
+  KuiAvatar,
+  KuiDropdown,
+  KuiField,
+  KuiOption,
+  KuiSelect,
+  KuiSelectValue,
+} from '@kikita-labs/ui';
+
+interface Person {
+  readonly id: number;
+  readonly name: string;
+}
+
+@Component({
+  selector: 'app-single-value-select-example',
+  imports: [KuiAvatar, KuiDropdown, KuiField, KuiOption, KuiSelect, KuiSelectValue],
+  templateUrl: './single-value-select-example.html',
+  styleUrl: './single-value-select-example.scss',
+})
+export class SingleValueSelectExample {
+  protected readonly people: readonly Person[] = [
+    { id: 1, name: 'Amelia Novak' },
+    { id: 2, name: 'Daniel Kowalski' },
+    { id: 3, name: 'Harper Singh' },
+  ];
+
+  protected readonly owner = signal<Person | null>(this.people[0] ?? null);
+
+  protected readonly ownerName = (person: Person): string => person.name;
+}
+```
+
+#### single-value-select-example.scss
+
+```scss
+:host {
+  display: block;
+  inline-size: min(100%, 360px);
+}
+```
+
+### grouped-select-example
+
+#### grouped-select-example.html
+
+```html
+<kui-field label="Skill">
+  <input kuiSelect [(value)]="skill" placeholder="Select a skill..." />
+  <kui-dropdown>
+    @for (group of skillGroups; track group.name) {
+      <div kuiOptionGroup [label]="group.name">
+        @for (item of group.items; track item) {
+          <div kuiOption [value]="item">{{ item }}</div>
+        }
+      </div>
+    }
+  </kui-dropdown>
+</kui-field>
+```
+
+#### grouped-select-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import { KuiDropdown, KuiField, KuiOption, KuiOptionGroup, KuiSelect } from '@kikita-labs/ui';
+
+interface SkillGroup {
+  readonly name: string;
+  readonly items: readonly string[];
+}
+
+@Component({
+  selector: 'app-grouped-select-example',
+  imports: [KuiDropdown, KuiField, KuiOption, KuiOptionGroup, KuiSelect],
+  templateUrl: './grouped-select-example.html',
+  styleUrl: './grouped-select-example.scss',
+})
+export class GroupedSelectExample {
+  protected readonly skill = signal<string | null>(null);
+
+  protected readonly skillGroups: readonly SkillGroup[] = [
+    { name: 'Frontend', items: ['Angular', 'CSS'] },
+    { name: 'Backend', items: ['Node', 'PostgreSQL'] },
+  ];
+}
+```
+
+#### grouped-select-example.scss
+
+```scss
+:host {
+  display: block;
+  inline-size: min(100%, 360px);
+}
+```
+
 ## API
 
 | Name | Type | Default | Description |
@@ -13673,19 +14700,22 @@ export class CustomValueSelectExample {
 | messages | Partial<KuiSelectMessages> \| undefined | undefined | Per-instance text overrides (openOptions, closeOptions, removeItem). They win over scoped and root messages. |
 | clearable | boolean \| undefined | undefined | Shows a clear button when a value is selected. Resolved as local input, defaults.select.clearable, defaults.field.clearable, then false. |
 | touch | output: void | - | Emitted when the dropdown closes or focus leaves the control; marks the control touched for Signal Forms. |
-| ng-template[kuiSelectValue] | context: { $implicit: T; label: string; remove: () => void } | - | Replaces the default chip for each visible selected item in multiple mode. Call remove from a native button to make the item removable. |
+| ng-template[kuiSelectValue] | context: { $implicit: T; label: string; remove: () => void } | - | Draws the selected value. In multiple mode it replaces the default chip of each visible item, and remove makes the item removable from a native button. In a single select it replaces the visible text and takes no clicks, so do not put controls into it. |
+| [kuiOptionGroup] | directive, label: string (required) | - | Groups the options inside it under a visible label, which is also the accessible name of the group. |
 | KuiSelectOptions | interface | - | Shape of defaults.select: clearable, multipleDisplay, maxVisibleChips, chevronIcon and clearIcon. |
 
 ## Accessibility
 
 - The input uses `role="combobox"`, `aria-haspopup="listbox"`, and `aria-expanded`.
 - The dropdown panel uses `role="listbox"`.
+- A `kuiOptionGroup` uses `role="group"` and is named by its visible label.
 - Each `kuiOption` uses `role="option"`, `aria-selected`, and `aria-disabled`.
 - The clear button is a native button with `aria-label="Clear"`.
 - Multiple selected values render as chips with a remove button inside the field. A disabled or
   read-only select has no remove buttons.
 - The listbox of a multiple select has `aria-multiselectable="true"`.
 - Custom selected value templates receive `item`, `label`, and `remove` context values.
+- The template of a single select is hidden from assistive technology; the input holds the text.
 - `maxVisibleChips` is count-based. It does not currently auto-measure field width.
 - Use `kui-field` for label, hint, error, `aria-describedby`, and `aria-invalid` wiring.
 
@@ -13697,8 +14727,8 @@ Available at /components/select/playground.
 
 <!-- route: /components/separator -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/separator.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/separator.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/separator.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Separator
 
@@ -13706,9 +14736,9 @@ Available at /components/select/playground.
 
 - Status: available
 - Route: /components/separator
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiSeparator from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/separator.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/separator.md
 
 ## Install
 
@@ -13928,8 +14958,8 @@ Available at /components/separator/playground.
 
 <!-- route: /components/skeleton -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/skeleton.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/skeleton.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/skeleton.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Skeleton
 
@@ -13937,9 +14967,9 @@ Available at /components/separator/playground.
 
 - Status: available
 - Route: /components/skeleton
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiSkeleton from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/skeleton.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/skeleton.md
 
 ## Install
 
@@ -14188,8 +15218,8 @@ Available at /components/skeleton/playground.
 
 <!-- route: /components/slider -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/slider.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/slider.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/slider.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Slider
 
@@ -14197,9 +15227,9 @@ Available at /components/skeleton/playground.
 
 - Status: available
 - Route: /components/slider
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiSlider from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/slider.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/slider.md
 
 ## Install
 
@@ -14469,8 +15499,8 @@ Available at /components/slider/playground.
 
 <!-- route: /components/splitter -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/splitter.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/splitter.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/splitter.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Splitter
 
@@ -14478,9 +15508,9 @@ Available at /components/slider/playground.
 
 - Status: available
 - Route: /components/splitter
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiSplitter from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/splitter.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/splitter.md
 
 ## Install
 
@@ -14750,8 +15780,8 @@ Available at /components/splitter/playground.
 
 <!-- route: /components/stepper -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/stepper.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/stepper.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/stepper.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Stepper
 
@@ -14759,9 +15789,9 @@ Available at /components/splitter/playground.
 
 - Status: available
 - Route: /components/stepper
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiStepper from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/stepper.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/stepper.md
 
 ## Install
 
@@ -14811,6 +15841,25 @@ Steps after an errored step automatically render as `disabled`.
 </kui-stepper>
 ```
 
+### Icons
+
+`ng-template[kuiStepIcon]` inside `kui-step` replaces the number in the circle:
+
+```html
+<kui-stepper [(currentIndex)]="step" aria-label="Checkout">
+  <kui-step label="Address">
+    <ng-template kuiStepIcon><kui-icon name="home" size="sm" /></ng-template>
+  </kui-step>
+  <kui-step label="Payment">
+    <ng-template kuiStepIcon><kui-icon name="card" size="sm" /></ng-template>
+  </kui-step>
+</kui-stepper>
+```
+
+The context has the 0-based index (`let-index`) and the state (`let-state="state"`) of the step. A `done`
+step keeps the check and an `error` step the cross, so the state is not shown by color alone. A compact
+stepper shows dots and ignores the template. The icon takes the color of the circle; its size is yours.
+
 ## Examples
 
 Rendered at /components/stepper:
@@ -14856,6 +15905,53 @@ export class BasicStepperExample {
 }
 ```
 
+### step-icon-stepper-example
+
+#### step-icon-stepper-example.html
+
+```html
+<div class="step-icon-stepper-example">
+  <kui-stepper [(currentIndex)]="currentIndex" aria-label="Checkout">
+    <kui-step label="Address">
+      <ng-template kuiStepIcon><kui-icon name="map-pin" size="sm" /></ng-template>
+    </kui-step>
+    <kui-step label="Payment">
+      <ng-template kuiStepIcon><kui-icon name="credit-card" size="sm" /></ng-template>
+    </kui-step>
+    <kui-step label="Delivery">
+      <ng-template kuiStepIcon><kui-icon name="package" size="sm" /></ng-template>
+    </kui-step>
+  </kui-stepper>
+</div>
+```
+
+#### step-icon-stepper-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import { KuiIcon, KuiStep, KuiStepIcon, KuiStepper } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-step-icon-stepper-example',
+  imports: [KuiIcon, KuiStep, KuiStepIcon, KuiStepper],
+  templateUrl: './step-icon-stepper-example.html',
+  styleUrl: './step-icon-stepper-example.scss',
+})
+export class StepIconStepperExample {
+  protected readonly currentIndex = signal(1);
+}
+```
+
+#### step-icon-stepper-example.scss
+
+```scss
+.step-icon-stepper-example {
+  display: grid;
+  min-width: 0;
+}
+```
+
 ## API
 
 | Name | Type | Default | Description |
@@ -14870,6 +15966,7 @@ export class BasicStepperExample {
 | kui-step.description | string | '' | Optional secondary line below the label. |
 | kui-step.hasError | boolean | false | Marks the step as errored and disables later steps. |
 | kui-step.disabled | boolean | false | Forces a step to render disabled. |
+| ng-template[kuiStepIcon] | KuiStepIconContext | - | Replaces the number in the circle of kui-step. Context: $implicit is the 0-based index, state the KuiStepState of the step. Not drawn for done and errored steps or in a compact stepper. Class: KuiStepIcon. |
 | --kui-stepper-connector-color | CSS custom property | - | Connector line colour. |
 | --kui-stepper-connector-color-done | CSS custom property | - | Connector line colour after a completed step. |
 | --kui-stepper-circle-size | CSS custom property | - | Step circle diameter. |
@@ -14885,6 +15982,7 @@ export class BasicStepperExample {
 - The current step has `aria-current="step"`.
 - Completed steps (and, when `linear` is `false`, upcoming steps) render their circle as a native `<button>` with an accessible name (`Back to step X` / `Go to step X`).
 - Disabled and non-interactive steps render a plain `<span>`, out of tab order.
+- An icon from `kuiStepIcon` is decoration: keep it without a name of its own, because the label already names the step. Do not put controls inside it.
 - Connector lines are decorative (`aria-hidden="true"`).
 - Pass `aria-label` on the host, for example `aria-label="Progress"`.
 
@@ -14896,8 +15994,8 @@ Available at /components/stepper/playground.
 
 <!-- route: /components/switch -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/switch.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/switch.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/switch.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Switch
 
@@ -14905,9 +16003,9 @@ Available at /components/stepper/playground.
 
 - Status: available
 - Route: /components/switch
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiSwitch from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/switch.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/switch.md
 
 ## Install
 
@@ -15059,8 +16157,8 @@ Available at /components/switch/playground.
 
 <!-- route: /components/table -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/table.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/table.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/table.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Table
 
@@ -15068,9 +16166,9 @@ Available at /components/switch/playground.
 
 - Status: available
 - Route: /components/table
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiTable from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/table.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/table.md
 
 ## Install
 
@@ -15272,12 +16370,111 @@ export class CombinedTableExample {
 }
 ```
 
+### empty-loading-table-example
+
+#### empty-loading-table-example.html
+
+```html
+<label class="empty-loading-table-example__switch">
+  <input kuiSwitch type="checkbox" [checked]="loading()" (change)="loading.set(!loading())" />
+  <span>Loading</span>
+</label>
+
+<table kuiTable [data]="users()" #table="kuiTable" [attr.aria-busy]="loading() ? 'true' : null">
+  <thead>
+    <tr kuiThGroup>
+      <th kuiTh>Name</th>
+      <th kuiTh>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    @if (loading()) {
+      @for (placeholder of [1, 2, 3]; track placeholder) {
+        <tr>
+          <td kuiCell><span kuiSkeleton></span></td>
+          <td kuiCell><span kuiSkeleton shape="badge"></span></td>
+        </tr>
+      }
+    } @else {
+      @for (user of table.sortedData(); track user.id) {
+        <tr kuiRow [value]="user">
+          <td kuiCell>{{ user.name }}</td>
+          <td kuiCell>{{ user.status }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td kuiCell colspan="2">
+            <kui-empty-state context="no-results" heading="No users found" />
+          </td>
+        </tr>
+      }
+    }
+  </tbody>
+</table>
+```
+
+#### empty-loading-table-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import {
+  KuiCell,
+  KuiEmptyState,
+  KuiRow,
+  KuiSkeleton,
+  KuiSwitch,
+  KuiTable,
+  KuiTh,
+  KuiThGroup,
+} from '@kikita-labs/ui';
+
+interface User {
+  readonly id: string;
+  readonly name: string;
+  readonly status: string;
+}
+
+@Component({
+  selector: 'app-empty-loading-table-example',
+  imports: [KuiCell, KuiEmptyState, KuiRow, KuiSkeleton, KuiSwitch, KuiTable, KuiTh, KuiThGroup],
+  templateUrl: './empty-loading-table-example.html',
+  styleUrl: './empty-loading-table-example.scss',
+})
+export class EmptyLoadingTableExample {
+  protected readonly users = signal<readonly User[]>([]);
+  protected readonly loading = signal(false);
+}
+```
+
+#### empty-loading-table-example.scss
+
+```scss
+:host {
+  display: block;
+  overflow-x: auto;
+}
+
+.empty-loading-table-example__switch {
+  display: inline-flex;
+  gap: var(--kui-space-2, 8px);
+  align-items: center;
+  margin-block-end: var(--kui-space-3, 12px);
+}
+```
+
 ### row-selection-table-example
 
 #### row-selection-table-example.html
 
 ```html
-<table kuiTable [data]="rows" #table="kuiTable" [(selected)]="selected">
+<table
+  kuiTable
+  [data]="rows"
+  #table="kuiTable"
+  [isRowSelectable]="canSelect"
+  [(selected)]="selected"
+>
   <thead>
     <tr kuiThGroup>
       <th kuiSelectTh ariaLabel="Select all team members"></th>
@@ -15341,6 +16538,7 @@ const TEAM_MEMBERS: TeamMember[] = [
 export class RowSelectionTableExample {
   protected readonly rows = TEAM_MEMBERS;
   protected readonly selected = signal<readonly TeamMember[]>([]);
+  protected readonly canSelect = (member: TeamMember): boolean => member.status !== 'Suspended';
 }
 ```
 
@@ -15475,6 +16673,7 @@ export class StickyHeaderTableExample {
 | --- | --- | --- | --- |
 | data | readonly T[] | [] | Source rows for sorting and selection. Selector: table[kuiTable]. |
 | rowKey | ((row: T) => unknown) \| undefined | undefined | Returns the identity of a row, for example (row) => row.id. With it a selected row stays selected when data is replaced by fresh copies; without it rows are compared by reference. Selector: table[kuiTable]. |
+| isRowSelectable | ((row: T) => boolean) \| undefined | undefined | Tells whether a row can be selected; every row can without it. The checkbox of any other row is disabled, and select-all leaves the row as it is. Selector: table[kuiTable]. |
 | [(selected)] | readonly T[] \| undefined | undefined | Selected rows. Bind it two-way to control the selection from outside, or bind [selected] to set the initial one. A bound value also shows the selection column. Selector: table[kuiTable]. |
 | sort | KuiSortState \| undefined | undefined | Active sort, { key, direction } or null. [sort] sets the initial sort and later changes, and the table still orders the rows. [(sort)] observes (sortChange), so the parent orders them. Selector: table[kuiTable]. |
 | messages | Partial<KuiTableMessages> \| undefined | undefined | Per-instance text overrides (row checkboxes and sort buttons). They win over scoped and root messages. Selector: table[kuiTable]. |
@@ -15484,8 +16683,9 @@ export class StickyHeaderTableExample {
 | sortState | Signal<KuiSortState> | - | Current sort state (null when no column is sorted). Selector: table[kuiTable]. |
 | sortedData | Signal<T[]> | - | Rows in the order to render: sorted by the table, or as given while (sortChange) is observed. Use it in the template instead of data. Selector: table[kuiTable]. |
 | isSelected(item) | (item: T) => boolean | - | Returns whether a given row value is currently selected. Selector: table[kuiTable]. |
-| toggle(item) / toggleAll() | methods | - | Change the selection from code. toggleAll() selects every row of data, or clears them when all are selected; rows that are not in data keep their state. Selector: table[kuiTable]. |
-| allSelected / someSelected | Signal<boolean> | - | Whether every row of data, or some but not all of them, are selected. Selector: table[kuiTable]. |
+| canSelect(item) | (item: T) => boolean | - | Returns whether isRowSelectable lets the row be selected. Selector: table[kuiTable]. |
+| toggle(item) / toggleAll() | methods | - | Change the selection from code. toggle() does nothing for a row that cannot be selected. toggleAll() selects every row of data that can be selected, or clears them when all are selected; other rows keep their state. Selector: table[kuiTable]. |
+| allSelected / someSelected | Signal<boolean> | - | Whether every row of data that can be selected, or some but not all of them, are selected. Selector: table[kuiTable]. |
 | #table="kuiTable" | exportAs | - | Template reference for reading sortedData(), sortState(), and selection state. |
 | sortKey | string \| undefined | - | Enables sort for this header cell; usually matches a row property name. Selector: th[kuiTh]. |
 | comparator | (a: T, b: T) => number | - | Orders two rows in ascending order, instead of the default comparison. T is inferred from it. Without it numbers and dates are ordered by value and everything else as text of the library locale; empty values come first. Selector: th[kuiTh]. |
@@ -15516,7 +16716,9 @@ export class StickyHeaderTableExample {
 - Keep real `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>`, and `<td>` markup.
 - Sortable headers keep `aria-sort` on `<th>` and expose the action through a
   native button.
-- Selection uses native checkboxes with accessible labels.
+- Selection uses native checkboxes with accessible labels. A row that `isRowSelectable` rejects keeps
+  its checkbox with the native `disabled` attribute. When no row can be selected, select-all is
+  disabled too. Say in the row why it cannot be selected when that is not obvious.
 - Add a native `<caption>` in product tables when the surrounding page does not
   already provide a clear table title.
 - Avoid putting complex interactive widgets inside cells unless their focus
@@ -15530,8 +16732,8 @@ Available at /components/table/playground.
 
 <!-- route: /components/tabs -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/tabs.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/tabs.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/tabs.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Tabs
 
@@ -15539,9 +16741,9 @@ Available at /components/table/playground.
 
 - Status: available
 - Route: /components/tabs
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiTabs from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/tabs.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/tabs.md
 
 ## Install
 
@@ -15840,8 +17042,8 @@ Available at /components/tabs/playground.
 
 <!-- route: /components/textarea -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/textarea.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/textarea.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/textarea.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Textarea
 
@@ -15849,9 +17051,9 @@ Available at /components/tabs/playground.
 
 - Status: available
 - Route: /components/textarea
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiTextarea from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/textarea.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/textarea.md
 
 ## Install
 
@@ -15907,6 +17109,48 @@ export class BasicTextareaExample {}
   display: grid;
   inline-size: min(100%, 360px);
   gap: var(--kui-space-4, 16px);
+}
+```
+
+### textarea-auto-height-example
+
+#### textarea-auto-height-example.html
+
+```html
+<kui-field label="Comment" hint="Type a few lines to see it grow">
+  <textarea kuiTextarea class="auto-height"></textarea>
+</kui-field>
+```
+
+#### textarea-auto-height-example.ts
+
+```ts
+import { Component } from '@angular/core';
+
+import { KuiField, KuiTextarea } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-textarea-auto-height-example',
+  imports: [KuiField, KuiTextarea],
+  templateUrl: './textarea-auto-height-example.html',
+  styleUrl: './textarea-auto-height-example.scss',
+})
+export class TextareaAutoHeightExample {}
+```
+
+#### textarea-auto-height-example.scss
+
+```scss
+:host {
+  display: block;
+  inline-size: min(100%, 360px);
+}
+
+.auto-height {
+  field-sizing: content;
+  min-block-size: 5rem;
+  max-block-size: 12rem;
+  resize: none;
 }
 ```
 
@@ -16031,8 +17275,8 @@ Available at /components/textarea/playground.
 
 <!-- route: /components/time-picker -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/time-picker.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/time-picker.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/time-picker.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Time Picker
 
@@ -16040,9 +17284,9 @@ Available at /components/textarea/playground.
 
 - Status: available
 - Route: /components/time-picker
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiTimePicker from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/time-picker.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/time-picker.md
 
 ## Install
 
@@ -16288,7 +17532,7 @@ export class TimePickerInlineExample {
 | format | '24h' \| '12h' \| undefined | undefined | Display and parse format. Resolves as format, then defaults.timePicker.format, then the hour cycle of the locale (12h in en-US, 24h in ru-RU). Pushed into the panel. |
 | hourStep / minuteStep / secondStep | number | 1 | Thins the hour, minute and second columns to every Nth value; typed values snap to the step. Static numeric values are coerced and invalid or non-positive values use 1. Fall back to defaults.timePicker. Pushed into the panel. |
 | showSeconds | boolean | false | Adds a seconds column and group. Falls back to defaults.timePicker.showSeconds. |
-| minTime / maxTime | Date \| undefined | undefined | Earliest and latest selectable time of day, inclusive; only hours, minutes and seconds are read. Cells that hold no available time are disabled: with minTime 09:30 hour 9 stays available, and picking it moves the minutes to the nearest available one. A typed out-of-range time is only marked aria-invalid. |
+| minTime / maxTime | Date \| undefined | undefined | Earliest and latest selectable time of day, inclusive; only hours, minutes and seconds are read. A minTime later than maxTime is a range over midnight. Cells that hold no available time are disabled: with minTime 09:30 hour 9 stays available, and picking it moves the minutes to the nearest available one. A typed out-of-range time is only marked aria-invalid. |
 | disabledHours | (() => readonly number[]) \| undefined | undefined | Returns the hours to disable. A typed value on one is marked aria-invalid, not rejected. |
 | disabledMinutes | ((hour: number) => readonly number[]) \| undefined | undefined | Returns the minutes to disable for a given hour. |
 | disabledSeconds | ((hour: number, minute: number) => readonly number[]) \| undefined | undefined | Returns the seconds to disable for a given hour and minute; used only with showSeconds. |
@@ -16345,8 +17589,8 @@ Available at /components/time-picker/playground.
 
 <!-- route: /components/toast -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/toast.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/toast.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/toast.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Toast
 
@@ -16354,9 +17598,9 @@ Available at /components/time-picker/playground.
 
 - Status: available
 - Route: /components/toast
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiToast from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/toast.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/toast.md
 
 ## Install
 
@@ -16594,18 +17838,73 @@ export class ToastPositionExample {
 }
 ```
 
+### toast-template-example
+
+#### toast-template-example.html
+
+```html
+<button kuiButton type="button" shape="outline" (click)="exportReport()">Export report</button>
+
+<ng-template #exported let-toast>
+  <strong>report.pdf</strong> is ready.
+  <a kuiLink routerLink="/components" (click)="toast.close()">Open files</a>
+</ng-template>
+```
+
+#### toast-template-example.ts
+
+```ts
+import { Component, type TemplateRef, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+import {
+  KuiButton,
+  type KuiIconGlyph,
+  KuiLink,
+  kuiToast,
+  type KuiToastTemplateContext,
+} from '@kikita-labs/ui';
+
+const FILE_ICON: KuiIconGlyph = {
+  node: [
+    ['path', { d: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z' }],
+    ['path', { d: 'M14 2v6h6' }],
+  ],
+};
+
+@Component({
+  selector: 'app-toast-template-example',
+  imports: [KuiButton, KuiLink, RouterLink],
+  templateUrl: './toast-template-example.html',
+})
+export class ToastTemplateExample {
+  private readonly toast = kuiToast();
+  private readonly exported = viewChild.required<TemplateRef<KuiToastTemplateContext>>('exported');
+
+  protected exportReport(): void {
+    this.toast.open({
+      title: 'Export finished',
+      template: this.exported(),
+      icon: FILE_ICON,
+    });
+  }
+}
+```
+
 ## API
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | title | string | - | Required headline text passed to open(). |
 | message | string \| undefined | - | Optional supporting text below the title. |
-| appearance | 'neutral' \| 'success' \| 'warning' \| 'danger' \| 'info' | 'neutral' | Visual intent. Controls the accent bar and icon color; neutral renders no icon. |
+| template | TemplateRef<KuiToastTemplateContext> \| undefined | - | Content shown in place of message. The title, icon, action and close button stay. |
+| appearance | 'neutral' \| 'success' \| 'warning' \| 'danger' \| 'info' | 'neutral' | Visual intent. Controls the accent bar and icon color; neutral renders no icon unless icon is set. |
 | actionLabel | string \| undefined | - | Label for the inline action button. Clicking it emits on KuiToastRef.action$ and closes the toast. |
 | duration | number | 5000 | Auto-dismiss delay in ms; Infinity keeps the toast open. Ignored when persistent is true. App-wide default overridable via defaults.toast. |
 | persistent | boolean \| Signal<boolean> | false | Keeps the toast open until it is closed explicitly. A signal can start or pause the auto-dismiss timer reactively. |
 | closable | boolean | true | Shows the close button. App-wide default overridable via defaults.toast. |
-| showIcon | boolean | true | Shows the appearance icon. App-wide default overridable via defaults.toast. |
+| icon | KuiIconGlyph \| undefined | - | Icon of this toast in place of the icon of its appearance; also shown for neutral. Hidden by showIcon: false. |
+| showIcon | boolean | true | Shows the icon. App-wide default overridable via defaults.toast. |
 | showProgress | boolean | false | Shows a progress bar tracking time until auto-dismiss. App-wide default overridable via defaults.toast. |
 | kuiToast() | () => KuiToast | - | Inject-function returning a reusable opener bound to the current injector scope. Call once per component; prefer over injecting KuiToast directly. |
 | KuiToast.open(config) | (config: KuiToastConfig) => KuiToastRef | - | Shows a toast notification and returns a ref for programmatic control. |
@@ -16615,6 +17914,7 @@ export class ToastPositionExample {
 | KuiToastRef.update(config) | (config: Partial<KuiToastConfig>) => void | - | Updates this toast in place and re-evaluates its auto-dismiss timer. |
 | KuiToastRef.closed$ | Observable<void> | - | Emits once after the close animation finishes, then completes. |
 | KuiToastRef.action$ | Observable<void> | - | Emits once when the action button is clicked, then completes, and the toast closes. A handler that calls update() right away keeps the toast open and action$ active. |
+| KuiToastTemplateContext | interface | - | Context of template: $implicit is the KuiToastRef of the toast, for example to close it from a link (let-toast). |
 | KuiToast.dismiss(id) | (id: number) => void | - | Dismisses one toast created by this service using its stable reference id. |
 | KuiToast.dismissAll() | () => void | - | Dismisses all active toasts created by this service. |
 | provideKuiDefaults({ toast }) | (defaults: KuiComponentDefaults) => Provider | - | App or route-level provider for toast defaults: position, duration, maxVisible, showProgress, closable, showIcon and closeIcon. |
@@ -16635,8 +17935,8 @@ Available at /components/toast/playground.
 
 <!-- route: /components/tooltip -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/tooltip.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/tooltip.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/tooltip.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Tooltip
 
@@ -16644,9 +17944,9 @@ Available at /components/toast/playground.
 
 - Status: available
 - Route: /components/tooltip
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiTooltip from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/tooltip.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/tooltip.md
 
 ## Install
 
@@ -16664,6 +17964,22 @@ ng add @kikita-labs/ui
 ```
 
 The tooltip text is passed as the directive binding value. Empty or whitespace-only strings are ignored, and no tooltip is rendered. `auto` is the default trigger: it uses hover/focus for mouse input and tap for touch input while keeping the tooltip surface and `role="tooltip"`.
+
+Pass a template instead of a string for line breaks, bold text or `<kbd>`:
+
+```html
+<button kuiButton [kuiTooltip]="shortcut">Search</button>
+
+<ng-template #shortcut>
+  <strong>Search everywhere</strong><br />
+  Press <kbd>Ctrl K</kbd>
+</ng-template>
+```
+
+The template keeps everything else: `role="tooltip"`, `aria-describedby`, the delay, the placement and
+the trigger modes. A screen reader reads it as one flat text, so it must make sense without its
+markup and must not contain links, buttons or fields. It is shown even when it renders nothing; bind
+an empty string to turn the tooltip off.
 
 For short, non-interactive information triggers, keep the tooltip surface and opt into adaptive tap behavior:
 
@@ -16745,11 +18061,39 @@ export class BasicTooltipExample {}
 }
 ```
 
+### template-tooltip-example
+
+#### template-tooltip-example.html
+
+```html
+<button kuiButton type="button" [kuiTooltip]="shortcut">Search</button>
+
+<ng-template #shortcut>
+  <strong>Search everywhere</strong><br />
+  Press <kbd>Ctrl K</kbd>
+</ng-template>
+```
+
+#### template-tooltip-example.ts
+
+```ts
+import { Component } from '@angular/core';
+
+import { KuiButton, KuiTooltip } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-template-tooltip-example',
+  imports: [KuiButton, KuiTooltip],
+  templateUrl: './template-tooltip-example.html',
+})
+export class TemplateTooltipExample {}
+```
+
 ## API
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| [kuiTooltip] | string | '' | Tooltip text content. Empty or whitespace-only text does not render a tooltip. |
+| [kuiTooltip] | string \| TemplateRef<void> | '' | Tooltip text, or a template with non-interactive content. Empty or whitespace-only text does not render a tooltip; a template always does. |
 | placement | 'top' \| 'bottom' \| 'left' \| 'right' \| undefined | undefined | Preferred placement relative to the trigger (defaults.tooltip.placement, then top). The tooltip moves to the opposite side when the preferred one does not fit into the viewport. |
 | offset | number \| undefined | undefined | Gap in px between the trigger and the tooltip. Falls back to defaults.tooltip.offset, then 6. A static numeric string is coerced. |
 | showDelay | number \| undefined | undefined | Time in ms the pointer rests on the trigger before the tooltip shows. Falls back to defaults.tooltip.showDelay, then 0. Keyboard focus and a tap show it at once. |
@@ -16766,7 +18110,7 @@ export class BasicTooltipExample {}
 ## Accessibility
 
 - Use a native interactive element, normally a `<button>`, for an information trigger.
-- Keep tooltip content short, supplemental, and non-interactive.
+- Keep tooltip content short, supplemental, and non-interactive, also in a template: focus cannot reach it, and the description of the trigger holds only its text.
 - The trigger receives `aria-describedby` only while the tooltip is rendered.
 - Tap-open tooltips remain available until the user taps again, moves focus outside, taps outside, or presses Escape.
 
@@ -16778,8 +18122,8 @@ Available at /components/tooltip/playground.
 
 <!-- route: /components/tree -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/components/tree.md -->
-<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/tree.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- source: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/tree.md -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Tree
 
@@ -16787,9 +18131,9 @@ Available at /components/tooltip/playground.
 
 - Status: available
 - Route: /components/tree
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiTree from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/tree.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/tree.md
 
 ## Install
 
@@ -16886,6 +18230,66 @@ export class BasicTreeExample {
 }
 ```
 
+### tree-node-content-example
+
+#### tree-node-content-example.html
+
+```html
+<div class="tree-node-content-example">
+  <kui-tree ariaLabel="Project files with sizes" [data]="files" [(value)]="selectedId">
+    <ng-template kuiTreeNodeContent let-node>
+      <span class="tree-node-content-example__name">{{ node.label }}</span>
+      <small>{{ sizeOf(node) }}</small>
+    </ng-template>
+  </kui-tree>
+</div>
+```
+
+#### tree-node-content-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import { KuiTree, type KuiTreeNode, KuiTreeNodeContent } from '@kikita-labs/ui';
+
+interface FileInfo {
+  readonly size: string;
+}
+
+const FILES: readonly KuiTreeNode<FileInfo>[] = [
+  { id: 'main-ts', label: 'main.ts', data: { size: '2 KB' } },
+  { id: 'styles-css', label: 'styles.css', data: { size: '14 KB' } },
+  { id: 'readme', label: 'README.md', data: { size: '6 KB' } },
+];
+
+@Component({
+  selector: 'app-tree-node-content-example',
+  imports: [KuiTree, KuiTreeNodeContent],
+  templateUrl: './tree-node-content-example.html',
+  styleUrl: './tree-node-content-example.scss',
+})
+export class TreeNodeContentExample {
+  protected readonly files = FILES;
+  protected readonly selectedId = signal<string | null>('main-ts');
+  protected readonly sizeOf = (node: KuiTreeNode): string => (node.data as FileInfo).size;
+}
+```
+
+#### tree-node-content-example.scss
+
+```scss
+.tree-node-content-example {
+  display: grid;
+  min-width: 0;
+  max-width: 24rem;
+}
+
+.tree-node-content-example__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+```
+
 ## API
 
 | Name | Type | Default | Description |
@@ -16902,9 +18306,11 @@ export class BasicTreeExample {
 | loadChildren | (node: KuiTreeNode) => Promise<readonly KuiTreeNode[]> | - | Lazy child loader called the first time a node marked lazy is expanded. The result is cached until resetChildren(). When the promise is rejected the node stays collapsed, and expanding it again retries. |
 | (loadError) | KuiTreeLoadError | - | Emits { node, error } when loadChildren is rejected. |
 | resetChildren(id?) | (id?: string) => void | - | Forgets the children loadChildren returned for a node and collapses it, so the next expand loads them again. Without an id every loaded node is reset. Call it on the component, for example through a template reference. |
-| KuiTreeNode.icon | 'folder' \| 'file' | - | Optional built-in glyph. Custom icon templates are not implemented. |
+| ng-template[kuiTreeNodeContent] | KuiTreeNodeContentContext | - | Draws the content of every row in place of the icon and label. Context: $implicit is the node, level its 1-based depth, expanded whether its children are shown. Class: KuiTreeNodeContent. |
+| KuiTreeNode.icon | 'folder' \| 'file' | - | Optional built-in glyph. Use kuiTreeNodeContent for other icons. |
 | KuiTreeNode.disabled | boolean | false | The node cannot be expanded, collapsed, selected or checked. It stays reachable by keyboard navigation. |
 | KuiTreeNode.lazy | boolean | false | Marks the children of the node as loaded on demand through loadChildren. |
+| KuiTreeNode.data | T | undefined | Your own payload of the node, for example for a kuiTreeNodeContent template. |
 | KuiTreeOptions | interface | - | Shape of defaults.tree: size, mode and disclosureIcon. |
 
 ## Accessibility
@@ -16916,6 +18322,10 @@ nested children. `aria-expanded` on nodes with children, `aria-selected`
 `aria-disabled="true"` on disabled nodes. Exactly one node is in the tab order
 (`tabindex="0"`, roving tabindex); the rest are `tabindex="-1"`.
 
+With `kuiTreeNodeContent` the text of the template names the node, so keep the label in it. Every control in
+the template is a tab stop of its own in every visible row. Prefer to show actions next to the tree for the
+selected node, and give each control a name that includes the node.
+
 ## Playground
 
 Available at /components/tree/playground.
@@ -16924,7 +18334,7 @@ Available at /components/tree/playground.
 
 <!-- route: /resources/ai-support -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/resources/ai-support.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # AI Support
 
@@ -16932,7 +18342,7 @@ Available at /components/tree/playground.
 
 - Status: available
 - Route: /resources/ai-support
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 
@@ -16981,7 +18391,7 @@ The MCP package is generated from this docs site's installed @kikita-labs/ui ver
 
 <!-- route: /resources/smoke -->
 <!-- markdown: https://kikita-labs.github.io/kikita-ui-docs/llms/resources/smoke.md -->
-<!-- package: @kikita-labs/ui@2.2.0 -->
+<!-- package: @kikita-labs/ui@2.3.0 -->
 
 # Package Smoke
 
@@ -16989,7 +18399,7 @@ The MCP package is generated from this docs site's installed @kikita-labs/ui ver
 
 - Status: available
 - Route: /resources/smoke
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 

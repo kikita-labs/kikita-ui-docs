@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/carousel
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiCarousel from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/carousel.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/carousel.md
 
 ## Install
 

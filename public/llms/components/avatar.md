@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/avatar
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiAvatar from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/avatar.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/avatar.md
 
 ## Install
 
@@ -23,8 +23,17 @@ ng add @kikita-labs/ui
 <kui-avatar />
 ```
 
-Image avatars render a native `<img>`. If the image fails to load, the component falls back to
-initials generated from `name`, then to the icon fallback when no initials are available.
+Image avatars render a native `<img>`. If the image fails to load, the component falls back to an
+[own icon](#own-icon) when there is one, then to initials generated from `name`, then to the icon
+fallback when no initials are available.
+
+In a long list, `imageLoading="lazy"` leaves the images outside the viewport for later. It is the native
+`loading` attribute; `loading` on the avatar itself is the skeleton state. `kui-avatar-group` takes the same
+input for all its images.
+
+```html
+<kui-avatar src="/users/nikita.png" name="Nikita Repin" imageLoading="lazy" />
+```
 
 ## Examples
 
@@ -108,6 +117,114 @@ export class AvatarGroupExample {
 
 ```scss
 .avatar-group-example {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+```
+
+### avatar-icon-example
+
+#### avatar-icon-example.html
+
+```html
+<div class="avatar-icon-example">
+  <kui-avatar name="Design team" shape="square">
+    <kui-icon kuiAvatarIcon name="users" />
+  </kui-avatar>
+  <kui-avatar name="Release bot" shape="square">
+    <kui-icon kuiAvatarIcon name="bot" />
+  </kui-avatar>
+</div>
+```
+
+#### avatar-icon-example.ts
+
+```ts
+import { Component } from '@angular/core';
+
+import { KuiAvatar, KuiAvatarIcon, KuiIcon } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-avatar-icon-example',
+  imports: [KuiAvatar, KuiAvatarIcon, KuiIcon],
+  templateUrl: './avatar-icon-example.html',
+  styleUrl: './avatar-icon-example.scss',
+})
+export class AvatarIconExample {}
+```
+
+#### avatar-icon-example.scss
+
+```scss
+.avatar-icon-example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kui-space-3, 12px);
+  align-items: center;
+  justify-content: center;
+}
+```
+
+### avatar-overflow-example
+
+#### avatar-overflow-example.html
+
+```html
+<div class="avatar-overflow-example">
+  <kui-avatar-group [avatars]="members" [max]="visible" label="Project participants">
+    <ng-template kuiAvatarOverflow let-count>
+      <button type="button" [kuiPopoverFor]="rest" [attr.aria-label]="'+' + count + ' more people'">
+        +{{ count }}
+      </button>
+    </ng-template>
+  </kui-avatar-group>
+
+  <kui-popover #rest ariaLabel="Other participants">
+    @for (member of members.slice(visible); track member.name) {
+      <div>{{ member.name }}</div>
+    }
+  </kui-popover>
+</div>
+```
+
+#### avatar-overflow-example.ts
+
+```ts
+import { Component } from '@angular/core';
+
+import {
+  KuiAvatarGroup,
+  type KuiAvatarItem,
+  KuiAvatarOverflow,
+  KuiPopover,
+  KuiPopoverFor,
+} from '@kikita-labs/ui';
+
+const MEMBERS: readonly KuiAvatarItem[] = [
+  { name: 'Nikita Repin' },
+  { name: 'Anya Murashova' },
+  { name: 'Timur Ognev' },
+  { name: 'Vera Saltykova' },
+  { name: 'Ilya Denisov' },
+];
+
+@Component({
+  selector: 'app-avatar-overflow-example',
+  imports: [KuiAvatarGroup, KuiAvatarOverflow, KuiPopover, KuiPopoverFor],
+  templateUrl: './avatar-overflow-example.html',
+  styleUrl: './avatar-overflow-example.scss',
+})
+export class AvatarOverflowExample {
+  protected readonly members = MEMBERS;
+  protected readonly visible = 3;
+}
+```
+
+#### avatar-overflow-example.scss
+
+```scss
+.avatar-overflow-example {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -255,7 +372,7 @@ export class BasicAvatarExample {}
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| src | string \| undefined | undefined | Image URL. Falls back to initials, then the icon fallback, on load error. |
+| src | string \| undefined | undefined | Image URL. Falls back to an own icon, then initials, then the person icon, on load error. |
 | name | string \| undefined | undefined | Used to derive initials, the palette hash, and the accessible label. |
 | initials | string \| undefined | auto | Explicit one or two character initials, overriding the value derived from name. |
 | alt | string \| undefined | name | Image alt text and accessible label override. |
@@ -264,11 +381,15 @@ export class BasicAvatarExample {}
 | status | 'online' \| 'away' \| 'busy' \| 'offline' \| undefined | undefined | Optional presence indicator. Appended to the accessible label; the dot itself is decorative. |
 | paletteIndex | number \| undefined | auto | Palette slot from 1 to 7 used for the fallback background and text color. A static numeric attribute is coerced and finite values clamp to 1-7. |
 | loading | boolean | false | Renders the avatar using the internal [kuiSkeleton] loading treatment and hides avatar content. |
+| imageLoading | 'eager' \| 'lazy' \| undefined | undefined | Native loading attribute of the image. Use lazy in long lists. Not the same as loading, which is the skeleton state. |
+| [kuiAvatarIcon] | directive | - | Marks an svg or a kui-icon inside kui-avatar that replaces the initials and the person icon. It gets the size and color of the built-in icon and is hidden from assistive technology. Class: KuiAvatarIcon. |
 | messages | Partial<KuiAvatarMessages> \| undefined | undefined | Per-instance text overrides (fallback name and status words). They win over scoped and root messages. |
-| kui-avatar-group avatars | readonly KuiAvatarItem[] | [] | Items rendered by the group. Each item accepts the same fields as kui-avatar. |
+| kui-avatar-group avatars | readonly KuiAvatarItem[] | [] | Items rendered by the group. See KuiAvatarItem for the fields. |
 | kui-avatar-group max | number | 4 | Maximum visible avatars before the group collapses the rest into a +N overflow avatar. Falls back to defaults.avatarGroup.max; a static numeric attribute is coerced, and an invalid or less-than-one value resolves to 1. |
 | kui-avatar-group size | KuiAvatarSize | 'md' | Size applied to every avatar in the group, including the overflow avatar. Falls back to defaults.avatarGroup.size, then the global defaults.size. |
 | kui-avatar-group shape | KuiAvatarShape | 'circle' | Shape applied to every avatar in the group, including the overflow avatar. Falls back to defaults.avatarGroup.shape. |
+| kui-avatar-group imageLoading | 'eager' \| 'lazy' \| undefined | undefined | Native loading attribute of every image in the group. |
+| ng-template[kuiAvatarOverflow] | KuiAvatarOverflowContext | - | Draws the content of the +N circle of kui-avatar-group. Context: $implicit is the number of hidden avatars, avatars is the hidden KuiAvatarItem list. Drawn only when avatars are hidden. Class: KuiAvatarOverflow. |
 | kui-avatar-group label | string \| undefined | 'Avatar group' | Accessible label for the group container. Undefined when omitted: the rendered text comes from the avatarGroup.label message. |
 | kui-avatar-group messages | Partial<KuiAvatarGroupMessages> \| undefined | undefined | Per-instance text overrides (label and overflow text). They win over scoped and root messages. |
 | .kui-avatar-action | CSS class | - | Applied to an external native button wrapping a kui-avatar to make it interactive. kui-avatar itself must not be made clickable. |
@@ -279,9 +400,11 @@ export class BasicAvatarExample {}
 ## Accessibility
 
 - Image avatars render a native `<img>` with `alt` derived from `alt`, then `name`.
-- Initials and icon fallback avatars expose `role="img"` and `aria-label`.
+- Initials, a projected icon and the icon fallback expose `role="img"` and `aria-label`.
 - Status is appended to the accessible label, for example `Nikita Repin, online`.
 - The status dot is decorative.
+- With `kuiAvatarOverflow` the circle has no role and no name of its own. Give the button a name that
+  starts with the text it shows, and keep `size` at `md` or larger so that the target is at least 24px.
 - Interactive avatars must use a native `<button>` wrapper with `aria-label`.
 
 ## Playground

@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/pagination
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiPagination from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/pagination.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/pagination.md
 
 ## Install
 
@@ -182,6 +182,49 @@ export class PaginationWindowExample {
 }
 ```
 
+### pagination-links-example
+
+#### pagination-links-example.html
+
+```html
+<div class="pagination-example">
+  <kui-pagination
+    ariaLabel="Linked pages"
+    [totalPages]="12"
+    [(currentPage)]="page"
+    [pageHref]="pageHref"
+  />
+</div>
+```
+
+#### pagination-links-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import { KuiPagination } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-pagination-links-example',
+  imports: [KuiPagination],
+  templateUrl: './pagination-links-example.html',
+  styleUrl: './pagination-links-example.scss',
+})
+export class PaginationLinksExample {
+  protected readonly page = signal(3);
+  protected readonly pageHref = (page: number): string => `/components/pagination?page=${page}`;
+}
+```
+
+#### pagination-links-example.scss
+
+```scss
+.pagination-example {
+  display: grid;
+  justify-items: start;
+}
+```
+
 ### pagination-table-example
 
 #### pagination-table-example.html
@@ -270,12 +313,13 @@ table {
 | size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Control size on the Button scale. Falls back to the root defaults.size, then md. |
 | totalPages | number | - | Required total page count. Static numeric values are coerced; an invalid or non-positive value uses 1. |
 | [(currentPage)] | number | 1 | Current page, 1-based. A plain two-way model, not a form value, so pagination is never placed in kui-field. An out-of-range binding is clamped. |
+| pageHref | ((page: number) => string) \| undefined | undefined | Returns the URL of a page and makes First, Previous, the page numbers, Next and Last links. A plain click still only sets currentPage, so navigate in (currentPageChange). The rows-per-page picker stays a select. |
 | siblingCount | number \| undefined | undefined | Page numbers shown beside the current page before an ellipsis (defaults.pagination.siblingCount, then 1). |
 | boundaryCount | number \| undefined | undefined | Page numbers always shown at each edge (defaults.pagination.boundaryCount, then 1). |
 | [(pageSize)] | number | 25 | Rows per page, used by the full variant. Changing the picker sets pageSize and resets currentPage to 1 in the same update. |
 | pageSizeOptions | readonly number[] \| undefined | undefined | Choices of the rows-per-page picker, full variant only (defaults.pagination.pageSizeOptions, then [10, 25, 50, 100]). |
 | totalItems | number \| undefined | totalPages * pageSize | Total item count for the "Showing X-Y of Z" summary, full variant only. |
-| disabled | boolean | false | Disables every control with the native attribute, removing them from the tab order. |
+| disabled | boolean | false | Disables every control with the native attribute, removing them from the tab order. Links from pageHref lose their href instead. |
 | ariaLabel | string \| undefined | undefined | Accessible name of the nav landmark. Falls back to the pagination.label message (Pagination). |
 | messages | Partial<KuiPaginationMessages> \| undefined | undefined | Per-instance text overrides: button names, rowsPerPage, summary and page. They win over scoped and root messages. |
 | (currentPageChange) | number | - | Emitted whenever currentPage changes (model output). |
@@ -292,6 +336,8 @@ table {
   (`"Page N, current"`) -- state is not carried by `shape="solid"`/`appearance="primary"` color
   alone.
 - First/Prev/Next/Last are `button[kuiIconButton]` with a required `aria-label`, no visible text.
+- With `pageHref` the same controls are links with the same names. An unavailable one has no `href` and
+  keeps `role="link"` with `aria-disabled="true"`, out of the tab order.
 - The ellipsis is `<span aria-hidden="true">`, excluded from both the accessibility tree and the
   tab order -- it is never a button.
 - Range boundaries use the native `disabled` attribute on First/Prev (`currentPage === 1`) and
@@ -308,7 +354,7 @@ table {
 | Key               | Action                                                                                                           |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `Tab`/`Shift+Tab` | Moves between every non-disabled control in visual order (First → Prev → numbers → Next → Last → rows-per-page). |
-| `Enter`/`Space`   | Activates the focused page/step button.                                                                          |
+| `Enter`/`Space`   | Activates the focused page/step button. A link (`pageHref`) reacts to `Enter` only.                              |
 
 ## Playground
 

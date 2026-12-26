@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/color-input
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiColorInput from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/color-input.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/color-input.md
 
 ## Install
 
@@ -86,6 +86,50 @@ export class BasicColorInputExample {}
 }
 ```
 
+### color-input-presets-example
+
+#### color-input-presets-example.html
+
+```html
+<div class="color-input-presets-example">
+  <kui-field label="Label color" hint="Open the picker to see the presets.">
+    <input kuiColorInput value="#d92d20" autocomplete="off" [presets]="palette" />
+  </kui-field>
+</div>
+```
+
+#### color-input-presets-example.ts
+
+```ts
+import { Component } from '@angular/core';
+
+import { KuiColorInput, type KuiColorPreset, KuiField } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-color-input-presets-example',
+  imports: [KuiColorInput, KuiField],
+  templateUrl: './color-input-presets-example.html',
+  styleUrl: './color-input-presets-example.scss',
+})
+export class ColorInputPresetsExample {
+  protected readonly palette: readonly KuiColorPreset[] = [
+    { value: '#d92d20', name: 'Urgent' },
+    { value: '#f79009', name: 'In review' },
+    { value: 'oklch(0.7 0.15 150)', name: 'Done' },
+  ];
+}
+```
+
+#### color-input-presets-example.scss
+
+```scss
+.color-input-presets-example {
+  display: grid;
+  max-width: 28rem;
+  min-width: 0;
+}
+```
+
 ## API
 
 | Name | Type | Default | Description |
@@ -95,8 +139,9 @@ export class BasicColorInputExample {}
 | invalid | boolean | false | Applies an error border and inherits invalid state from parent kui-field. |
 | id | string \| undefined | field id | Native input id override. |
 | swatchLabel | string \| undefined | colorInput.openPicker message | Accessible label for the swatch button. Undefined when omitted: the rendered text comes from the colorInput.openPicker message (Open color picker). |
+| presets | readonly (string \| KuiColorPreset)[] \| undefined | seeds of the default theme | Swatches at the end of the picker, as hex or oklch() text or as { value, name }. An empty list hides the row; an unsupported value is skipped. Falls back to defaults.colorInput.presets. |
 | messages | Partial<KuiColorInputMessages> \| undefined | undefined | Per-instance text overrides (openPicker, pickerLabel, and the other picker labels). They win over scoped and root messages. |
-| KuiColorInputOptions | interface | - | Shape of defaults.colorInput: size and chevronIcon (takes precedence over defaults.icons.pickerChevron). |
+| KuiColorInputOptions | interface | - | Shape of defaults.colorInput: size, presets and chevronIcon (takes precedence over defaults.icons.pickerChevron). |
 
 ## Accessibility
 
@@ -106,6 +151,7 @@ export class BasicColorInputExample {}
 - The chevron is a native button and rotates while the picker is open.
 - The 2D surface exposes slider semantics and supports arrow-key changes.
 - The hue control is a native range input.
+- A preset is a native button named by its `name` and hex value.
 - The swatch focus ring is visible and does not shift layout.
 - Invalid state is exposed through `aria-invalid`.
 - Place the input inside `kui-field` for label and description wiring.

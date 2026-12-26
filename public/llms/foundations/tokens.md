@@ -4,7 +4,7 @@
 
 - Status: available
 - Route: /foundations/tokens
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 

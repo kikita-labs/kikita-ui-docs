@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/radio
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiRadio from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/radio.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/radio.md
 
 ## Install
 
@@ -19,7 +19,7 @@ ng add @kikita-labs/ui
 
 ```html
 <kui-field label="Plan" hint="Choose a billing plan">
-  <div role="radiogroup">
+  <div kuiRadioGroup>
     <label>
       <input kuiRadio type="radio" name="plan" value="starter" />
       Starter
@@ -33,8 +33,7 @@ ng add @kikita-labs/ui
 ```
 
 Use a shared native `name` for mutually exclusive radio choices. Use `kui-field` for the
-field-level label, hint, error, and description wiring; keep native labels for each option. Only the
-first radio takes the id the field label points at.
+field-level label, hint, error, and description wiring; keep native labels for each option.
 
 ## Examples
 
@@ -46,7 +45,7 @@ Rendered at /components/radio:
 
 ```html
 <kui-field label="Plan" hint="Choose a billing plan">
-  <div role="radiogroup" class="radio-group" aria-label="Plan">
+  <div kuiRadioGroup class="radio-group">
     <label class="radio-option">
       <input
         kuiRadio
@@ -78,11 +77,11 @@ Rendered at /components/radio:
 ```ts
 import { Component, signal } from '@angular/core';
 
-import { KuiField, KuiRadio } from '@kikita-labs/ui';
+import { KuiField, KuiRadio, KuiRadioGroup } from '@kikita-labs/ui';
 
 @Component({
   selector: 'app-basic-radio-example',
-  imports: [KuiField, KuiRadio],
+  imports: [KuiField, KuiRadio, KuiRadioGroup],
   templateUrl: './basic-radio-example.html',
   styleUrl: './basic-radio-example.scss',
 })
@@ -117,7 +116,7 @@ export class BasicRadioExample {
 #### radio-disabled-example.html
 
 ```html
-<div role="radiogroup" class="radio-group" aria-label="Delivery speed">
+<div kuiRadioGroup class="radio-group" aria-label="Delivery speed">
   <label class="radio-option">
     <input kuiRadio type="radio" name="delivery" value="standard" checked />
     <span>Standard</span>
@@ -138,11 +137,11 @@ export class BasicRadioExample {
 ```ts
 import { Component } from '@angular/core';
 
-import { KuiRadio } from '@kikita-labs/ui';
+import { KuiRadio, KuiRadioGroup } from '@kikita-labs/ui';
 
 @Component({
   selector: 'app-radio-disabled-example',
-  imports: [KuiRadio],
+  imports: [KuiRadio, KuiRadioGroup],
   templateUrl: './radio-disabled-example.html',
   styleUrl: './radio-disabled-example.scss',
 })
@@ -175,7 +174,7 @@ export class RadioDisabledExample {}
 
 ```html
 <kui-field label="Payment method" error="Select a payment method to continue" required>
-  <div role="radiogroup" class="radio-group" aria-label="Payment method">
+  <div kuiRadioGroup class="radio-group">
     <label class="radio-option">
       <input kuiRadio type="radio" name="payment" value="card" />
       <span>Card</span>
@@ -193,11 +192,11 @@ export class RadioDisabledExample {}
 ```ts
 import { Component } from '@angular/core';
 
-import { KuiField, KuiRadio } from '@kikita-labs/ui';
+import { KuiField, KuiRadio, KuiRadioGroup } from '@kikita-labs/ui';
 
 @Component({
   selector: 'app-radio-invalid-example',
-  imports: [KuiField, KuiRadio],
+  imports: [KuiField, KuiRadio, KuiRadioGroup],
   templateUrl: './radio-invalid-example.html',
   styleUrl: './radio-invalid-example.scss',
 })
@@ -290,6 +289,7 @@ export class RadioSizeExample {}
 | size | 'xs' \| 'sm' \| 'md' \| 'lg' \| undefined | undefined | Radio size. Without it: the size set on the parent kui-field, then defaults.radio.size, then the size the field resolves from its own defaults, then the global defaults.size, then md. |
 | invalid | boolean | false | Marks the radio invalid outside a kui-field error state. With [formField] the Field state wins. |
 | id | string \| undefined | undefined | Explicit id override. Inside kui-field only the first radio without its own id takes the id the field label points at. |
+| [kuiRadioGroup] | directive | - | Goes on the element around the radios and sets role="radiogroup". Inside kui-field the group takes the field label as its name, the hint and error as its description, and aria-required and aria-invalid. It has no inputs and no value. |
 | KuiRadioOptions | interface | - | Shape of defaults.radio: size. |
 
 ## Accessibility

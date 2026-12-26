@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/menu
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiMenu from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/menu.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/menu.md
 
 ## Install
 
@@ -151,18 +151,19 @@ export class MenuContentExample {}
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | ariaLabel | string \| undefined | undefined | Accessible name for the menu panel. Falls back to the menu.label message (Actions). |
-| placement | 'top' \| 'bottom' \| 'left' \| 'right' \| undefined | undefined | Preferred side of the trigger the menu opens on. Falls back to defaults.menu.placement, then bottom. Auto-flips to the opposite side to fit the viewport. |
-| menuAlign | 'start' \| 'end' \| undefined | undefined | Alignment along the trigger edge (defaults.menu.menuAlign, then start). For top/bottom placement, start is left-aligned and end is right-aligned. For left/right placement, start is top-aligned and end is bottom-aligned. |
+| placement | 'top' \| 'bottom' \| 'left' \| 'right' \| undefined | undefined | Preferred side of the trigger the menu opens on. Falls back to defaults.menu.placement, then bottom. A menu that does not fit flips to the opposite side; left and right go below the trigger, then above it, when neither side has room. |
+| menuAlign | 'start' \| 'end' \| undefined | undefined | Alignment along the trigger edge (defaults.menu.menuAlign, then start). For top/bottom placement, start is left-aligned and end is right-aligned. For left/right placement, start is top-aligned and end is bottom-aligned. A top or bottom menu that does not fit takes the opposite alignment; one that fits at no alignment moves sideways to stay on the screen. |
 | offset | number \| undefined | undefined | Pixel gap between the trigger and the menu panel. Falls back to defaults.menu.offset, then 4. A static numeric string is coerced. |
 | minWidth | string \| null \| undefined | undefined | Optional minimum inline size, applied to the visible panel as well as its overlay pane. Falls back to defaults.menu.minWidth, then none. |
+| [(open)] | boolean | false | Two-way open state. Writing true opens the menu at its [kuiMenuFor] trigger (the one used last, or the first one) and writing false closes it. Without a trigger call openFor(element). |
 | [kuiMenuFor] | KuiMenu \| undefined | - | Wires a native trigger to a menu instance and manages trigger ARIA state. |
 | kuiMenuHeader | - | - | Marks a non-interactive group heading inside the menu panel. Renders with role="presentation". |
 | kuiSeparator | - | - | Native hr[kuiSeparator] divider between menu item groups. See the Separator page for spacing and appearance inputs. |
 | kuiMenuItem.appearance | 'neutral' \| 'destructive' | 'neutral' | Visual treatment for an action item. Use destructive for dangerous actions. |
 | kuiMenuItem.disabled | boolean | false | Prevents activation, including (click) handlers of an anchor item, and applies disabled/aria-disabled semantics. Disabled items are skipped by keyboard navigation. |
-| isOpen | WritableSignal<boolean> | false | Whether the menu is currently open. Read it from a template reference. |
+| isOpen | ModelSignal<boolean> | false | Whether the menu is currently open. The same signal as open. Read it from a template reference. |
 | openFor(anchor, focus?) | (anchor: HTMLElement, focus?: 'first' \| 'last' \| 'none') => void | - | Opens the menu for a trigger element and chooses which item gets focus. |
-| toggleFor(anchor) | (anchor: HTMLElement) => void | - | Opens or closes the menu for a trigger element. |
+| toggleFor(anchor) | (anchor: HTMLElement) => void | - | Opens or closes the menu for a trigger element. Opens it again while its exit animation runs. |
 | close(restoreFocus?) | (restoreFocus?: boolean) => void | - | Closes the menu, optionally returning focus to the trigger. |
 | KuiMenuOptions | interface | - | Shape of defaults.menu: placement, offset, menuAlign and minWidth. |
 
@@ -177,6 +178,7 @@ export class MenuContentExample {}
 - Inside the menu, `ArrowDown`, `ArrowUp`, `Home`, and `End` move focus.
 - Typing the first letters of an item moves focus to it.
 - `Escape` closes the menu and returns focus to the trigger.
+- Closing with `open` returns focus to the trigger unless the user already moved it out of the menu.
 - `Tab` closes the menu and moves on to the element next to the trigger.
 - When `prefers-reduced-motion: reduce` is active, closing completes without waiting for an exit
   animation.

@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/toast
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiToast from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/toast.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/toast.md
 
 ## Install
 
@@ -244,18 +244,73 @@ export class ToastPositionExample {
 }
 ```
 
+### toast-template-example
+
+#### toast-template-example.html
+
+```html
+<button kuiButton type="button" shape="outline" (click)="exportReport()">Export report</button>
+
+<ng-template #exported let-toast>
+  <strong>report.pdf</strong> is ready.
+  <a kuiLink routerLink="/components" (click)="toast.close()">Open files</a>
+</ng-template>
+```
+
+#### toast-template-example.ts
+
+```ts
+import { Component, type TemplateRef, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+import {
+  KuiButton,
+  type KuiIconGlyph,
+  KuiLink,
+  kuiToast,
+  type KuiToastTemplateContext,
+} from '@kikita-labs/ui';
+
+const FILE_ICON: KuiIconGlyph = {
+  node: [
+    ['path', { d: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z' }],
+    ['path', { d: 'M14 2v6h6' }],
+  ],
+};
+
+@Component({
+  selector: 'app-toast-template-example',
+  imports: [KuiButton, KuiLink, RouterLink],
+  templateUrl: './toast-template-example.html',
+})
+export class ToastTemplateExample {
+  private readonly toast = kuiToast();
+  private readonly exported = viewChild.required<TemplateRef<KuiToastTemplateContext>>('exported');
+
+  protected exportReport(): void {
+    this.toast.open({
+      title: 'Export finished',
+      template: this.exported(),
+      icon: FILE_ICON,
+    });
+  }
+}
+```
+
 ## API
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | title | string | - | Required headline text passed to open(). |
 | message | string \| undefined | - | Optional supporting text below the title. |
-| appearance | 'neutral' \| 'success' \| 'warning' \| 'danger' \| 'info' | 'neutral' | Visual intent. Controls the accent bar and icon color; neutral renders no icon. |
+| template | TemplateRef<KuiToastTemplateContext> \| undefined | - | Content shown in place of message. The title, icon, action and close button stay. |
+| appearance | 'neutral' \| 'success' \| 'warning' \| 'danger' \| 'info' | 'neutral' | Visual intent. Controls the accent bar and icon color; neutral renders no icon unless icon is set. |
 | actionLabel | string \| undefined | - | Label for the inline action button. Clicking it emits on KuiToastRef.action$ and closes the toast. |
 | duration | number | 5000 | Auto-dismiss delay in ms; Infinity keeps the toast open. Ignored when persistent is true. App-wide default overridable via defaults.toast. |
 | persistent | boolean \| Signal<boolean> | false | Keeps the toast open until it is closed explicitly. A signal can start or pause the auto-dismiss timer reactively. |
 | closable | boolean | true | Shows the close button. App-wide default overridable via defaults.toast. |
-| showIcon | boolean | true | Shows the appearance icon. App-wide default overridable via defaults.toast. |
+| icon | KuiIconGlyph \| undefined | - | Icon of this toast in place of the icon of its appearance; also shown for neutral. Hidden by showIcon: false. |
+| showIcon | boolean | true | Shows the icon. App-wide default overridable via defaults.toast. |
 | showProgress | boolean | false | Shows a progress bar tracking time until auto-dismiss. App-wide default overridable via defaults.toast. |
 | kuiToast() | () => KuiToast | - | Inject-function returning a reusable opener bound to the current injector scope. Call once per component; prefer over injecting KuiToast directly. |
 | KuiToast.open(config) | (config: KuiToastConfig) => KuiToastRef | - | Shows a toast notification and returns a ref for programmatic control. |
@@ -265,6 +320,7 @@ export class ToastPositionExample {
 | KuiToastRef.update(config) | (config: Partial<KuiToastConfig>) => void | - | Updates this toast in place and re-evaluates its auto-dismiss timer. |
 | KuiToastRef.closed$ | Observable<void> | - | Emits once after the close animation finishes, then completes. |
 | KuiToastRef.action$ | Observable<void> | - | Emits once when the action button is clicked, then completes, and the toast closes. A handler that calls update() right away keeps the toast open and action$ active. |
+| KuiToastTemplateContext | interface | - | Context of template: $implicit is the KuiToastRef of the toast, for example to close it from a link (let-toast). |
 | KuiToast.dismiss(id) | (id: number) => void | - | Dismisses one toast created by this service using its stable reference id. |
 | KuiToast.dismissAll() | () => void | - | Dismisses all active toasts created by this service. |
 | provideKuiDefaults({ toast }) | (defaults: KuiComponentDefaults) => Provider | - | App or route-level provider for toast defaults: position, duration, maxVisible, showProgress, closable, showIcon and closeIcon. |

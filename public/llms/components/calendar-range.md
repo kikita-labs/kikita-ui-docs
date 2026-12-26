@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/calendar-range
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiCalendarRange from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/calendar-range.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/calendar-range.md
 
 ## Install
 
@@ -38,6 +38,62 @@ interface KuiDateRange {
 <kui-calendar-range [minDate]="today" [(value)]="selectedRange" />
 <kui-calendar-range [disabledDates]="[holiday1, holiday2]" [(value)]="selectedRange" />
 <kui-calendar-range [disabledDates]="isWeekend" [(value)]="selectedRange" />
+```
+
+### Range Length
+
+`disabledDates` can limit the length of the range: read the bound value in the predicate and disable the
+days that are too far from the start. The grid updates after the first click, and the keyboard follows the
+same rule. For at most 30 nights:
+
+```ts
+protected readonly range = signal<KuiDateRange | null>(null);
+protected readonly tooFar = (date: Date): boolean => {
+  const range = this.range();
+  if (!range || range.end) return false;
+  const nights = Math.abs(Math.round((date.getTime() - range.start.getTime()) / 86_400_000));
+  return nights > 30;
+};
+```
+
+```html
+<kui-calendar-range [(value)]="range" [disabledDates]="tooFar" />
+```
+
+### Presets
+
+A preset is a button of your own that sets the value and the shown month:
+
+```ts
+protected readonly range = signal<KuiDateRange | null>(null);
+protected readonly month = signal(new Date(2026, 0, 1));
+
+protected pick(start: Date, end: Date): void {
+  this.range.set({ start, end });
+  this.month.set(new Date(start.getFullYear(), start.getMonth(), 1));
+}
+```
+
+```html
+<button kuiButton type="button" (click)="pick(weekStart, weekEnd)">This week</button>
+<kui-calendar-range [(value)]="range" [(viewDate)]="month" />
+```
+
+### Day Template
+
+`ng-template[kuiCalendarDay]` draws the content of the day cells, same as
+[Calendar > Day Template](./calendar.md#day-template). `selected` is `true` for the start and the end of
+the range.
+
+```html
+<kui-calendar-range [(value)]="selectedRange">
+  <ng-template kuiCalendarDay let-date let-day="day">
+    <span class="app-day">
+      <span aria-hidden="true">{{ day }}</span>
+      <small>{{ priceOf(date) }}</small>
+    </span>
+  </ng-template>
+</kui-calendar-range>
 ```
 
 ### Footer
@@ -370,13 +426,15 @@ export class CalendarRangeFooterExample {
 | showWeekend | boolean \| undefined | undefined | Mutes the weekend days of the locale. Falls back to defaults.calendarRange.showWeekend, then true. |
 | showFooter | boolean \| undefined | undefined | Shows the built-in footer with the current value and the Today shortcut. Falls back to defaults.calendarRange.showFooter, then false. |
 | showPrevNav / showNextNav | boolean \| undefined | undefined | Hide the previous or next header navigation control, for two linked calendars a month apart. Fall back to defaults.calendarRange, then true. |
-| minDate / maxDate | Date \| undefined | undefined | Inclusive lower and upper bounds. Dates outside them are disabled. |
+| minDate / maxDate | Date \| undefined | undefined | Inclusive lower and upper bounds. Dates outside them are disabled. Months and years with no day inside them are disabled in the month and year views. |
 | disabledDates | readonly Date[] \| ((date: Date) => boolean) \| undefined | undefined | Individual disabled dates or a predicate evaluated for each rendered date. |
 | dayClass | KuiCalendarDayClass \| undefined | undefined | Function (date: Date) => string \| null \| undefined that returns extra CSS classes for a day button, the same as for kui-calendar. |
 | firstDayOfWeek | number \| undefined | undefined | First day of the week, from 0 (Sunday) to 6 (Saturday). Falls back to defaults.calendarRange.firstDayOfWeek, then the week start of the locale. |
 | locale | string \| undefined | undefined | BCP 47 locale for month and weekday names, heading order, week start and weekend. firstDayOfWeek overrides the week start. It overrides the locale of the nearest KuiI18n level for this instance. |
 | messages | Partial<KuiCalendarMessages> \| undefined | undefined | Per-instance text overrides, the same group as the calendar. They win over scoped and root messages. |
 | [kuiCalendarHeader] / [kuiCalendarFooter] | projected content | - | Replace the default header or footer entirely; the built-in block (and the showFooter toggle) renders only when nothing is projected. |
+| ng-template[kuiCalendarDay] | KuiCalendarDay | - | Draws the content of every day cell in place of the number, the same as for kui-calendar. The button keeps its states, keyboard and accessible name. |
+| KuiCalendarDayContext | interface | - | Context of the day template: $implicit (Date), day (string), selected, disabled, today and outside (boolean). selected is true for the start and the end of the range. |
 | --kui-calendar-width | CSS custom property | 296px | Overrides the fixed calendar width, as for kui-calendar. |
 | KuiDateRange | interface | - | The value shape: { start: Date; end: Date \| null }. |
 | KuiCalendarOptions / KuiCalendarViewOptions | interfaces | - | Shape of defaults.calendarRange (size, flat, firstDayOfWeek, showWeekend, showFooter, showPrevNav, showNextNav, previousIcon, nextIcon), shared with kui-calendar. |
@@ -385,6 +443,7 @@ export class CalendarRangeFooterExample {
 
 - The day grid is a complete ARIA grid, structured as in `kui-calendar`: `role="grid"`, a weekday header row of `role="columnheader"` cells, and a `role="rowgroup"` of six week `role="row"`s holding seven `role="gridcell"`s, each wrapping one day `<button>`.
 - `aria-selected` on the gridcells of the range endpoints (and any single committed day), `aria-current="date"` on today, `aria-disabled` on disabled dates.
+- In the month and year views, a month or year with no day between `minDate` and `maxDate` has `aria-disabled` and does nothing when activated. It stays focusable, like a disabled day. `disabledDates` does not affect these views.
 - Roving tabindex: one day cell is in the tab order at a time (the focused date); arrow keys, `Home`/`End`, `PageUp`/`PageDown` move focus without leaving the grid.
 - Month/year changes are announced through an `aria-live="polite"` region.
 

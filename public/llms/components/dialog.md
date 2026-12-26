@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/dialog
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: kuiDialog from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/dialog.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/dialog.md
 
 ## Install
 
@@ -183,6 +183,78 @@ export class InviteTeammateDialog implements KuiDialogHost<
 }
 
 .basic-dialog-example__result {
+  margin: 0;
+  color: var(--kui-color-text-secondary);
+  font-size: var(--kui-text-sm-size, 13px);
+}
+```
+
+### dialog-async-confirm-example
+
+#### dialog-async-confirm-example.html
+
+```html
+<div class="dialog-async-confirm-example">
+  <button kuiButton type="button" appearance="danger" (click)="deleteProject()">
+    Delete project
+  </button>
+  @if (deleted()) {
+    <p class="dialog-async-confirm-example__result" role="status">Project deleted.</p>
+  }
+</div>
+```
+
+#### dialog-async-confirm-example.ts
+
+```ts
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { type Observable, timer } from 'rxjs';
+
+import { KuiButton, kuiConfirm } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-dialog-async-confirm-example',
+  imports: [KuiButton],
+  templateUrl: './dialog-async-confirm-example.html',
+  styleUrl: './dialog-async-confirm-example.scss',
+})
+export class DialogAsyncConfirmExample {
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly confirm = kuiConfirm();
+
+  protected readonly deleted = signal(false);
+
+  protected deleteProject(): void {
+    this.confirm({
+      title: 'Delete project?',
+      message: 'All its files are deleted too.',
+      appearance: 'danger',
+      confirmLabel: 'Delete',
+      onConfirm: () => this.sendDeleteRequest(),
+    })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((ok) => this.deleted.set(ok === true));
+  }
+
+  /** Stands in for an HTTP request that takes two seconds. */
+  private sendDeleteRequest(): Observable<unknown> {
+    return timer(2000);
+  }
+}
+```
+
+#### dialog-async-confirm-example.scss
+
+```scss
+.dialog-async-confirm-example {
+  display: grid;
+  gap: var(--kui-space-3, 12px);
+  justify-items: center;
+}
+
+.dialog-async-confirm-example__result {
   margin: 0;
   color: var(--kui-color-text-secondary);
   font-size: var(--kui-text-sm-size, 13px);
@@ -374,6 +446,7 @@ export class SizePreviewDialog implements KuiDialogHost<void, SizePreviewData> {
 | KuiConfirmConfig.appearance | KuiDialogAppearance | 'default' | Icon color and button tone. |
 | KuiConfirmConfig.confirmLabel | string \| undefined | dialog.confirm message | Confirm button label. Defaults to the dialog.confirm message (OK). |
 | KuiConfirmConfig.cancelLabel | string \| undefined | dialog.cancel message | Cancel button label. Defaults to the dialog.cancel message (Cancel). |
+| KuiConfirmConfig.onConfirm | () => void \| boolean \| Promise<unknown> \| Observable<unknown> | undefined | Work to finish before the dialog closes. The dialog waits for the promise, or for the observable to complete, and then closes with true. It stays open when the (last) value is false or the work fails. |
 | .kui-dialog-icon | CSS class | - | Add to an SVG placed before .kui-dialog-title inside .kui-dialog-header. Fixed 20x20px, colored via appearance. |
 | --kui-dialog-bg | CSS custom property | var(--kui-color-surface-elevated) | Panel background color. |
 | --kui-dialog-border | CSS custom property | var(--kui-color-border) | Panel border color. |

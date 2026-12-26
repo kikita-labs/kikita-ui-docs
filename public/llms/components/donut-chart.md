@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/donut-chart
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiDonutChart from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/chart.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/chart.md
 
 ## Install
 
@@ -133,8 +133,8 @@ export class DonutPatternsChartExample {
 
 ```html
 <div class="chart-example chart-example--stack">
-  <kui-donut-chart ariaLabel="Small plan mix" [slices]="slices" size="sm" [legend]="false" />
-  <kui-donut-chart ariaLabel="Large plan mix" [slices]="slices" size="lg" />
+  <kui-donut-chart ariaLabel="Small plan mix" [slices]="slices" [height]="160" [legend]="false" />
+  <kui-donut-chart ariaLabel="Large plan mix" [slices]="slices" [height]="320" />
 </div>
 ```
 

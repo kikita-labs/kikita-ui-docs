@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/card
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiCard from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/card.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/card.md
 
 ## Install
 

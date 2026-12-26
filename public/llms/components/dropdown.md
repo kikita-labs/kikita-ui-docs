@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/dropdown
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiDropdown from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/dropdown.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/dropdown.md
 
 ## Install
 
@@ -107,6 +107,43 @@ export class FieldDropdownExample {
 }
 ```
 
+### grouped-dropdown-example
+
+#### grouped-dropdown-example.html
+
+```html
+<kui-field label="Technology">
+  <input kuiSelect [(value)]="technology" placeholder="Pick a technology" />
+  <kui-dropdown>
+    <div kuiOptionGroup label="Frontend">
+      <div kuiOption value="Angular">Angular</div>
+      <div kuiOption value="Svelte">Svelte</div>
+    </div>
+    <div kuiOptionGroup label="Backend">
+      <div kuiOption value="Go">Go</div>
+      <div kuiOption value="Node.js">Node.js</div>
+    </div>
+  </kui-dropdown>
+</kui-field>
+```
+
+#### grouped-dropdown-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import { KuiDropdown, KuiField, KuiOption, KuiOptionGroup, KuiSelect } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-grouped-dropdown-example',
+  imports: [KuiDropdown, KuiField, KuiOption, KuiOptionGroup, KuiSelect],
+  templateUrl: './grouped-dropdown-example.html',
+})
+export class GroupedDropdownExample {
+  protected readonly technology = signal<string | null>(null);
+}
+```
+
 ### panel-width-dropdown-example
 
 #### panel-width-dropdown-example.html
@@ -126,6 +163,11 @@ export class FieldDropdownExample {
   <button kuiButton type="button" [kuiDropdownFor]="explicitPanel">width="320px"</button>
   <kui-dropdown #explicitPanel width="320px">
     <div kuiOption value="c">Always exactly 320px wide</div>
+  </kui-dropdown>
+
+  <button kuiButton type="button" [kuiDropdownFor]="endPanel">panelAlign="end"</button>
+  <kui-dropdown #endPanel width="320px" panelAlign="end">
+    <div kuiOption value="d">Lines up with the end of the trigger</div>
   </kui-dropdown>
 </div>
 ```
@@ -246,11 +288,12 @@ export class ControlledOpenDropdownExample {
 | open | ModelSignal<boolean> | false | Controlled open state. Bind with [(open)] to keep parent state synchronized with Escape, outside-click, and off-screen-anchor dismissal. Imperative open(), close(), and toggle() remain available. |
 | panelRole | 'listbox' \| 'dialog' \| 'grid' \| null | 'listbox' | ARIA role rendered on the panel. Set to dialog (or null to omit the role) for non-listbox projected content, e.g. kui-calendar. |
 | panelWidth | 'anchor' \| 'content' \| 'auto' \| undefined | 'anchor' | Falls back to defaults.dropdown.panelWidth. anchor matches the trigger's width exactly (listboxes). content grows with the panel's own content but never below the trigger's width. auto ignores the trigger's width and sizes purely to content. |
+| panelAlign | 'start' \| 'end' \| undefined | 'start' | Edge of the anchor that the panel lines up with, in the text direction. Falls back to defaults.dropdown.panelAlign. A panel that does not fit on the screen at that edge uses the opposite one. |
 | width | string \| null | null | Explicit panel width (any CSS width, e.g. 320px). Overrides panelWidth entirely when set. |
 | isOpen | Signal<boolean> | - | Current open state. |
 | open() | method | - | Shows the panel and attaches scroll/outside-click/Escape listeners. |
 | close() | method | - | Starts the close animation and detaches listeners. |
-| toggle() | method | - | Opens when closed, closes when open. |
+| toggle() | method | - | Opens when closed or closing, closes when open. |
 | setAnchor(el, ignoreEl?, focusReturn?) | method | - | Sets the anchor imperatively. ignoreEl is an element whose clicks do not count as outside clicks. focusReturn returns the element that receives focus when the panel closes after a selection or Escape. Called by kui-field and [kuiDropdownFor]. |
 | getPanel() | method | - | Returns the rendered panel element, if attached. |
 | getPanelId() | method | - | Returns the stable panel id for ARIA wiring. |
@@ -258,13 +301,14 @@ export class ControlledOpenDropdownExample {
 | [kuiOption] value | T | - | Required. The value an option renders and emits; its type is the type of the bound value. Set via the `value` input on `KuiOption`, e.g. `<div kuiOption value="edit">`. |
 | [kuiOption] disabled | boolean | false | Disables click and keyboard selection for this option. |
 | kuiOptionSelect | output<T> | - | Emits the option value on selection, typed as the bound value. |
+| [kuiOptionGroup] label | string | - | Required. Visible label of a group of options, also its accessible name. The label cannot be selected or focused. |
 | --kui-dropdown-bg | CSS custom property | var(--kui-color-surface-elevated) | Panel background. |
 | --kui-dropdown-border | CSS custom property | var(--kui-color-border) | Panel border color. |
 | --kui-dropdown-radius | CSS custom property | var(--kui-radius-md) | Panel corner radius. |
 | --kui-dropdown-shadow | CSS custom property | var(--kui-shadow-lg) | Panel drop shadow. |
 | --kui-dropdown-viewport-margin | CSS custom property | var(--kui-space-6, 32px) | Margin subtracted from the viewport height when clamping the panel max-height. |
 | Known non-feature | - | - | Dropdown does not own selection or value state itself. Select, Combobox, Menu, or another host component provides that context; a bare kui-dropdown only positions the panel and manages open/close. |
-| KuiDropdownOptions | interface | - | Shape of defaults.dropdown: maxHeight, offset, closeOnSelect and panelWidth. |
+| KuiDropdownOptions | interface | - | Shape of defaults.dropdown: maxHeight, offset, closeOnSelect, panelWidth and panelAlign. |
 
 ## Accessibility
 
@@ -272,6 +316,7 @@ export class ControlledOpenDropdownExample {
 - Select-style hosts should expose `role="combobox"`, `aria-expanded`,
   `aria-controls`, and `aria-describedby` through their own directive.
 - Options use `role="option"` inside the dropdown `role="listbox"` panel.
+- A `kuiOptionGroup` is a `role="group"` named by its visible label.
 - Escape closes the panel. Enter/Space selects an option and, by default, closes
   it. Tab closes a listbox panel and moves on to the element next to the trigger.
 

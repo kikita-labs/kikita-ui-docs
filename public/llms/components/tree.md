@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/tree
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiTree from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/tree.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/tree.md
 
 ## Install
 
@@ -103,6 +103,66 @@ export class BasicTreeExample {
 }
 ```
 
+### tree-node-content-example
+
+#### tree-node-content-example.html
+
+```html
+<div class="tree-node-content-example">
+  <kui-tree ariaLabel="Project files with sizes" [data]="files" [(value)]="selectedId">
+    <ng-template kuiTreeNodeContent let-node>
+      <span class="tree-node-content-example__name">{{ node.label }}</span>
+      <small>{{ sizeOf(node) }}</small>
+    </ng-template>
+  </kui-tree>
+</div>
+```
+
+#### tree-node-content-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import { KuiTree, type KuiTreeNode, KuiTreeNodeContent } from '@kikita-labs/ui';
+
+interface FileInfo {
+  readonly size: string;
+}
+
+const FILES: readonly KuiTreeNode<FileInfo>[] = [
+  { id: 'main-ts', label: 'main.ts', data: { size: '2 KB' } },
+  { id: 'styles-css', label: 'styles.css', data: { size: '14 KB' } },
+  { id: 'readme', label: 'README.md', data: { size: '6 KB' } },
+];
+
+@Component({
+  selector: 'app-tree-node-content-example',
+  imports: [KuiTree, KuiTreeNodeContent],
+  templateUrl: './tree-node-content-example.html',
+  styleUrl: './tree-node-content-example.scss',
+})
+export class TreeNodeContentExample {
+  protected readonly files = FILES;
+  protected readonly selectedId = signal<string | null>('main-ts');
+  protected readonly sizeOf = (node: KuiTreeNode): string => (node.data as FileInfo).size;
+}
+```
+
+#### tree-node-content-example.scss
+
+```scss
+.tree-node-content-example {
+  display: grid;
+  min-width: 0;
+  max-width: 24rem;
+}
+
+.tree-node-content-example__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+```
+
 ## API
 
 | Name | Type | Default | Description |
@@ -119,9 +179,11 @@ export class BasicTreeExample {
 | loadChildren | (node: KuiTreeNode) => Promise<readonly KuiTreeNode[]> | - | Lazy child loader called the first time a node marked lazy is expanded. The result is cached until resetChildren(). When the promise is rejected the node stays collapsed, and expanding it again retries. |
 | (loadError) | KuiTreeLoadError | - | Emits { node, error } when loadChildren is rejected. |
 | resetChildren(id?) | (id?: string) => void | - | Forgets the children loadChildren returned for a node and collapses it, so the next expand loads them again. Without an id every loaded node is reset. Call it on the component, for example through a template reference. |
-| KuiTreeNode.icon | 'folder' \| 'file' | - | Optional built-in glyph. Custom icon templates are not implemented. |
+| ng-template[kuiTreeNodeContent] | KuiTreeNodeContentContext | - | Draws the content of every row in place of the icon and label. Context: $implicit is the node, level its 1-based depth, expanded whether its children are shown. Class: KuiTreeNodeContent. |
+| KuiTreeNode.icon | 'folder' \| 'file' | - | Optional built-in glyph. Use kuiTreeNodeContent for other icons. |
 | KuiTreeNode.disabled | boolean | false | The node cannot be expanded, collapsed, selected or checked. It stays reachable by keyboard navigation. |
 | KuiTreeNode.lazy | boolean | false | Marks the children of the node as loaded on demand through loadChildren. |
+| KuiTreeNode.data | T | undefined | Your own payload of the node, for example for a kuiTreeNodeContent template. |
 | KuiTreeOptions | interface | - | Shape of defaults.tree: size, mode and disclosureIcon. |
 
 ## Accessibility
@@ -132,6 +194,10 @@ nested children. `aria-expanded` on nodes with children, `aria-selected`
 `aria-level`/`aria-setsize`/`aria-posinset` for depth and position, and
 `aria-disabled="true"` on disabled nodes. Exactly one node is in the tab order
 (`tabindex="0"`, roving tabindex); the rest are `tabindex="-1"`.
+
+With `kuiTreeNodeContent` the text of the template names the node, so keep the label in it. Every control in
+the template is a tab stop of its own in every visible row. Prefer to show actions next to the tree for the
+selected node, and give each control a name that includes the node.
 
 ## Playground
 

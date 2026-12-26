@@ -4,7 +4,7 @@
 
 - Status: available
 - Route: /foundations/defaults
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 
 ## Content
 
@@ -71,7 +71,7 @@ defaults.get('button'); // Signal of the effective button options
 defaults.size applies to every primitive with a size input when neither the local input nor the component key sets one.
 
 ### Clearable controls and tooltips
-A few keys resolve through a chain with a shared field key.
+Options of the form controls and tooltips, and the chains some of them resolve through.
 
 ### Overlays
 Anchored overlays share the placement and offset options and add their own.
@@ -79,7 +79,7 @@ Anchored overlays share the placement and offset options and add their own.
 | --- | --- | --- | --- |
 | popover | placement, offset, align, arrow, triggerType, hoverDelay | - | Built-in: bottom, 8, center, false, click, 100. |
 | menu | placement, offset, menuAlign, minWidth | - | Built-in: bottom, 4, start, none. |
-| dropdown | maxHeight, offset, closeOnSelect, panelWidth | - | Built-in: 240px, 4, true, anchor. |
+| dropdown | maxHeight, offset, closeOnSelect, panelWidth, panelAlign | - | Built-in: 240px, 4, true, anchor, start. |
 | tooltip | triggerType, placement, offset, showDelay | - | Built-in: auto, top, 6, 0. showDelay is in ms and applies to the pointer only. |
 | dialog | size, appearance, dismissable, closable | - | Per kuiDialog call. Built-in: md, default, true, true. |
 | drawer | side, size, closeOnBackdropClick, closeOnEscape, closable | - | Built-in: right, md, true, true, true. |
@@ -99,7 +99,8 @@ Every remaining primitive has a key. Each option resolves as local input, then d
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | badge, breadcrumbs, chip, emptyState, loader, segmented, table | size | - |  |
-| input, textarea, checkbox, radio, switch, colorInput | size | - |  |
+| input, textarea, checkbox, radio, switch | size | - |  |
+| colorInput | size, presets | - | presets are the swatches of the picker; an empty list hides the row. |
 | numberInput | size, variant | - |  |
 | slider, progress | size, color | - |  |
 | accordion | size, mode, appearance | - |  |

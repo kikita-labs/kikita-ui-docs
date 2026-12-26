@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/textarea
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiTextarea from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/textarea.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/textarea.md
 
 ## Install
 
@@ -62,6 +62,48 @@ export class BasicTextareaExample {}
   display: grid;
   inline-size: min(100%, 360px);
   gap: var(--kui-space-4, 16px);
+}
+```
+
+### textarea-auto-height-example
+
+#### textarea-auto-height-example.html
+
+```html
+<kui-field label="Comment" hint="Type a few lines to see it grow">
+  <textarea kuiTextarea class="auto-height"></textarea>
+</kui-field>
+```
+
+#### textarea-auto-height-example.ts
+
+```ts
+import { Component } from '@angular/core';
+
+import { KuiField, KuiTextarea } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-textarea-auto-height-example',
+  imports: [KuiField, KuiTextarea],
+  templateUrl: './textarea-auto-height-example.html',
+  styleUrl: './textarea-auto-height-example.scss',
+})
+export class TextareaAutoHeightExample {}
+```
+
+#### textarea-auto-height-example.scss
+
+```scss
+:host {
+  display: block;
+  inline-size: min(100%, 360px);
+}
+
+.auto-height {
+  field-sizing: content;
+  min-block-size: 5rem;
+  max-block-size: 12rem;
+  resize: none;
 }
 ```
 

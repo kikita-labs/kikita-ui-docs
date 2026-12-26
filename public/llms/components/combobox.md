@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/combobox
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiCombobox from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/combobox.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/combobox.md
 
 ## Install
 
@@ -396,6 +396,80 @@ export class FreeComboboxExample {
 }
 ```
 
+### grouped-combobox-example
+
+#### grouped-combobox-example.html
+
+```html
+<kui-field label="Assignee" hint="Type to filter people in every team">
+  <input
+    kuiCombobox
+    [(value)]="assignee"
+    [(query)]="query"
+    placeholder="Search people..."
+    (search)="query.set($event)"
+  />
+  <kui-dropdown>
+    @for (team of filteredTeams(); track team.name) {
+      <div kuiOptionGroup [label]="team.name">
+        @for (person of team.people; track person) {
+          <button kuiOption [value]="person">{{ person }}</button>
+        }
+      </div>
+    } @empty {
+      <div class="kui-combobox-empty">No people found</div>
+    }
+  </kui-dropdown>
+</kui-field>
+```
+
+#### grouped-combobox-example.ts
+
+```ts
+import { Component, computed, signal } from '@angular/core';
+
+import { KuiCombobox, KuiDropdown, KuiField, KuiOption, KuiOptionGroup } from '@kikita-labs/ui';
+
+interface Team {
+  readonly name: string;
+  readonly people: readonly string[];
+}
+
+const TEAMS: readonly Team[] = [
+  { name: 'Design', people: ['Amelia Novak', 'Harper Singh'] },
+  { name: 'Engineering', people: ['Daniel Kowalski', 'Ines Delacroix', 'Ravi Patel'] },
+];
+
+@Component({
+  selector: 'app-grouped-combobox-example',
+  imports: [KuiCombobox, KuiDropdown, KuiField, KuiOption, KuiOptionGroup],
+  templateUrl: './grouped-combobox-example.html',
+  styleUrl: './grouped-combobox-example.scss',
+})
+export class GroupedComboboxExample {
+  protected readonly assignee = signal<string | null>(null);
+  protected readonly query = signal('');
+
+  protected readonly filteredTeams = computed(() => {
+    const q = this.query().toLocaleLowerCase();
+
+    return TEAMS.map((team) => ({
+      ...team,
+      people: team.people.filter((person) => person.toLocaleLowerCase().includes(q)),
+    })).filter((team) => team.people.length > 0);
+  });
+}
+```
+
+#### grouped-combobox-example.scss
+
+```scss
+:host {
+  display: block;
+  max-inline-size: 320px;
+}
+```
+
 ## API
 
 | Name | Type | Default | Description |
@@ -408,6 +482,7 @@ export class FreeComboboxExample {
 | placeholder | string | '' | Native input placeholder shown when no value is selected. |
 | mode | 'filter' \| 'free' \| 'async' | 'filter' | filter clears the value while editing until a kuiOption is selected. free stores typed text as the value. async documents that filtering happens outside the directive. |
 | clearable | boolean \| undefined | true | Shows a clear affordance. Falls back to defaults.combobox, then defaults.field, then true. |
+| restoreOnBlur | boolean \| undefined | false | Puts the previous value and its label back when focus leaves after an edit that chose no option. Falls back to defaults.combobox, then false. mode="free" ignores it. |
 | loading | boolean | false | Shows a suffix loader. Loading row content inside kui-dropdown is projected by the consumer. |
 | disabled | boolean | false | Disables the native input. Set by [formField] or directly. |
 | readonly | boolean | false | Keeps the value readable but prevents editing and opening the dropdown. |
@@ -418,9 +493,10 @@ export class FreeComboboxExample {
 | touch | output: void | - | Emitted when the dropdown closes or focus leaves the control; marks the control touched for Signal Forms. |
 | id | string \| undefined | undefined | Explicit id override. Inside kui-field, the field id is used when omitted. |
 | kuiOption | directive | - | Marks a projected option inside kui-dropdown. Provides role="option", aria-selected, disabled state, and keyboard navigation. |
+| [kuiOptionGroup] | directive, label: string (required) | - | Groups the options inside it under a visible label, which is also the accessible name of the group. |
 | kuiComboboxHighlight | pipe: (label: string, query: string \| null \| undefined) => readonly { text: string; match: boolean }[] | - | Splits an option label into plain and matched segments for highlighting the current query. |
 | provideKuiDefaults({ combobox }) | (defaults: KuiComponentDefaults) => Provider | - | Registers combobox defaults, such as clearable, for a subtree. Use provideKikitaUi({ defaults }) for the whole application. |
-| KuiComboboxOptions | interface | - | Shape of the defaults.combobox key: clearable, chevronIcon and clearIcon. |
+| KuiComboboxOptions | interface | - | Shape of the defaults.combobox key: clearable, restoreOnBlur, chevronIcon and clearIcon. |
 | --kui-combobox-affordance-size | CSS custom property | - | Size of the suffix clear/chevron affordance controls. |
 | --kui-combobox-suffix-gap | CSS custom property | - | Gap between suffix affordances (clear button, chevron, loader). |
 | --kui-combobox-loader-size | CSS custom property | - | Diameter of the suffix loading spinner. |

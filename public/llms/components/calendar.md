@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/calendar
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiCalendar from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/calendar.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/calendar.md
 
 ## Install
 
@@ -64,6 +64,55 @@ are tracked, so the grid updates when they change. Unlayered application styles 
 calendar's own `kui.components` layer, so exclude the states you want to keep, as
 `:not(.kui-calendar-day--selected)` does above. A class is not announced by assistive technology:
 do not let colour be the only way to learn what a date means.
+
+### Day Template
+
+`ng-template[kuiCalendarDay]` draws the content of every day cell, for example a price or the number of
+free places. It works in `kui-calendar` and `kui-calendar-range`.
+
+```ts
+import { KuiCalendar, KuiCalendarDay } from '@kikita-labs/ui';
+```
+
+```html
+<kui-calendar [(value)]="selectedDate">
+  <ng-template kuiCalendarDay let-date let-day="day" let-outside="outside">
+    <span class="app-day">
+      <span aria-hidden="true">{{ day }}</span>
+      @if (!outside) {
+      <small>{{ priceOf(date) }}</small>
+      }
+    </span>
+  </ng-template>
+</kui-calendar>
+```
+
+```css
+.app-day {
+  display: grid;
+  justify-items: center;
+  line-height: 1.1;
+}
+```
+
+| Variable    | Type      | Description                                                               |
+| ----------- | --------- | ------------------------------------------------------------------------- |
+| `$implicit` | `Date`    | The date of the cell                                                      |
+| `day`       | `string`  | The day of the month, as drawn without a template                         |
+| `selected`  | `boolean` | The selected day; in `kui-calendar-range`, the start and end of the range |
+| `disabled`  | `boolean` | The day cannot be picked (`minDate`, `maxDate`, `disabledDates`)          |
+| `today`     | `boolean` | The current day                                                           |
+| `outside`   | `boolean` | The day belongs to the previous or the next month                         |
+
+The template replaces the number only: the button around it keeps its states, colours, keyboard and
+accessible name. Wrap the content in one element, because the cell lays its children out in a row. The
+cell keeps its size, about 37px in a calendar of the default width, so widen the calendar with
+`--kui-calendar-width` when the content needs more room. Do not put links, buttons or other interactive
+elements inside, since the cell is already a button.
+
+A screen reader reads the full date as the name of the button and then the content of the template as its
+description. Hide the number with `aria-hidden="true"`, as above, so that it is not read twice, and write
+marks as text: a coloured dot alone says nothing.
 
 ### Footer
 
@@ -297,6 +346,58 @@ export class CalendarDayClassExample {
 }
 ```
 
+### calendar-day-template-example
+
+#### calendar-day-template-example.html
+
+```html
+<kui-calendar [(value)]="selectedDate" [(viewDate)]="viewDate">
+  <ng-template kuiCalendarDay let-date let-day="day" let-outside="outside">
+    <span class="booking-day">
+      <span aria-hidden="true">{{ day }}</span>
+      @if (!outside) {
+        <small>{{ priceOf(date) }}</small>
+      }
+    </span>
+  </ng-template>
+</kui-calendar>
+```
+
+#### calendar-day-template-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import { KuiCalendar, KuiCalendarDay } from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-calendar-day-template-example',
+  imports: [KuiCalendar, KuiCalendarDay],
+  templateUrl: './calendar-day-template-example.html',
+  styleUrl: './calendar-day-template-example.scss',
+})
+export class CalendarDayTemplateExample {
+  protected readonly selectedDate = signal<Date | null>(new Date(2026, 6, 14));
+  protected readonly viewDate = signal(new Date(2026, 6, 1));
+
+  protected priceOf(date: Date): string {
+    const weekend = date.getDay() === 0 || date.getDay() === 6;
+
+    return weekend ? '$120' : '$90';
+  }
+}
+```
+
+#### calendar-day-template-example.scss
+
+```scss
+.booking-day {
+  display: grid;
+  justify-items: center;
+  line-height: 1.1;
+}
+```
+
 ### calendar-locale-example
 
 #### calendar-locale-example.html
@@ -359,13 +460,15 @@ export class CalendarLocaleExample {
 | flat | boolean | false | Removes the calendar frame for dropdown or popover panel composition. |
 | showWeekend | boolean | true | Mutes the weekend days of the locale (Saturday and Sunday in en-US) when enabled. |
 | showFooter | boolean | false | Shows the built-in value summary and Today shortcut. |
-| [(minDate)] / [(maxDate)] | Date \| undefined | undefined | Inclusive lower and upper bounds for selectable days. Models, so a paired input[kuiDatePicker] can wire them from its own bounds. |
+| [(minDate)] / [(maxDate)] | Date \| undefined | undefined | Inclusive lower and upper bounds for selectable days. Months and years with no day inside them are disabled in the month and year views. Models, so a paired input[kuiDatePicker] can wire them from its own bounds. |
 | disabledDates | readonly Date[] \| ((date: Date) => boolean) \| undefined | undefined | Individual disabled dates or a predicate evaluated for each rendered date. |
 | dayClass | KuiCalendarDayClass \| undefined | undefined | KuiCalendarDayClass, a function (date: Date) => string \| null \| undefined that returns extra CSS classes for a day button. |
 | firstDayOfWeek | number \| undefined | undefined | First day of the week, from 0 (Sunday) to 6 (Saturday). Falls back to defaults.calendar.firstDayOfWeek, then the week start of the locale. |
 | locale | string \| undefined | KUI_LOCALE | BCP 47 locale override for month names, weekday names, the heading, week start and weekend. firstDayOfWeek overrides the week start. It wins over the locale of the nearest KuiI18n level. |
 | showPrevNav / showNextNav | boolean | true | Hide one header navigation control for linked multi-calendar layouts. |
 | [kuiCalendarHeader] / [kuiCalendarFooter] | projected content | - | Replace the default header or footer with consumer-owned content. |
+| ng-template[kuiCalendarDay] | KuiCalendarDay | - | Draws the content of every day cell in place of the number. The button keeps its states, keyboard and accessible name, and the content becomes its description. No interactive elements inside. |
+| KuiCalendarDayContext | interface | - | Context of the day template: $implicit (Date), day (string), selected, disabled, today and outside (boolean). |
 | provideKuiLocale(locale) | Provider[] | - | Sets the locale of a subtree (a tag, a Signal or a function). Use provideKikitaUi({ locale }) for the whole application. |
 | --kui-calendar-width | CSS custom property | 296px | Overrides the fixed calendar width while keeping the day grid predictable. |
 | KuiCalendarOptions / KuiCalendarViewOptions | interfaces | - | Shape of defaults.calendar (size, flat, firstDayOfWeek, showWeekend, showFooter, showPrevNav, showNextNav, previousIcon, nextIcon), shared with kui-calendar-range. |
@@ -376,7 +479,9 @@ export class CalendarLocaleExample {
 
 - The day grid is a complete ARIA grid: `role="grid"` containing the weekday header `role="row"` (with `role="columnheader"` cells that carry the full weekday name as `abbr`) and a `role="rowgroup"` of six `role="row"` week rows, each holding seven `role="gridcell"` elements. Each gridcell wraps one day `<button>`.
 - `aria-selected` on the selected gridcell (not on the button), `aria-current="date"` on today, `aria-disabled` on disabled dates.
+- In the month and year views, a month or year with no day between `minDate` and `maxDate` has `aria-disabled` and does nothing when activated. It stays focusable, like a disabled day. `disabledDates` does not affect these views.
 - Roving tabindex: one day cell is in the tab order at a time (the focused date). On initial render, the selected date receives focus when it is in the displayed month; otherwise today is used when visible, then the first day of the displayed month. Arrow keys, `Home`/`End`, and `PageUp`/`PageDown` move DOM focus to the new roving cell without leaving the grid.
+- With `ng-template[kuiCalendarDay]`, `aria-describedby` of each day button points to the drawn content; the full date stays its name.
 - Month/year changes are announced through an `aria-live="polite"` region.
 
 ### Keyboard

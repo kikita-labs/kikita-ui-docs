@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/file-upload
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiFileUpload from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/file-upload.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/file-upload.md
 
 ## Install
 
@@ -107,6 +107,104 @@ export class BasicFileUploadExample {
 }
 ```
 
+### file-upload-item-example
+
+#### file-upload-item-example.html
+
+```html
+<div class="file-upload-item-example">
+  <kui-file-upload variant="compact" [(files)]="files" (retry)="handleRetry($event)">
+    <ng-template kuiFileUploadItem let-file let-remove="remove" let-retry="retry">
+      <span>{{ file.name }}</span>
+      @if (file.status === 'error') {
+        <button
+          kuiButton
+          type="button"
+          size="sm"
+          shape="outline"
+          [attr.aria-label]="'Retry ' + file.name"
+          (click)="retry()"
+        >
+          Retry
+        </button>
+      } @else {
+        <input
+          kuiInput
+          class="caption"
+          size="sm"
+          placeholder="Caption"
+          [attr.aria-label]="'Caption of ' + file.name"
+        />
+      }
+      <button
+        kuiButton
+        type="button"
+        size="sm"
+        shape="ghost"
+        [attr.aria-label]="'Remove ' + file.name"
+        (click)="remove()"
+      >
+        Remove
+      </button>
+    </ng-template>
+  </kui-file-upload>
+</div>
+```
+
+#### file-upload-item-example.ts
+
+```ts
+import { Component, signal } from '@angular/core';
+
+import {
+  KuiButton,
+  KuiFileUpload,
+  KuiFileUploadItem,
+  KuiInput,
+  type KuiUploadFile,
+} from '@kikita-labs/ui';
+
+@Component({
+  selector: 'app-file-upload-item-example',
+  imports: [KuiButton, KuiFileUpload, KuiFileUploadItem, KuiInput],
+  templateUrl: './file-upload-item-example.html',
+  styleUrl: './file-upload-item-example.scss',
+})
+export class FileUploadItemExample {
+  protected readonly files = signal<readonly KuiUploadFile[]>([
+    this.entry('plan.pdf', 'success'),
+    this.entry('notes.txt', 'error'),
+  ]);
+
+  protected handleRetry(file: KuiUploadFile): void {
+    this.files.update((files) =>
+      files.map((entry) => (entry.id === file.id ? { ...entry, status: 'pending' } : entry)),
+    );
+  }
+
+  private entry(name: string, status: KuiUploadFile['status']): KuiUploadFile {
+    const file = new File(['Example'], name);
+
+    return { id: name, file, name, size: file.size, type: file.type, status };
+  }
+}
+```
+
+#### file-upload-item-example.scss
+
+```scss
+.file-upload-item-example {
+  display: grid;
+  min-width: 0;
+  max-width: 32rem;
+}
+
+.caption {
+  flex: 1;
+  min-inline-size: 0;
+}
+```
+
 ## API
 
 | Name | Type | Default | Description |
@@ -126,6 +224,7 @@ export class BasicFileUploadExample {
 | KuiUploadFile.status | 'pending' \| 'uploading' \| 'success' \| 'error' | - | Per-file state written by the component initially and then by the consumer. |
 | messages | Partial<KuiFileUploadMessages> \| undefined | undefined | Per-instance text overrides: prompt, buttons, statuses and errors. Sizes and percentages are formatted with the locale (2.5 MB, 340 kB). They win over scoped and root messages. |
 | KuiUploadFile.errorKind | 'type' \| 'size' | - | Set by the component when client-side validation rejects a file; the displayed text then follows the active messages. Omit it for errors you set yourself. |
+| ng-template[kuiFileUploadItem] | context: { $implicit: KuiUploadFile; previewUrl: string \| null; remove: () => void; retry: () => void } | - | Draws the content of every file row in place of the name, size, progress, error text and remove button. previewUrl is an object URL of an image file, which the component revokes. The row keeps its border, focus and keys. |
 | KuiFileUploadOptions | interface | - | Shape of defaults.fileUpload: size, variant, mode and removeIcon (takes precedence over defaults.icons.remove). |
 
 ## Accessibility
@@ -152,6 +251,10 @@ The errored-item Retry control is a native `button[kuiLink]` with caption
 typography and an always-visible underline. It remains an action: it has
 `type="button"`, does not navigate or submit a surrounding form, and emits the
 same `retry` payload for the consumer-owned upload restart.
+
+With `kuiFileUploadItem` the content is yours: keep the file name in it, because the row has no other
+text, and give every control a name that contains the file. The list is a polite live region, so text
+that changes often inside a row, such as a percentage, is announced on each change; use `kui-progress` for it.
 
 ## Playground
 

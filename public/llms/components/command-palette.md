@@ -4,9 +4,9 @@
 
 - Status: available
 - Route: /components/command-palette
-- Package: @kikita-labs/ui@2.2.0
+- Package: @kikita-labs/ui@2.3.0
 - Import: KuiCommandPalette from @kikita-labs/ui
-- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.2.0/docs/command-palette.md
+- Source docs: https://github.com/kikita-labs/kikita-ui/blob/v2.3.0/docs/command-palette.md
 
 ## Install
 
@@ -119,6 +119,16 @@ export class BasicCommandPaletteExample {
       heading: 'Project',
       items: [
         {
+          id: 'create',
+          label: 'Create project',
+          glyph: {
+            node: [
+              ['path', { d: 'M5 12h14' }],
+              ['path', { d: 'M12 5v14' }],
+            ],
+          },
+        },
+        {
           id: 'rename',
           label: 'Rename project',
           description: 'Update the display name.',
@@ -174,6 +184,8 @@ export class BasicCommandPaletteExample {
 | selected | OutputEmitterRef<KuiCommandItem> | - | Emits the selected command item. |
 | messages | Partial<KuiCommandPaletteMessages> \| undefined | undefined | Per-instance text overrides (placeholder, label, empty, emptyDescription, clearSearch, key hints and the rest). They win over scoped and root messages. |
 | KuiCommandItem.id | string | - | Required stable key, unique across every group of one palette. Development builds report empty, whitespace-containing and duplicate ids. |
+| KuiCommandItem.icon | string \| undefined | - | Decorative icon as text or a symbol, such as an emoji. |
+| KuiCommandItem.glyph | KuiIconGlyph \| undefined | - | Decorative SVG icon as glyph data. It wins over icon. |
 
 ## Accessibility
 
