@@ -75,7 +75,7 @@ export const PAGINATION_EXAMPLE_SOURCES = {
       label: "TS",
       filename: "pagination-links-example.ts",
       language: "ts",
-      code: "import { Component, signal } from '@angular/core';\n\nimport { KuiPagination } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-pagination-links-example',\n  imports: [KuiPagination],\n  templateUrl: './pagination-links-example.html',\n  styleUrl: './pagination-links-example.scss',\n})\nexport class PaginationLinksExample {\n  protected readonly page = signal(3);\n  protected readonly pageHref = (page: number): string => `/components/pagination?page=${page}`;\n}",
+      code: "import { Location } from '@angular/common';\nimport { Component, inject, signal } from '@angular/core';\n\nimport { KuiPagination } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-pagination-links-example',\n  imports: [KuiPagination],\n  templateUrl: './pagination-links-example.html',\n  styleUrl: './pagination-links-example.scss',\n})\nexport class PaginationLinksExample {\n  private readonly urls = inject(Location);\n\n  protected readonly page = signal(3);\n  /** Adds the base href, so the link also works in a new tab. */\n  protected readonly pageHref = (page: number): string =>\n    this.urls.prepareExternalUrl(`/components/pagination?page=${page}`);\n}",
     },
     {
       label: "SCSS",

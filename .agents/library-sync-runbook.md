@@ -134,9 +134,12 @@ pnpm check:library-tables
 pnpm build
 pnpm check:performance
 pnpm test:browser
+pnpm exec ng build --base-href "$(node tools/docs-site.mjs base-href)"
+pnpm check:versioned-output
 ```
 
-Also `git diff --check` and a scan that tracked files contain no Cyrillic. Visual
+The last two repeat what the deploy does: a link in an example that ignores the base href fails only
+there. Also `git diff --check` and a scan that tracked files contain no Cyrillic. Visual
 baselines are regenerated only through the `update-snapshots.yml` workflow on
 Linux, never locally. Never report a gate as passing unless it ran.
 

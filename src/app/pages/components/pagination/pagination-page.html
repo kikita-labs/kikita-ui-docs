@@ -65,15 +65,16 @@
       <li>
         A plain click only sets <code>currentPage</code> and does not follow the link. Navigate in
         <code>(currentPageChange)</code>, for example with
-        <code>router.navigateByUrl(pageHref(page))</code>.
+        <code>router.navigate([], {{ '{' }} queryParams: {{ '{' }} page {{ '}' }} {{ '}' }})</code>.
       </li>
       <li>
         A click with <kbd>Ctrl</kbd>, <kbd>Cmd</kbd>, <kbd>Shift</kbd> or <kbd>Alt</kbd> and the
         middle button are left to the browser.
       </li>
       <li>
-        <code>pageHref</code> returns the full URL. Add the base href yourself when the application
-        is not at <code>/</code>.
+        <code>pageHref</code> returns the full URL. <code>Location.prepareExternalUrl()</code> of
+        <code>@angular/common</code> adds the base href when the application is not at
+        <code>/</code>.
       </li>
     </ul>
   </app-doc-section>
