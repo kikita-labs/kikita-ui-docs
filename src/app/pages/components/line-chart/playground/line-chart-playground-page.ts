@@ -3,13 +3,17 @@ import { Component } from '@angular/core';
 import {
   type KuiChartAxesOptions,
   type KuiChartCartesianSeries,
+  type KuiChartPointClick,
   KuiLineChart,
 } from '@kikita-labs/ui';
 
 import {
   ApiPlayground,
+  createPlaygroundEventLog,
   definePlaygroundControls,
   playgroundBinding,
+  playgroundEvent,
+  PlaygroundEventLogView,
   type PlaygroundValues,
   serializePlaygroundAttributes,
 } from '@shared/docs-ui/api-playground';
@@ -38,6 +42,7 @@ const LINE_CHART_PLAYGROUND_CONTROLS = definePlaygroundControls([
   { key: 'patterns', label: 'patterns (with area)', kind: 'boolean', defaultValue: false },
   { key: 'gaps', label: 'gap in data', kind: 'boolean', defaultValue: false },
   ...CHART_PLAYGROUND_COMMON_CONTROLS,
+  { key: 'tableToggle', label: 'tableToggle', kind: 'boolean', defaultValue: true },
   ...CHART_PLAYGROUND_AXES_CONTROLS,
 ] as const);
 
@@ -45,7 +50,7 @@ type LineChartPlaygroundValues = PlaygroundValues<typeof LINE_CHART_PLAYGROUND_C
 
 @Component({
   selector: 'app-line-chart-playground-page',
-  imports: [ApiPlayground, ApiTable, KuiLineChart],
+  imports: [ApiPlayground, ApiTable, KuiLineChart, PlaygroundEventLogView],
   templateUrl: './line-chart-playground-page.html',
   styleUrl: './line-chart-playground-page.scss',
 })
@@ -53,6 +58,7 @@ export class LineChartPlaygroundPage {
   protected readonly apiDescription = LINE_CHART_API_DESCRIPTION;
   protected readonly apiRows = LINE_CHART_API_ROWS;
   protected readonly categories = CHART_SAMPLE_CATEGORIES;
+  protected readonly eventLog = createPlaygroundEventLog();
   protected readonly playgroundControls = LINE_CHART_PLAYGROUND_CONTROLS;
 
   protected readonly buildPlaygroundSnippet = (
@@ -70,10 +76,12 @@ export class LineChartPlaygroundPage {
         'legend',
         values.legend === 'auto' ? null : String(values.legend === 'show'),
       ),
+      playgroundBinding('tableToggle', values.tableToggle ? null : 'false'),
       playgroundBinding('valueFormat', values.valueFormat === 'currency' ? 'formatValue' : null),
       playgroundBinding('tooltip', values.tooltip === 'custom' ? 'formatTooltip' : null),
       playgroundBinding('messages', values.messages === 'custom' ? 'messages' : null),
       playgroundBinding('axes', chartAxesAreDefault(values) ? null : 'axes'),
+      playgroundEvent('pointClick', 'onPointClick($event)'),
     ]);
     const lines: string[] = [];
 
@@ -126,6 +134,14 @@ export class LineChartPlaygroundPage {
 
   protected legendOf(values: LineChartPlaygroundValues): boolean | undefined {
     return chartLegendInput(values.legend);
+  }
+
+  protected tableToggleOf(values: LineChartPlaygroundValues): boolean {
+    return values.tableToggle;
+  }
+
+  protected onPointClick(point: KuiChartPointClick): void {
+    this.eventLog.log('pointClick', point);
   }
 
   protected valueFormatOf(

@@ -125,13 +125,14 @@ export class DrawerPlaygroundPage {
 
     const configArg = configLines ? `, {\n${configLines}\n}` : '';
 
-    const code = `const openDrawer = kuiDrawer(MyDrawer${configArg});
+    const code = `const destroyRef = inject(DestroyRef);
+const openDrawer = kuiDrawer(MyDrawer${configArg});
 
 openDrawer({
   title: '${escapePlaygroundSingleQuotedString(title)}',
   message: '${escapePlaygroundSingleQuotedString(message)}',
 })
-  .pipe(takeUntilDestroyed())
+  .pipe(takeUntilDestroyed(destroyRef))
   .subscribe();`;
 
     return [{ label: 'TS', language: 'ts', code }];

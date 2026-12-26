@@ -15,33 +15,35 @@ export const FILE_UPLOAD_API_ROWS: readonly ApiTableRow[] = [
   },
   {
     name: 'accept',
-    type: 'readonly string[]',
+    type: 'readonly string[] | undefined',
     defaultValue: 'undefined',
-    description: 'Allowed MIME types. Omit it to accept any file type.',
+    description:
+      'Allowed files by the rules of the native accept attribute: MIME types (image/png), wildcards (image/*) and extensions (.pdf). Omit it to accept any file type.',
   },
   {
     name: 'acceptLabel',
-    type: 'string',
+    type: 'string | undefined',
     defaultValue: 'undefined',
     description: 'Human-readable format and limit hint shown near the picker.',
   },
   {
     name: 'maxSize',
-    type: 'number',
+    type: 'number | undefined',
     defaultValue: 'undefined',
     description: 'Maximum file size in bytes.',
   },
   {
     name: 'maxCount',
-    type: 'number',
+    type: 'number | undefined',
     defaultValue: 'undefined',
     description: 'Maximum number of files in multiple mode.',
   },
   {
     name: 'size',
-    type: `'sm' | 'md' | 'lg'`,
-    defaultValue: `'md'`,
-    description: 'Controls row height, thumbnail scale, and trigger density.',
+    type: `'xs' | 'sm' | 'md' | 'lg' | undefined`,
+    defaultValue: 'undefined',
+    description:
+      'Controls row height, thumbnail scale, and trigger density; only sm, md and lg have their own styling. Falls back to defaults.fileUpload.size, then the global defaults.size, then md.',
   },
   {
     name: 'disabled',
@@ -60,6 +62,19 @@ export const FILE_UPLOAD_API_ROWS: readonly ApiTableRow[] = [
     type: 'KuiUploadFile',
     defaultValue: '-',
     description: 'Emits when an errored item retry action is activated.',
+  },
+  {
+    name: '(rejected)',
+    type: 'readonly KuiFileRejection[]',
+    defaultValue: '-',
+    description: 'Emits the files of one pick or drop that broke accept, maxSize or maxCount.',
+  },
+  {
+    name: 'KuiFileRejection.reason',
+    type: `'type' | 'size' | 'count'`,
+    defaultValue: '-',
+    description:
+      'The limit the native file of the entry broke. type and size files stay in the list as errors; count files (over maxCount, or more than one in single mode) are not added.',
   },
   {
     name: 'KuiUploadFile.status',

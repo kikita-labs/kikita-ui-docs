@@ -27,7 +27,7 @@
 
   <app-doc-section
     heading="Sort"
-    description="sortKey on th[kuiTh] enables cycling through asc, desc, and clear via a native button. Uncontrolled sort (no (sortChange) listener) sorts data locally and exposes results as sortedData()."
+    description="sortKey on th[kuiTh] enables cycling through asc, desc, and clear via a native button. Without a (sortChange) listener the table sorts data itself and exposes the result as sortedData()."
   >
     <ul class="table-page__notes">
       <li>
@@ -37,6 +37,16 @@
         Uncontrolled sort: leave <code>(sortChange)</code> unbound and read
         <code>table.sortedData()</code>.
       </li>
+      <li>
+        Initial sort: bind <code>[sort]</code> to a value such as
+        <code>{{ '{' }} key: 'name', direction: 'asc' {{ '}' }}</code
+        >; the table still orders the rows. <code>[(sort)]</code> observes
+        <code>(sortChange)</code>, so there you order them.
+      </li>
+      <li>
+        By default numbers and <code>Date</code> values are ordered by value and everything else as
+        text of the library locale; empty values come first in ascending order.
+      </li>
       <li><code>comparator</code> overrides the default comparison for a column.</li>
     </ul>
   </app-doc-section>
@@ -44,18 +54,29 @@
   <app-doc-section
     anchor="selection"
     heading="Row selection"
-    description="The selection column only renders when (selectionChange) is observed. th[kuiSelectTh] renders the select-all checkbox; td[kuiSelectCell] renders each row's checkbox."
+    description="Bind [(selected)] to read and set the selected rows, or listen to (selectionChange). The selection column only renders when one of them is bound. th[kuiSelectTh] renders the select-all checkbox; td[kuiSelectCell] renders each row's checkbox."
   >
     <app-live-preview previewLabel="Row selection preview">
       <app-row-selection-table-example />
     </app-live-preview>
     <app-code-tabs [tabs]="selectionTabs" />
+    <ul class="table-page__notes">
+      <li>
+        Select-all changes only the rows in <code>data</code>, so rows picked on other pages stay
+        selected.
+      </li>
+      <li>
+        Set <code>rowKey</code>, for example <code>(row) =&gt; row.id</code>, when
+        <code>data</code> is reloaded from a server. The selection then survives the new objects and
+        <code>(selectionChange)</code> emits the fresh copies.
+      </li>
+    </ul>
   </app-doc-section>
 
   <app-doc-section
     anchor="sticky"
-    heading="Sticky header"
-    description="sticky on th[kuiTh] pins that header cell horizontally; sticky on tr[kuiThGroup] pins the whole header row vertically inside a scrolling container."
+    heading="Sticky header and column"
+    description="sticky on th[kuiTh] and on the matching td[kuiCell] pins a column horizontally; sticky on tr[kuiThGroup] pins the whole header row vertically inside a scrolling container."
   >
     <app-live-preview previewLabel="Sticky header in a scroll region">
       <app-sticky-header-table-example />
@@ -118,25 +139,6 @@
       <li>
         Avoid placing complex interactive widgets inside cells unless their focus order and labels
         are explicitly tested.
-      </li>
-    </ul>
-  </app-doc-section>
-
-  <app-doc-section
-    heading="Known gaps"
-    description="One documented library behavior is not available in the installed package version."
-  >
-    <ul class="table-page__notes">
-      <li>
-        The library source documents <code>sticky</code> on <code>td[kuiCell]</code> for pinning
-        body columns, but in the installed <code>@kikita-labs/ui</code> version (see the API section
-        above for the exact version) <code>KuiCell</code> exposes no public inputs, so body cells
-        cannot be pinned through a directive input yet. Only header-side stickiness (<code
-          >th[kuiTh] sticky</code
-        >
-        and <code>tr[kuiThGroup] sticky</code>) is available in this version. This page documents
-        only the working header behavior; do not add <code>sticky</code> to
-        <code>td[kuiCell]</code> until the installed package exposes it.
       </li>
     </ul>
   </app-doc-section>

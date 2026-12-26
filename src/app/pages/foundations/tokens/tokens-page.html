@@ -73,6 +73,13 @@
   </app-doc-section>
 
   <app-doc-section
+    heading="Deprecated, removed in 3.0"
+    description="These tokens still exist in every 2.x release. No component reads them; set the replacement. ng update @kikita-labs/ui reports the ones your workspace uses."
+  >
+    <app-api-table label="Deprecated tokens and their replacements" [rows]="deprecatedRows" />
+  </app-doc-section>
+
+  <app-doc-section
     heading="Removed in 2.0"
     description="These generated tokens are gone and nothing in Kikita UI reads them any more. Set the replacement. 322 component tokens that only mapped a role onto another token are no longer generated either; each component states its default in its own CSS."
   >

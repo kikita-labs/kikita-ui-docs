@@ -34,6 +34,11 @@
       <app-async-combobox-example />
     </app-live-preview>
     <app-code-tabs [tabs]="asyncTabs" />
+    <p class="combobox-page__note">
+      When every response creates new objects, add <code>compareWith</code>, for example a function
+      that compares the <code>id</code> of both values, so the option of the selected value stays
+      selected.
+    </p>
   </app-doc-section>
 
   <app-doc-section
@@ -96,12 +101,21 @@
         <code>kuiOption</code> provides <code>role="option"</code>, <code>aria-selected</code>,
         disabled state, click selection, and keyboard navigation.
       </li>
-      <li>Arrow keys open the dropdown and move focus to the first or last enabled option.</li>
+      <li>
+        Arrow keys open the dropdown and move focus to the first or last enabled option. Between
+        options <code>ArrowDown</code>, <code>ArrowUp</code>, <code>Home</code> and
+        <code>End</code> move focus, and typed letters move it to the option that starts with them.
+      </li>
+      <li>
+        While the list is closed, <code>Space</code> and <code>Enter</code> keep their native
+        meaning: a space is typed and Enter submits the form.
+      </li>
       <li>Escape closes the dropdown and returns focus to the control.</li>
       <li>
         Choosing an option inside the panel returns focus to the input. With Angular Signal Forms
         the field gates the required error and <code>aria-invalid</code> until the control is
-        touched, and selecting a valid option clears that state.
+        touched (its dropdown closes or focus leaves it), and selecting a valid option clears that
+        state.
       </li>
       <li>
         Multiple chip-backed selection is intentionally not part of Combobox; use Select for fixed

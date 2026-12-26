@@ -6,7 +6,7 @@ export const SWITCH_API_ROWS: readonly ApiTableRow[] = [
     type: `'xs' | 'sm' | 'md' | 'lg' | undefined`,
     defaultValue: 'undefined',
     description:
-      'Switch size mapped to Kikita switch tokens. Resolved from defaults.switch.size, then the parent field, then the global defaults.size, then md.',
+      'Switch size. Without it: the size set on the parent kui-field, then defaults.switch.size, then the size the field resolves from its own defaults, then the global defaults.size, then md.',
   },
   {
     name: 'invalid',

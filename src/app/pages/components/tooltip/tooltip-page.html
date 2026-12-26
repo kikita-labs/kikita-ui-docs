@@ -38,6 +38,11 @@
         Use <code>hover</code> to disable touch taps, <code>click</code> to toggle on every device,
         or <code>none</code> to disable it.
       </li>
+      <li>
+        <code>showDelay</code> waits before showing the tooltip on pointer hover, for example in a
+        dense toolbar. Keyboard focus and a tap still show it at once.
+      </li>
+      <li>The tooltip moves to the opposite side when the preferred placement does not fit.</li>
       <li>Whitespace-only tooltip text is ignored.</li>
       <li>Tooltip content renders through CDK Overlay and layers above floating panels.</li>
     </ul>
@@ -60,7 +65,10 @@
       <li>
         Use tooltip text for short hints, not form errors or instructions required to finish a task.
       </li>
-      <li><code>aria-describedby</code> is present only while the floating tooltip exists.</li>
+      <li>
+        The tooltip adds its id to <code>aria-describedby</code> only while it exists, and keeps the
+        ids you wrote there yourself.
+      </li>
       <li>
         The tooltip is hoverable, dismissible with <code>Escape</code> and persistent while hovered
         or focused (WCAG 1.4.13). A tap-open tooltip closes on a second tap, an outside tap, focus

@@ -121,6 +121,25 @@ describe('TabsPlaygroundPage', () => {
     ).toContain('Logs content.');
   });
 
+  it('disables the third tab in the preview and the snippet', () => {
+    const root = fixture.nativeElement as HTMLElement;
+
+    toggleByLabel(root, 'tab 3 disabled');
+    fixture.detectChanges();
+
+    const logsTab = root.querySelector<HTMLButtonElement>(
+      'app-api-playground-viewport button[value="logs"]',
+    );
+
+    logsTab?.click();
+    fixture.detectChanges();
+
+    expect(logsTab?.getAttribute('aria-selected')).toBe('false');
+    expect(root.querySelector('.code-tabs__fallback code')?.textContent).toContain(
+      '<button kuiTab value="logs" disabled>',
+    );
+  });
+
   it('has no automated accessibility violations', async () => {
     await expectNoAxeViolations(fixture.nativeElement as HTMLElement);
   });

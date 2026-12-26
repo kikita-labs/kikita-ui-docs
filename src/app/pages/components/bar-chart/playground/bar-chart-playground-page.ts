@@ -4,12 +4,16 @@ import {
   KuiBarChart,
   type KuiChartAxesOptions,
   type KuiChartCartesianSeries,
+  type KuiChartPointClick,
 } from '@kikita-labs/ui';
 
 import {
   ApiPlayground,
+  createPlaygroundEventLog,
   definePlaygroundControls,
   playgroundBinding,
+  playgroundEvent,
+  PlaygroundEventLogView,
   type PlaygroundValues,
   serializePlaygroundAttributes,
 } from '@shared/docs-ui/api-playground';
@@ -45,6 +49,7 @@ const BAR_CHART_PLAYGROUND_CONTROLS = definePlaygroundControls([
   { key: 'patterns', label: 'patterns', kind: 'boolean', defaultValue: false },
   { key: 'gaps', label: 'gap in data', kind: 'boolean', defaultValue: false },
   ...CHART_PLAYGROUND_COMMON_CONTROLS,
+  { key: 'tableToggle', label: 'tableToggle', kind: 'boolean', defaultValue: true },
   ...CHART_PLAYGROUND_AXES_CONTROLS,
 ] as const);
 
@@ -52,7 +57,7 @@ type BarChartPlaygroundValues = PlaygroundValues<typeof BAR_CHART_PLAYGROUND_CON
 
 @Component({
   selector: 'app-bar-chart-playground-page',
-  imports: [ApiPlayground, ApiTable, KuiBarChart],
+  imports: [ApiPlayground, ApiTable, KuiBarChart, PlaygroundEventLogView],
   templateUrl: './bar-chart-playground-page.html',
   styleUrl: './bar-chart-playground-page.scss',
 })
@@ -60,6 +65,7 @@ export class BarChartPlaygroundPage {
   protected readonly apiDescription = BAR_CHART_API_DESCRIPTION;
   protected readonly apiRows = BAR_CHART_API_ROWS;
   protected readonly categories = CHART_SAMPLE_CATEGORIES;
+  protected readonly eventLog = createPlaygroundEventLog();
   protected readonly playgroundControls = BAR_CHART_PLAYGROUND_CONTROLS;
 
   protected readonly buildPlaygroundSnippet = (
@@ -78,10 +84,12 @@ export class BarChartPlaygroundPage {
         'legend',
         values.legend === 'auto' ? null : String(values.legend === 'show'),
       ),
+      playgroundBinding('tableToggle', values.tableToggle ? null : 'false'),
       playgroundBinding('valueFormat', values.valueFormat === 'currency' ? 'formatValue' : null),
       playgroundBinding('tooltip', values.tooltip === 'custom' ? 'formatTooltip' : null),
       playgroundBinding('messages', values.messages === 'custom' ? 'messages' : null),
       playgroundBinding('axes', chartAxesAreDefault(values) ? null : 'axes'),
+      playgroundEvent('pointClick', 'onPointClick($event)'),
     ]);
     const lines: string[] = [];
 
@@ -134,6 +142,14 @@ export class BarChartPlaygroundPage {
 
   protected legendOf(values: BarChartPlaygroundValues): boolean | undefined {
     return chartLegendInput(values.legend);
+  }
+
+  protected tableToggleOf(values: BarChartPlaygroundValues): boolean {
+    return values.tableToggle;
+  }
+
+  protected onPointClick(point: KuiChartPointClick): void {
+    this.eventLog.log('pointClick', point);
   }
 
   protected valueFormatOf(

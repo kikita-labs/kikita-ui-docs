@@ -48,6 +48,7 @@ describe('BarChartPage', () => {
       'stacked',
       'orientation',
       'patterns',
+      'point-click',
       'states',
       'data',
       'legend',
@@ -71,7 +72,7 @@ describe('BarChartPage', () => {
     const root = fixture.nativeElement as HTMLElement;
     const charts = [...root.querySelectorAll<HTMLElement>('app-live-preview kui-bar-chart')];
 
-    expect(charts).toHaveLength(7);
+    expect(charts).toHaveLength(8);
     expect(
       charts.some((chart) => chart.querySelector('svg[role="graphics-document"]') !== null),
     ).toBe(true);

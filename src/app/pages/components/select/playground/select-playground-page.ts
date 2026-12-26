@@ -1,11 +1,19 @@
 import { Component, signal } from '@angular/core';
 
-import { KuiDropdown, KuiField, KuiOption, KuiSelect } from '@kikita-labs/ui';
+import {
+  KuiDropdown,
+  KuiField,
+  KuiOption,
+  KuiSelect,
+  type KuiSelectMessages,
+} from '@kikita-labs/ui';
 
 import { ApiPlayground } from '@shared/docs-ui/api-playground';
 import {
   createPlaygroundEventLog,
   definePlaygroundControls,
+  PLAYGROUND_MESSAGES_CONTROL,
+  playgroundBinding,
   playgroundEvent,
   PlaygroundEventLogView,
   type PlaygroundValues,
@@ -16,6 +24,7 @@ import { type CodeTab } from '@shared/docs-ui/code-tabs';
 
 import { SELECT_API_ROWS } from '../select.api-schema';
 import { SELECT_API_DESCRIPTION } from '../select.docs-content';
+import { SELECT_PLAYGROUND_MESSAGES } from './constants';
 
 interface RoleOption {
   readonly value: string;
@@ -43,6 +52,7 @@ const SELECT_PLAYGROUND_CONTROLS = definePlaygroundControls([
     options: ['chips', 'text'],
     defaultValue: 'chips',
   },
+  PLAYGROUND_MESSAGES_CONTROL,
 ] as const);
 
 type SelectPlaygroundValues = PlaygroundValues<typeof SELECT_PLAYGROUND_CONTROLS>;
@@ -90,6 +100,7 @@ export class SelectPlaygroundPage {
       { name: 'disabled', value: values.disabled },
       { name: 'readonly', value: values.readonly },
       { name: 'invalid', value: values.invalid },
+      playgroundBinding('messages', values.messages === 'custom' ? 'messages' : null),
       playgroundEvent('touch', 'onTouch()'),
     ]);
     return [
@@ -110,6 +121,10 @@ export class SelectPlaygroundPage {
 
   protected placeholderOf(values: SelectPlaygroundValues): string {
     return values.placeholder;
+  }
+
+  protected messagesOf(values: SelectPlaygroundValues): Partial<KuiSelectMessages> | undefined {
+    return values.messages === 'custom' ? SELECT_PLAYGROUND_MESSAGES : undefined;
   }
 
   protected invalidOf(values: SelectPlaygroundValues): boolean {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 import { KuiNumberInput } from '@kikita-labs/ui';
 
@@ -8,4 +8,6 @@ import { KuiNumberInput } from '@kikita-labs/ui';
   templateUrl: './basic-number-input-example.html',
   styleUrl: './basic-number-input-example.scss',
 })
-export class BasicNumberInputExample {}
+export class BasicNumberInputExample {
+  protected readonly quantity = signal<number | null>(4);
+}

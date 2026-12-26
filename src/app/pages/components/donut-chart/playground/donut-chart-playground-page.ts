@@ -1,11 +1,14 @@
 import { Component } from '@angular/core';
 
-import { type KuiChartSlice, KuiDonutChart } from '@kikita-labs/ui';
+import { type KuiChartPointClick, type KuiChartSlice, KuiDonutChart } from '@kikita-labs/ui';
 
 import {
   ApiPlayground,
+  createPlaygroundEventLog,
   definePlaygroundControls,
   playgroundBinding,
+  playgroundEvent,
+  PlaygroundEventLogView,
   type PlaygroundValues,
   serializePlaygroundAttributes,
 } from '@shared/docs-ui/api-playground';
@@ -27,19 +30,21 @@ const DONUT_CHART_PLAYGROUND_CONTROLS = definePlaygroundControls([
   { key: 'sliceCount', label: 'slices', kind: 'number', defaultValue: 3 },
   { key: 'patterns', label: 'patterns', kind: 'boolean', defaultValue: false },
   ...CHART_PLAYGROUND_COMMON_CONTROLS,
+  { key: 'tableToggle', label: 'tableToggle', kind: 'boolean', defaultValue: true },
 ] as const);
 
 type DonutChartPlaygroundValues = PlaygroundValues<typeof DONUT_CHART_PLAYGROUND_CONTROLS>;
 
 @Component({
   selector: 'app-donut-chart-playground-page',
-  imports: [ApiPlayground, ApiTable, KuiDonutChart],
+  imports: [ApiPlayground, ApiTable, KuiDonutChart, PlaygroundEventLogView],
   templateUrl: './donut-chart-playground-page.html',
   styleUrl: './donut-chart-playground-page.scss',
 })
 export class DonutChartPlaygroundPage {
   protected readonly apiDescription = DONUT_CHART_API_DESCRIPTION;
   protected readonly apiRows = DONUT_CHART_API_ROWS;
+  protected readonly eventLog = createPlaygroundEventLog();
   protected readonly playgroundControls = DONUT_CHART_PLAYGROUND_CONTROLS;
 
   protected readonly buildPlaygroundSnippet = (
@@ -55,9 +60,11 @@ export class DonutChartPlaygroundPage {
         'legend',
         values.legend === 'auto' ? null : String(values.legend === 'show'),
       ),
+      playgroundBinding('tableToggle', values.tableToggle ? null : 'false'),
       playgroundBinding('valueFormat', values.valueFormat === 'currency' ? 'formatValue' : null),
       playgroundBinding('tooltip', values.tooltip === 'custom' ? 'formatTooltip' : null),
       playgroundBinding('messages', values.messages === 'custom' ? 'messages' : null),
+      playgroundEvent('pointClick', 'onPointClick($event)'),
     ]);
     const lines: string[] = [];
 
@@ -102,6 +109,14 @@ export class DonutChartPlaygroundPage {
 
   protected legendOf(values: DonutChartPlaygroundValues): boolean | undefined {
     return chartLegendInput(values.legend);
+  }
+
+  protected tableToggleOf(values: DonutChartPlaygroundValues): boolean {
+    return values.tableToggle;
+  }
+
+  protected onPointClick(point: KuiChartPointClick): void {
+    this.eventLog.log('pointClick', point);
   }
 
   protected valueFormatOf(

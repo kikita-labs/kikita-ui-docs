@@ -91,10 +91,11 @@
       <li>
         Field controls (<code>kuiInput</code>, <code>kuiTextarea</code>,
         <code>kuiNumberInput</code>, <code>kuiColorInput</code>, <code>kuiCheckbox</code>,
-        <code>kuiRadio</code>, <code>kuiSwitch</code>) have their own key, and an explicit size on
-        the parent <code>kui-field</code> wins over the control key: local size, then the parent
-        field local size, then <code>defaults.&lt;control&gt;.size</code>, then
-        <code>defaults.field.size</code>, then <code>defaults.size</code>, then <code>md</code>.
+        <code>kuiRadio</code>, <code>kuiSwitch</code>, <code>kui-otp-input</code>) have their own
+        key, and an explicit size on the parent <code>kui-field</code> wins over the control key:
+        local size, then the parent field local size, then
+        <code>defaults.&lt;control&gt;.size</code>, then <code>defaults.field.size</code>, then
+        <code>defaults.size</code>, then <code>md</code>.
       </li>
       <li>
         <code>kuiSlider</code> does not read the parent field. <code>kui-field</code> resolves local
@@ -132,8 +133,10 @@
         Tooltip: local <code>triggerType</code>, then <code>defaults.tooltip.triggerType</code>,
         then <code>auto</code>. <code>auto</code> shows on mouse hover and keyboard focus and
         toggles on touch tap, <code>hover</code> disables touch taps, <code>click</code> uses click
-        or keyboard activation everywhere and <code>none</code> disables the directive. Tooltip
-        content stays supplemental; use a popover for links or buttons.
+        or keyboard activation everywhere and <code>none</code> disables the directive.
+        <code>defaults.tooltip.showDelay</code> is the time in ms the pointer rests on a trigger
+        before the tooltip shows; keyboard focus and a tap show it at once. Tooltip content stays
+        supplemental; use a popover for links or buttons.
       </li>
     </ul>
   </app-doc-section>
@@ -167,8 +170,9 @@
     <app-api-table label="Calendar, time, carousel and pagination defaults" [rows]="dataRows" />
 
     <p class="defaults-page__note">
-      A date picker renders a calendar inside its panel, so a <code>defaults.calendar</code> entry
-      reaches it unless the panel sets the input itself.
+      <code>firstDayOfWeek</code> is a number from 0 (Sunday) to 6 (Saturday) and chooses the first
+      column independently of the locale. A date picker renders a calendar inside its panel, so a
+      <code>defaults.calendar</code> entry reaches it unless the panel sets the input itself.
     </p>
   </app-doc-section>
 
@@ -177,6 +181,12 @@
     description="Every remaining primitive has a key. Each option resolves as local input, then defaults, then the built-in default; size follows the size chain above."
   >
     <app-api-table label="Keys of the remaining primitives" [rows]="otherRows" />
+
+    <p class="defaults-page__note">
+      <code>tableToggle</code> set to <code>false</code> hides the button that switches a chart to
+      its data table. The table is the text alternative of the graphic, so hide it only where the
+      page offers the same data as text elsewhere.
+    </p>
 
     <p class="defaults-page__note">
       Not configurable on purpose: values, open and loading state, <code>disabled</code>,

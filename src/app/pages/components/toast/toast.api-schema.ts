@@ -24,14 +24,14 @@ export const TOAST_API_ROWS: readonly ApiTableRow[] = [
     type: 'string | undefined',
     defaultValue: '-',
     description:
-      'Label for the inline action button. Clicking it emits once on KuiToastRef.action$.',
+      'Label for the inline action button. Clicking it emits on KuiToastRef.action$ and closes the toast.',
   },
   {
     name: 'duration',
     type: 'number',
     defaultValue: '5000',
     description:
-      'Auto-dismiss delay in ms. Ignored when persistent is true. App-wide default overridable via defaults.toast.',
+      'Auto-dismiss delay in ms; Infinity keeps the toast open. Ignored when persistent is true. App-wide default overridable via defaults.toast.',
   },
   {
     name: 'persistent',
@@ -107,7 +107,8 @@ export const TOAST_API_ROWS: readonly ApiTableRow[] = [
     name: 'KuiToastRef.action$',
     type: 'Observable<void>',
     defaultValue: '-',
-    description: 'Emits once when the action button is clicked, then completes.',
+    description:
+      'Emits once when the action button is clicked, then completes, and the toast closes. A handler that calls update() right away keeps the toast open and action$ active.',
   },
   {
     name: 'KuiToast.dismiss(id)',
@@ -148,5 +149,11 @@ export const TOAST_API_ROWS: readonly ApiTableRow[] = [
     defaultValue: '-',
     description:
       'Shape of defaults.toast: position, duration, maxVisible, showProgress, closable, showIcon and closeIcon.',
+  },
+  {
+    name: 'provideKuiToastOptions(options)',
+    type: '(opts: KuiToastOptions) => Provider[]',
+    defaultValue: '-',
+    description: 'Deprecated, removed in 3.0. Use provideKuiDefaults({ toast }).',
   },
 ];

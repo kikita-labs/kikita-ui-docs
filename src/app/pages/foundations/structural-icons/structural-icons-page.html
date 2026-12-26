@@ -128,6 +128,20 @@
   </app-doc-section>
 
   <app-doc-section
+    heading="Typed icon names"
+    description="Content icons are the ones you pass by name, for example to kui-icon. The type of such a name, KuiIconName, is string until the application declares its names."
+  >
+    <app-code-tabs [tabs]="typedNameTabs" />
+
+    <p class="structural-icons-page__note">
+      Declare every name you use once, in a file that TypeScript compiles. A misspelled name is then
+      a compile error and the editor completes the known ones; resolvers and registries passed to
+      <code>provideKuiIcons</code> use the same type. The roles and slots above are typed already
+      and need no declaration.
+    </p>
+  </app-doc-section>
+
+  <app-doc-section
     heading="Not supported"
     description="Use a subtree and provideKuiDefaults for per-instance needs."
   >

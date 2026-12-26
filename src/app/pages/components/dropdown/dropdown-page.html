@@ -81,6 +81,11 @@
         Options render <code>role="option"</code> inside the panel. Disabled options expose
         <code>aria-disabled="true"</code> and are skipped by selection.
       </li>
+      <li>
+        In an option list, <code>ArrowDown</code> and <code>ArrowUp</code> move between options,
+        <code>Home</code> and <code>End</code> go to the first and last one, and typing the first
+        letters of an option moves focus to it. Disabled options are skipped.
+      </li>
       <li><code>Escape</code> closes the panel.</li>
       <li>
         <code>Enter</code> and <code>Space</code> select the focused option; by default (<code
@@ -89,8 +94,8 @@
         true) selection also closes the panel.
       </li>
       <li>
-        <code>Tab</code> closes the panel without stealing focus back from the next tabbable
-        element.
+        <code>Tab</code> in a <code>listbox</code> panel closes it and moves on to the element after
+        the trigger.
       </li>
       <li>
         The panel closes itself if its anchor scrolls fully out of the viewport instead of following

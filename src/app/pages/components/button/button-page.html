@@ -120,8 +120,10 @@
       </li>
       <li>
         A disabled button uses the native <code>disabled</code> attribute. A disabled anchor gets
-        <code>aria-disabled="true"</code>, is removed from the tab order and suppresses navigation.
+        <code>aria-disabled="true"</code>, is removed from the tab order, suppresses navigation and
+        does not run <code>(click)</code> handlers.
       </li>
+      <li>A <code>tabindex</code> written on the host is kept while the control is enabled.</li>
       <li>
         <code>loading</code> keeps the button's original content in layout, centers a spinner over
         it, sets <code>aria-busy="true"</code>, and behaves like <code>disabled</code> until it

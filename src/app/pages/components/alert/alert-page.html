@@ -81,7 +81,7 @@
 
   <app-doc-section
     heading="Accessibility"
-    description="The alert is a static region, not an overlay, and its announcement depends on severity."
+    description="The alert is a static region, not an overlay, and its announcement depends on severity unless you set live."
   >
     <ul class="alert-page__notes">
       <li>
@@ -89,6 +89,12 @@
         <code>aria-live="assertive"</code>; every other appearance uses
         <code>role="status"</code> with <code>aria-live="polite"</code>. Both are
         <code>aria-atomic="true"</code>.
+      </li>
+      <li>
+        <code>live</code> overrides that choice: <code>assertive</code> gives
+        <code>role="alert"</code>, <code>polite</code> gives <code>role="status"</code>, and
+        <code>off</code> gives <code>role="note"</code> without an announcement. Use
+        <code>off</code> for an alert that is part of the page from the start.
       </li>
       <li>The alert itself is not in the tab order; only its action and close buttons are.</li>
       <li>

@@ -9,13 +9,13 @@ export const NUMBER_INPUT_EXAMPLE_SOURCES = {
       label: "HTML",
       filename: "basic-number-input-example.html",
       language: "html",
-      code: "<input type=\"number\" kuiNumberInput min=\"0\" max=\"100\" aria-label=\"Quantity\" value=\"4\" />\n<input\n  type=\"number\"\n  kuiNumberInput\n  size=\"sm\"\n  min=\"0\"\n  max=\"10\"\n  aria-label=\"Small quantity\"\n  value=\"2\"\n/>\n<input\n  type=\"number\"\n  kuiNumberInput\n  disabled\n  min=\"0\"\n  max=\"10\"\n  aria-label=\"Disabled quantity\"\n  value=\"3\"\n/>",
+      code: "<input type=\"number\" kuiNumberInput min=\"0\" max=\"100\" aria-label=\"Quantity\" [(value)]=\"quantity\" />\n<input\n  type=\"number\"\n  kuiNumberInput\n  size=\"sm\"\n  min=\"0\"\n  max=\"10\"\n  aria-label=\"Small quantity\"\n  value=\"2\"\n/>\n<input\n  type=\"number\"\n  kuiNumberInput\n  disabled\n  min=\"0\"\n  max=\"10\"\n  aria-label=\"Disabled quantity\"\n  value=\"3\"\n/>",
     },
     {
       label: "TS",
       filename: "basic-number-input-example.ts",
       language: "ts",
-      code: "import { Component } from '@angular/core';\n\nimport { KuiNumberInput } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-basic-number-input-example',\n  imports: [KuiNumberInput],\n  templateUrl: './basic-number-input-example.html',\n  styleUrl: './basic-number-input-example.scss',\n})\nexport class BasicNumberInputExample {}",
+      code: "import { Component, signal } from '@angular/core';\n\nimport { KuiNumberInput } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-basic-number-input-example',\n  imports: [KuiNumberInput],\n  templateUrl: './basic-number-input-example.html',\n  styleUrl: './basic-number-input-example.scss',\n})\nexport class BasicNumberInputExample {\n  protected readonly quantity = signal<number | null>(4);\n}",
     },
     {
       label: "SCSS",

@@ -49,6 +49,7 @@ const TABS_PLAYGROUND_CONTROLS = definePlaygroundControls([
   { key: 'tab3Label', label: 'tab 3 label', kind: 'string', defaultValue: 'Logs' },
   { key: 'controlsPanels', label: 'controlsPanels', kind: 'boolean', defaultValue: true },
   { key: 'showError', label: 'tab 2 hasError', kind: 'boolean', defaultValue: false },
+  { key: 'tab3Disabled', label: 'tab 3 disabled', kind: 'boolean', defaultValue: false },
 ] as const);
 
 type TabsPlaygroundValues = PlaygroundValues<typeof TABS_PLAYGROUND_CONTROLS>;
@@ -101,7 +102,7 @@ export class TabsPlaygroundPage {
     const code = `<kui-tabs [(value)]="activeTab"${tabsAttrs ? ` ${tabsAttrs}` : ''}>
   <button kuiTab value="overview">${escapePlaygroundHtml(tab1Label)}</button>
   <button kuiTab value="settings"${showError ? ` hasError errorLabel="Contains errors"` : ''}>${escapePlaygroundHtml(tab2Label)}</button>
-  <button kuiTab value="logs">${escapePlaygroundHtml(tab3Label)}</button>${panels}
+  <button kuiTab value="logs"${values.tab3Disabled ? ` disabled` : ''}>${escapePlaygroundHtml(tab3Label)}</button>${panels}
 </kui-tabs>`;
 
     return [
@@ -135,6 +136,10 @@ export class TabsPlaygroundPage {
 
   protected showErrorOf(values: TabsPlaygroundValues): boolean {
     return values.showError;
+  }
+
+  protected tab3DisabledOf(values: TabsPlaygroundValues): boolean {
+    return values.tab3Disabled;
   }
 
   protected labelOf(

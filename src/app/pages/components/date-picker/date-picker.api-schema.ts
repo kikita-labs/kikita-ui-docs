@@ -11,25 +11,29 @@ export const DATE_PICKER_API_ROWS: readonly ApiTableRow[] = [
     name: '[(value)]',
     type: 'Date | null',
     defaultValue: 'null',
-    description: 'Selected date. Bind the same signal to the paired calendar.',
+    description:
+      'Selected date. A sibling kui-calendar in the same field is wired automatically. Empty text sets null; unreadable text keeps the last valid date.',
   },
   {
     name: '[(viewDate)]',
     type: 'Date',
     defaultValue: 'current month',
-    description: 'Visible calendar month. Bind on both input and calendar for live month sync.',
+    description:
+      'Visible calendar month. Follows the month of value until another month is chosen, and defaults to the current month. A sibling kui-calendar in the same field is wired both ways.',
   },
   {
     name: 'minDate / maxDate',
     type: 'Date | undefined',
     defaultValue: 'undefined',
-    description: 'Inclusive bounds for typed values and linked calendar cells.',
+    description:
+      'Inclusive bounds for typed values and linked calendar cells. A bound that is not set here is left to the calendar.',
   },
   {
     name: 'clearable',
     type: 'boolean | undefined',
-    defaultValue: 'field option',
-    description: 'Shows a clear action when the input has a value.',
+    defaultValue: 'undefined',
+    description:
+      'Shows a clear action when the input has a value. Falls back to defaults.datePicker.clearable, then defaults.field.clearable, then true.',
   },
   {
     name: 'disabled',
@@ -53,7 +57,8 @@ export const DATE_PICKER_API_ROWS: readonly ApiTableRow[] = [
     name: 'errors / touched / touch',
     type: 'Signal Forms control contract',
     defaultValue: '-',
-    description: 'Integrates with Angular Signal Forms validation and touched state.',
+    description:
+      'Integrates with Angular Signal Forms validation and touched state. touch is emitted when the popover closes or focus leaves the control.',
   },
   {
     name: 'placeholder',

@@ -4,7 +4,10 @@ import { KuiSlider, type KuiSliderColor, type KuiSliderSize } from '@kikita-labs
 
 import { ApiPlayground } from '@shared/docs-ui/api-playground';
 import {
+  createPlaygroundEventLog,
   definePlaygroundControls,
+  playgroundBinding,
+  PlaygroundEventLogView,
   type PlaygroundValues,
   serializePlaygroundAttributes,
 } from '@shared/docs-ui/api-playground';
@@ -31,6 +34,13 @@ const SLIDER_PLAYGROUND_CONTROLS = definePlaygroundControls([
   },
   { key: 'minLabel', label: 'minLabel', kind: 'string', defaultValue: '' },
   { key: 'maxLabel', label: 'maxLabel', kind: 'string', defaultValue: '' },
+  {
+    key: 'formatValue',
+    label: 'formatValue',
+    kind: 'enum',
+    options: ['none', 'percent'],
+    defaultValue: 'none',
+  },
   { key: 'min', label: 'min', kind: 'number', defaultValue: 0 },
   { key: 'max', label: 'max', kind: 'number', defaultValue: 100 },
   { key: 'step', label: 'step', kind: 'number', defaultValue: 1 },
@@ -43,7 +53,7 @@ type SliderPlaygroundValues = PlaygroundValues<typeof SLIDER_PLAYGROUND_CONTROLS
 
 @Component({
   selector: 'app-slider-playground-page',
-  imports: [ApiPlayground, ApiTable, KuiSlider],
+  imports: [ApiPlayground, ApiTable, KuiSlider, PlaygroundEventLogView],
   templateUrl: './slider-playground-page.html',
   styleUrl: './slider-playground-page.scss',
 })
@@ -51,7 +61,10 @@ export class SliderPlaygroundPage {
   protected readonly apiDescription = SLIDER_API_DESCRIPTION;
   protected readonly apiRows = SLIDER_API_ROWS;
 
+  protected readonly eventLog = createPlaygroundEventLog();
   protected readonly playgroundControls = SLIDER_PLAYGROUND_CONTROLS;
+
+  protected readonly asPercent = (value: number): string => `${value} %`;
 
   protected readonly buildPlaygroundSnippet = (
     values: SliderPlaygroundValues,
@@ -65,6 +78,7 @@ export class SliderPlaygroundPage {
       { name: 'size', value: values.size, defaultValue: 'md' },
       { name: 'minLabel', value: values.minLabel },
       { name: 'maxLabel', value: values.maxLabel },
+      playgroundBinding('formatValue', values.formatValue === 'percent' ? 'asPercent' : null),
       { name: 'disabled', value: values.disabled },
       { name: 'invalid', value: values.invalid },
     ]);
@@ -94,6 +108,10 @@ export class SliderPlaygroundPage {
     return values.maxLabel;
   }
 
+  protected formatValueOf(values: SliderPlaygroundValues): ((value: number) => string) | undefined {
+    return values.formatValue === 'percent' ? this.asPercent : undefined;
+  }
+
   protected minOf(values: SliderPlaygroundValues): number {
     return values.min;
   }
@@ -116,5 +134,9 @@ export class SliderPlaygroundPage {
 
   protected invalidOf(values: SliderPlaygroundValues): boolean {
     return values.invalid;
+  }
+
+  protected onValueChange(value: number): void {
+    this.eventLog.log('valueChange', value);
   }
 }

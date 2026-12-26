@@ -8,4 +8,6 @@ import { KuiField, KuiSlider } from '@kikita-labs/ui';
   templateUrl: './slider-range-example.html',
   styleUrl: './slider-range-example.scss',
 })
-export class SliderRangeExample {}
+export class SliderRangeExample {
+  protected readonly asSpeed = (value: number): string => `${value}x`;
+}

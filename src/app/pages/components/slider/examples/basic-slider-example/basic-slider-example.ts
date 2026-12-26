@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 import { KuiField, KuiSlider } from '@kikita-labs/ui';
 
@@ -8,4 +8,6 @@ import { KuiField, KuiSlider } from '@kikita-labs/ui';
   templateUrl: './basic-slider-example.html',
   styleUrl: './basic-slider-example.scss',
 })
-export class BasicSliderExample {}
+export class BasicSliderExample {
+  protected readonly volume = signal(60);
+}

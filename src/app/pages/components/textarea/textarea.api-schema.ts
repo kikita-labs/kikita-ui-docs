@@ -6,7 +6,7 @@ export const TEXTAREA_API_ROWS: readonly ApiTableRow[] = [
     type: `'xs' | 'sm' | 'md' | 'lg' | undefined`,
     defaultValue: 'undefined',
     description:
-      'Textarea height and spacing size, mapped to Kikita UI control tokens. Resolved from defaults.textarea.size, then the parent field, then the global defaults.size, then md.',
+      'Textarea height and spacing. Without it: the size set on the parent kui-field, then defaults.textarea.size, then the size the field resolves from its own defaults, then the global defaults.size, then md.',
   },
   {
     name: 'invalid',

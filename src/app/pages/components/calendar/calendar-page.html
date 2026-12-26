@@ -51,8 +51,9 @@
       </li>
       <li>
         <code>viewDate</code> (a first-of-month date, two-way) moves the displayed month from the
-        outside. <code>showPrevNav</code> and <code>showNextNav</code> hide one navigation control
-        for two linked calendars a month apart.
+        outside. Left unbound, the calendar opens on the month of <code>value</code>, also when the
+        value arrives later, and stays where the user navigates. <code>showPrevNav</code> and
+        <code>showNextNav</code> hide one navigation control for two linked calendars a month apart.
       </li>
       <li>
         Placed next to <code>input[kuiDatePicker]</code> in the same <code>kui-field</code>, the
@@ -74,8 +75,9 @@
     <ul class="calendar-page__notes">
       <li>
         The function is called with every rendered date, including the muted days of the
-        neighbouring months, and returns class names separated by spaces or an empty string. Signals
-        read inside it are tracked, so the grid updates when they change.
+        neighbouring months, and returns class names separated by spaces, or
+        <code>undefined</code> for a day without any. Signals read inside it are tracked, so the
+        grid updates when they change.
       </li>
       <li>
         Style the class from a global stylesheet (the example turns view encapsulation off).
@@ -87,7 +89,7 @@
         A class is not announced by assistive technology: do not let colour be the only way to learn
         what a date means.
       </li>
-      <li><code>kui-calendar-range</code> has no <code>dayClass</code> input.</li>
+      <li><code>kui-calendar-range</code> has the same <code>dayClass</code> input.</li>
     </ul>
   </app-doc-section>
 
@@ -110,6 +112,11 @@
         Day buttons are named with the full localized date, for example
         <code>Saturday, October 3, 2026</code>, and the weekend follows the locale (a Friday and
         Saturday weekend in <code>he-IL</code>).
+      </li>
+      <li>
+        <code>firstDayOfWeek</code>, from 0 (Sunday) to 6 (Saturday), chooses the first column
+        independently of the locale. Set <code>defaults.calendar.firstDayOfWeek</code> for the whole
+        application.
       </li>
       <li>
         <code>messages</code> overrides the calendar texts for one instance; it wins over scoped and
@@ -148,8 +155,9 @@
         <code>aria-current="date"</code> and disabled dates <code>aria-disabled</code>.
       </li>
       <li>
-        One day is in the tab order at a time: the selected date when it is in the displayed month,
-        otherwise today when visible, otherwise the first day of the month.
+        One day is in the tab order at a time: the last focused day when it is in the displayed
+        month, otherwise the selected date, otherwise today when visible, otherwise the first day of
+        the month.
       </li>
       <li>
         Keyboard: <code>ArrowLeft</code> and <code>ArrowRight</code> move a day,
@@ -159,7 +167,8 @@
         <code>Space</code> selects. Focus follows into the next month.
       </li>
       <li>
-        Month and year changes are announced through an <code>aria-live="polite"</code> region.
+        The new month, year or decade is announced after every navigation through an
+        <code>aria-live="polite"</code> region.
       </li>
       <li>
         Provide nearby text or a surrounding field label when the calendar appears in a larger form.

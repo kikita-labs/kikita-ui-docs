@@ -20,7 +20,7 @@ export const RADIO_SIGNAL_FORMS_TABS: readonly CodeTab[] = [
     language: 'html',
     code: `<kui-field label="Plan" hint="Choose a billing plan">
   <label>
-    <input kuiRadio type="radio" name="plan" value="pro" [formField]="billingForm.plan" />
+    <input kuiRadio type="radio" value="pro" [formField]="billingForm.plan" />
     Pro
   </label>
 </kui-field>`,

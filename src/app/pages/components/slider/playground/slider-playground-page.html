@@ -16,15 +16,19 @@
       [attr.max]="maxOf(playground.values())"
       [attr.step]="stepOf(playground.values())"
       [value]="valueOf(playground.values())"
+      (valueChange)="onValueChange($event)"
       [color]="colorOf(playground.values())"
       [size]="sizeOf(playground.values())"
       [minLabel]="minLabelOf(playground.values())"
       [maxLabel]="maxLabelOf(playground.values())"
+      [formatValue]="formatValueOf(playground.values())"
       [attr.disabled]="disabledOf(playground.values()) ? '' : null"
       [invalid]="invalidOf(playground.values())"
       aria-label="Slider playground preview"
     />
   </app-api-playground>
+
+  <app-playground-event-log [log]="eventLog" label="Slider events" />
 
   <app-api-table label="Slider API" [rows]="apiRows" />
   <p class="slider-playground-page__note">{{ apiDescription }}</p>

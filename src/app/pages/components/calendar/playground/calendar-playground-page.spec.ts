@@ -73,6 +73,20 @@ describe('CalendarPlaygroundPage', () => {
     );
   });
 
+  it('starts the week on the chosen day', () => {
+    const root = fixture.nativeElement as HTMLElement;
+
+    option('saturday')?.click();
+    fixture.detectChanges();
+
+    expect(
+      root.querySelector('app-api-playground-viewport [role="columnheader"]')?.getAttribute('abbr'),
+    ).toBe('Saturday');
+    expect(root.querySelector('.code-tabs__fallback code')?.textContent).toContain(
+      '[firstDayOfWeek]="6"',
+    );
+  });
+
   it('logs value changes and omits default navigation attributes', () => {
     const root = fixture.nativeElement as HTMLElement;
     const day = root.querySelector<HTMLButtonElement>(

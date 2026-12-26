@@ -364,3 +364,81 @@ export const TOKENS_REMOVED_ROWS = [
   },
   { name: '--kui-select-radius', type: '--kui-input-radius', description: 'Select corner radius.' },
 ] as const satisfies readonly ApiTableRow[];
+
+export const TOKENS_DEPRECATED_ROWS = [
+  {
+    name: '--kui-color-on-fill',
+    type: '--kui-color-<role>-on-fill',
+    description: 'A constant white; the replacement is readable on each fill.',
+  },
+  {
+    name: '--kui-color-primary-focus-ring',
+    type: '--kui-color-focus',
+    description: 'A translucent halo; focus is a solid outline.',
+  },
+  {
+    name: '--kui-chart-height-sm',
+    type: 'the size input of the chart',
+    description: 'The size input sets the plot height.',
+  },
+  {
+    name: '--kui-chart-height-md',
+    type: 'the size input of the chart',
+    description: 'The size input sets the plot height.',
+  },
+  {
+    name: '--kui-chart-height-lg',
+    type: 'the size input of the chart',
+    description: 'The size input sets the plot height.',
+  },
+  {
+    name: '--kui-chart-donut-thickness',
+    type: 'no replacement',
+    description: 'It never had an effect.',
+  },
+  {
+    name: '--kui-chart-tooltip-bg',
+    type: '--kui-tooltip-bg',
+    description: 'Charts use the shared tooltip.',
+  },
+  {
+    name: '--kui-chart-tooltip-text',
+    type: '--kui-tooltip-fg',
+    description: 'Charts use the shared tooltip.',
+  },
+  {
+    name: '--kui-chart-tooltip-border',
+    type: 'no replacement',
+    description: 'The tooltip has no border.',
+  },
+  {
+    name: '--kui-chart-tooltip-radius',
+    type: '--kui-tooltip-radius',
+    description: 'Charts use the shared tooltip.',
+  },
+  {
+    name: '--kui-seg-item-shadow-active',
+    type: 'no replacement',
+    description: 'It never had an effect.',
+  },
+  {
+    name: '--kui-select-dropdown-bg',
+    type: '--kui-dropdown-bg',
+    description: 'Select uses the shared dropdown panel.',
+  },
+  {
+    name: '--kui-select-option-selected-bg',
+    type: '--kui-listbox-option-bg-selected',
+    description: 'Select options are shared listbox options.',
+  },
+  {
+    name: '--kui-select-option-selected-fg',
+    type: '--kui-listbox-option-color-selected',
+    description: 'Select options are shared listbox options.',
+  },
+  {
+    name: '--kui-skeleton-gap',
+    type: 'a gap on your own layout',
+    description: 'Set the gap on your own layout.',
+  },
+] as const satisfies readonly ApiTableRow[];

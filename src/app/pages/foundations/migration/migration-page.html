@@ -400,6 +400,46 @@
   </app-doc-section>
 
   <app-doc-section
+    heading="Prepare for 3.0"
+    description="Everything in this section works in every 2.x release and is removed in 3.0, so you can replace it at any time before that."
+  >
+    <app-code-tabs [tabs]="deprecationTabs" />
+
+    <ul class="migration-page__notes">
+      <li>
+        <code>ng update</code> to 2.2 or later runs <code>report-deprecations</code>. It names each
+        deprecated export, template attribute, input and token per file, with its replacement, and
+        changes nothing. Run the command above to repeat the report.
+      </li>
+      <li>
+        Deprecated CSS custom properties, among them the chart height and tooltip tokens and the
+        Select dropdown tokens, are listed with their replacements on the Tokens page.
+      </li>
+    </ul>
+
+    <app-api-table label="Names removed in 3.0" [rows]="deprecatedRows" />
+
+    <ul class="migration-page__notes">
+      <li>
+        Type changes that wait for 3.0: <code>expandedItems</code> of <code>kui-accordion</code> and
+        <code>checkedIds</code> and <code>expandedIds</code> of <code>kui-tree</code> become
+        <code>readonly string[]</code> models, so a signal bound to them has to be typed
+        <code>readonly string[]</code>.
+      </li>
+      <li>
+        <code>sortedData()</code>, <code>selectionChange</code> and <code>selectedChange</code> of
+        <code>kuiTable</code> will give <code>readonly T[]</code>.
+      </li>
+    </ul>
+
+    <p class="migration-page__note">
+      <a [href]="docUrlRemovalsV3" target="_blank" rel="noopener noreferrer"
+        >The full list of removals planned for 3.0 in the library repository</a
+      >
+    </p>
+  </app-doc-section>
+
+  <app-doc-section
     heading="Verify the upgrade"
     description="Work through these checks in order after the automatic migration."
   >

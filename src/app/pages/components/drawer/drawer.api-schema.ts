@@ -3,10 +3,10 @@ import { type ApiTableRow } from '@shared/docs-ui/api-table';
 export const DRAWER_API_ROWS: readonly ApiTableRow[] = [
   {
     name: 'kuiDrawer(component, config?)',
-    type: '(component: Type<TComponent>, config?: Omit<KuiDrawerConfig, "data">) => (data: TData) => Observable<TResult | undefined>',
+    type: '(component: Type<TComponent>, config?: Omit<KuiDrawerConfig, "data">) => (data: TData) => KuiDrawerRef<TResult>',
     defaultValue: '-',
     description:
-      'Inject-function factory. Call once per injection context to get a typed opener bound to that component.',
+      'Inject-function factory. Call once per injection context to get a typed opener bound to that component. Each call of the opener returns a KuiDrawerRef.',
   },
   {
     name: 'KuiDrawerHost<TResult, TData>',
@@ -93,11 +93,32 @@ export const DRAWER_API_ROWS: readonly ApiTableRow[] = [
       'Shows the .kui-drawer-close button the container renders automatically, absolutely positioned top-right of the panel.',
   },
   {
+    name: 'KuiDrawerConfig.panelClass',
+    type: 'string | string[] | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Class or classes for the overlay element around this drawer, for example to set --kui-drawer-* tokens for one drawer. Declare them in a global stylesheet: the overlay is outside your component.',
+  },
+  {
     name: 'KuiDrawerRef<TResult>',
-    type: 'class',
+    type: 'class extends Observable<TResult | undefined>',
     defaultValue: '-',
     description:
-      'Return type of kuiDrawer(component, config). Calling it with data opens the drawer and returns Observable<TResult | undefined>.',
+      'An open drawer, returned by the opener. Subscribe to it for the result: it emits once when the drawer closes, then completes.',
+  },
+  {
+    name: 'KuiDrawerRef.close(result?)',
+    type: '(result?: TResult) => void',
+    defaultValue: '-',
+    description:
+      'Closes the drawer from the place that opened it, with an optional result. Does nothing when it is already closing.',
+  },
+  {
+    name: 'KuiDrawerRef.afterClosed()',
+    type: '() => Observable<TResult | undefined>',
+    defaultValue: '-',
+    description:
+      'The same result as a plain observable: emits once when the drawer closes, then completes.',
   },
   {
     name: '.kui-drawer-header / .kui-drawer-title / .kui-drawer-subtitle',

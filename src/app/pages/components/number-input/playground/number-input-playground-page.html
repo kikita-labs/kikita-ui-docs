@@ -18,12 +18,16 @@
       [max]="maxOf(playground.values())"
       [step]="stepOf(playground.values())"
       [value]="valueOf(playground.values())"
+      (valueChange)="onValueChange($event)"
       [invalid]="invalidOf(playground.values())"
+      [messages]="messagesOf(playground.values())"
       [disabled]="disabledOf(playground.values())"
       [readOnly]="readonlyOf(playground.values())"
       aria-label="Quantity"
     />
   </app-api-playground>
+
+  <app-playground-event-log [log]="eventLog" label="Number input events" />
 
   <app-api-table label="Number Input API" [rows]="apiRows" />
   <p class="number-input-playground-page__note">{{ apiDescription }}</p>

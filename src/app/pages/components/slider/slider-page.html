@@ -15,7 +15,7 @@
 
   <app-doc-section
     heading="Usage"
-    description="Use native range input semantics first. Prefer a wrapping kui-field for visible labels and helper text instead of hand-written labels or description ids."
+    description="Use native range input semantics first. Prefer a wrapping kui-field for visible labels and helper text instead of hand-written labels or description ids. Bind a signal of number with [(value)]."
   >
     <app-playground-route-button docSectionActions />
 
@@ -28,7 +28,7 @@
   <app-doc-section
     anchor="min-max-step"
     heading="Min, max, and step"
-    description="min, max, step, and value are native range attributes. kuiSlider reads them directly to size the fill and thumb."
+    description="min, max, step, and value are native range attributes. kuiSlider reads them directly to size the fill and thumb. formatValue adds a unit to the value in the tooltip and in aria-valuetext."
   >
     <app-live-preview previewLabel="Range constraints">
       <app-slider-range-example />
@@ -82,12 +82,17 @@
         When projected inside <code>kui-field</code>, <code>kuiSlider</code> inherits the field id,
         <code>aria-describedby</code>, and <code>aria-invalid</code>.
       </li>
+      <li>
+        <code>formatValue</code> sets the tooltip text and <code>aria-valuetext</code> together, so
+        screen readers announce the same unit. An <code>aria-valuetext</code> in the template is
+        kept when there is no <code>formatValue</code>.
+      </li>
       <li>Use <code>invalid</code> only when the slider is outside field error wiring.</li>
       <li>
-        The default tooltip shows the current numeric value on hover, and also on keyboard focus and
-        while adjusting with the keyboard, so arrow-key users see what they set. It is hoverable and
-        <code>Escape</code> dismisses it (WCAG 1.4.13). A non-empty <code>kuiTooltip</code> on the
-        same host overrides it with static text.
+        The default tooltip shows the current value, with the precision of <code>step</code>, on
+        hover, and also on keyboard focus and while adjusting with the keyboard, so arrow-key users
+        see what they set. It is hoverable and <code>Escape</code> dismisses it (WCAG 1.4.13). A
+        non-empty <code>kuiTooltip</code> on the same host overrides it with static text.
       </li>
       <li>
         Disabled sliders get native disabled semantics, and the track, fill and thumb stay visible
@@ -119,10 +124,7 @@
         (<code>--kui-slider-thumb-size</code>, <code>--kui-slider-track-size</code>) and shadow
         tokens.
       </li>
-      <li>
-        A required <code>kui-field</code> sets <code>aria-required</code>, and the slider is covered
-        by forced-colors.
-      </li>
+      <li>The slider is covered by forced-colors.</li>
     </ul>
   </app-doc-section>
 </article>

@@ -3,10 +3,10 @@ import { type ApiTableRow } from '@shared/docs-ui/api-table';
 export const DIALOG_API_ROWS: readonly ApiTableRow[] = [
   {
     name: 'kuiDialog(component, config?)',
-    type: '(component: Type<TComponent>, config?: Omit<KuiDialogConfig, "data">) => (data: TData) => Observable<TResult | undefined>',
+    type: '(component: Type<TComponent>, config?: Omit<KuiDialogConfig, "data">) => (data: TData) => KuiDialogRef<TResult>',
     defaultValue: '-',
     description:
-      'Inject-function factory. Call once per injection context to get a typed opener bound to that component.',
+      'Inject-function factory. Call once per injection context to get a typed opener bound to that component. Each call of the opener returns a KuiDialogRef.',
   },
   {
     name: 'KuiDialogHost<TResult, TData>',
@@ -83,18 +83,39 @@ export const DIALOG_API_ROWS: readonly ApiTableRow[] = [
       'Shows the .kui-dialog-close button the container renders automatically, absolutely positioned top-right of the panel.',
   },
   {
+    name: 'KuiDialogConfig.panelClass',
+    type: 'string | string[] | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Class or classes for the overlay element around this dialog, for example to set --kui-dialog-* tokens for one dialog. Declare them in a global stylesheet: the overlay is outside your component.',
+  },
+  {
     name: 'KuiDialogRef<TResult>',
-    type: 'class',
+    type: 'class extends Observable<TResult | undefined>',
     defaultValue: '-',
     description:
-      'Return type of kuiDialog(component, config). Calling it with data opens the dialog and returns Observable<TResult | undefined>.',
+      'An open dialog, returned by the opener. Subscribe to it for the result: it emits once when the dialog closes, then completes.',
+  },
+  {
+    name: 'KuiDialogRef.close(result?)',
+    type: '(result?: TResult) => void',
+    defaultValue: '-',
+    description:
+      'Closes the dialog from the place that opened it, with an optional result. Does nothing when it is already closing.',
+  },
+  {
+    name: 'KuiDialogRef.afterClosed()',
+    type: '() => Observable<TResult | undefined>',
+    defaultValue: '-',
+    description:
+      'The same result as a plain observable: emits once when the dialog closes, then completes.',
   },
   {
     name: 'kuiConfirm()',
-    type: '() => (config: KuiConfirmConfig) => Observable<boolean>',
+    type: '() => (config: KuiConfirmConfig) => KuiDialogRef<boolean>',
     defaultValue: '-',
     description:
-      'Inject-function for a pre-built confirmation dialog. No custom component required.',
+      'Inject-function for a pre-built confirmation dialog. No custom component required. The ref emits true when confirmed and also has close().',
   },
   {
     name: 'KuiConfirmConfig.title',

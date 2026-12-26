@@ -39,7 +39,7 @@
   <app-doc-section
     anchor="object-values"
     heading="Object values"
-    description="Select works with object values. Map the selected object to its display text with kuiLabelFn; options keep the object as their value."
+    description="Select works with object values. Map the selected object to its display text with kuiLabelFn; options keep the object as their value. Add compareWith when the selected object and the options are loaded separately, so they match by id instead of by reference."
   >
     <app-live-preview previewLabel="Object value select">
       <app-object-value-select-example />
@@ -86,23 +86,25 @@
       </li>
       <li>
         The clear affordance is a native button named <code>Clear</code>, and the options toggle is
-        named by the <code>kuiSelect.openOptions</code> and <code>kuiSelect.closeOptions</code>
-        messages.
+        named by the <code>select.openOptions</code> and <code>select.closeOptions</code> messages.
+        The toggle is not a tab stop, because the input opens the same list.
       </li>
       <li>
         <code>Enter</code> or <code>Space</code> opens the dropdown and then selects the focused
         option; <code>ArrowDown</code> and <code>ArrowUp</code> open it and focus the first or last
-        option; <code>Escape</code> closes it; <code>Tab</code> closes it through the focused option
-        flow.
+        option; <code>Home</code> and <code>End</code> focus the first and last option, and typed
+        letters the next option that starts with them; <code>Escape</code> closes it;
+        <code>Tab</code> closes it through the focused option flow.
       </li>
       <li>
-        Multiple selected values render removable chip buttons named by the
-        <code>kuiSelect.removeItem</code> message. <code>maxVisibleChips</code> is count-based and
-        does not measure the field width.
+        Multiple selected values render as chips with a remove button named by the
+        <code>select.removeItem</code> message; a disabled or read-only select has no remove
+        buttons. The listbox of a multiple select has <code>aria-multiselectable="true"</code>.
+        <code>maxVisibleChips</code> is count-based and does not measure the field width.
       </li>
       <li>
-        <code>touch</code> is emitted after an opened dropdown closes, which marks the control
-        touched for Signal Forms.
+        <code>touch</code> is emitted when the dropdown closes or focus leaves the control, which
+        marks the control touched for Signal Forms.
       </li>
     </ul>
   </app-doc-section>
@@ -135,7 +137,7 @@
         toggle and the clear button.
       </li>
       <li>
-        The open, close and chip remove button names come from the <code>kuiSelect</code> messages.
+        The open, close and chip remove button names come from the <code>select</code> messages.
       </li>
     </ul>
   </app-doc-section>

@@ -81,6 +81,15 @@ export const INTERNATIONALIZATION_SUBTREE_TABS = [
 })
 export class BookingComponent {}`,
   },
+  {
+    label: 'One instance',
+    filename: 'checkout.html',
+    language: 'html',
+    code: `<kui-stepper [messages]="{ backToStep: backLabel }" [(currentIndex)]="step">
+  <kui-step label="Cart" />
+  <kui-step label="Payment" />
+</kui-stepper>`,
+  },
 ] as const satisfies readonly CodeTab[];
 
 export const INTERNATIONALIZATION_HELPERS_ROWS = [
@@ -131,7 +140,7 @@ export const INTERNATIONALIZATION_AREAS_ROWS = [
     name: 'Calendar',
     type: 'locale',
     description:
-      'Month and weekday names; heading order; first day and weekend from Intl.Locale getWeekInfo (static fallback for older engines); every day button named with its full date.',
+      'Month and weekday names; heading order; first day and weekend from Intl.Locale getWeekInfo (static fallback for older engines), unless firstDayOfWeek sets another first day; every day button named with its full date.',
   },
   {
     name: 'Date Picker',
@@ -208,6 +217,11 @@ export const INTERNATIONALIZATION_REFERENCE_ROWS = [
     name: 'KUI_LOCALE',
     type: 'InjectionToken',
     description: 'Root locale source: request, transfer state, navigator.',
+  },
+  {
+    name: 'startKuiCalendarWeekOn(text, firstDayOfWeek)',
+    type: 'function',
+    description: 'The same calendar text with the week starting on another day (0 is Sunday).',
   },
   {
     name: 'getKuiCalendarLocaleText(locale)',

@@ -11,6 +11,7 @@ export const ACCORDION_DOCS_MANIFEST = {
   exampleIds: [
     'appearance-accordion-example',
     'basic-accordion-example',
+    'header-accordion-example',
     'icon-accordion-example',
     'multi-accordion-example',
   ],

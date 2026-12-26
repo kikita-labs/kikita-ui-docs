@@ -34,5 +34,26 @@ export const LINE_CHART_API_ROWS: readonly ApiTableRow[] = [
   },
   CHART_AXES_API_ROW,
   ...chartSharedApiRows('Line chart'),
+  {
+    name: 'tableToggle',
+    type: 'boolean | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Shows the button that switches to the data table. Falls back to the chart defaults key, then true. The table is the text alternative of the graphic, so hide the button only when the page offers the same data as text elsewhere.',
+  },
+  {
+    name: '(pointClick)',
+    type: 'KuiChartPointClick',
+    defaultValue: '-',
+    description:
+      'Emits the clicked or tapped point, or the focused one on Enter or Space. A click on the empty plot emits nothing. While something listens, each point is a button for assistive technology instead of a graphic.',
+  },
+  {
+    name: 'KuiChartPointClick',
+    type: 'interface',
+    defaultValue: '-',
+    description:
+      'The KuiChartPoint that the tooltip formatter gets, plus seriesId (the id of the series, or its name when it has none) and index, the position of the category in the data given to the chart.',
+  },
   ...CHART_LEGEND_API_ROWS,
 ];

@@ -15,7 +15,7 @@
 
   <app-doc-section
     heading="Usage"
-    description="Wire any element as a trigger with [kuiPopoverFor], then project arbitrary content into the panel."
+    description="Wire any element as a trigger with [kuiPopoverFor], then project arbitrary content into the panel. Bind [(open)] to open and close the panel from code; it opens at the wired trigger."
   >
     <app-playground-route-button docSectionActions />
 
@@ -62,7 +62,7 @@
 
   <app-doc-section
     heading="Accessibility"
-    description="Popover exposes dialog semantics and returns focus to the trigger on close."
+    description="Popover exposes dialog semantics and returns focus to the trigger on close when the user has not moved it."
   >
     <ul class="popover-page__notes">
       <li>
@@ -75,8 +75,8 @@
         <code>aria-haspopup="dialog"</code> on the trigger automatically.
       </li>
       <li>
-        Click mode: <code>Escape</code> or an outside click closes the panel and returns focus to
-        the trigger.
+        Click mode: <code>Escape</code> or an outside click closes the panel. Focus returns to the
+        trigger unless the user already moved it to another control.
       </li>
       <li>
         Hover mode: <code>mouseenter</code> on the trigger opens the panel;

@@ -6,7 +6,7 @@ export const CAROUSEL_API_ROWS: readonly ApiTableRow[] = [
     type: 'number | undefined',
     defaultValue: 'undefined',
     description:
-      'How many slides are visible at once (defaults.carousel.itemsPerView, then 1). Invalid or non-positive static values use 1. The highest reachable index is slideCount - itemsPerView, and the dot picker renders exactly that many dots.',
+      'How many slides are visible at once (defaults.carousel.itemsPerView, then 1). Invalid or non-positive static values use 1. The highest reachable index is slideCount - itemsPerView, and the dot picker renders one dot per position, one more than that.',
   },
   {
     name: 'loop',
@@ -20,7 +20,7 @@ export const CAROUSEL_API_ROWS: readonly ApiTableRow[] = [
     type: 'boolean | undefined',
     defaultValue: 'undefined',
     description:
-      'Advances automatically on a timer and always shows Play/Pause; pauses while the pointer, focus or a touch is inside. Falls back to defaults.carousel.autoplay, then false.',
+      'Advances automatically on a timer and always shows Play/Pause; pauses while the pointer, focus or a touch is inside. Without loop it stops on the last slide. Falls back to defaults.carousel.autoplay, then false.',
   },
   {
     name: 'autoplayInterval',
@@ -48,7 +48,7 @@ export const CAROUSEL_API_ROWS: readonly ApiTableRow[] = [
     type: 'boolean | undefined',
     defaultValue: 'undefined',
     description:
-      'Adds mouse drag-to-scroll on top of the always-native touch swipe (defaults.carousel.draggable, then true). false also locks wheel and trackpad scroll and removes the track from the tab order.',
+      'Adds mouse drag-to-scroll on top of the always-native touch swipe (defaults.carousel.draggable, then true). A press becomes a drag after 5px. false also locks wheel and trackpad scroll and removes the track from the tab order.',
   },
   {
     name: 'ariaLabel',

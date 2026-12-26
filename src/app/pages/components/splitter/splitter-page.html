@@ -36,7 +36,8 @@
       <li>
         A <code>collapsible</code> first or last pane gets a one-touch button on its gutter that
         toggles it between its <code>minSize</code> and its size before collapsing;
-        <kbd>Enter</kbd> on the gutter does the same. A middle pane's flag is ignored.
+        <kbd>Enter</kbd> on the gutter does the same. The pane counts as collapsed whenever it is at
+        its <code>minSize</code>, also after a drag or a key. A middle pane's flag is ignored.
       </li>
     </ul>
   </app-doc-section>
@@ -103,7 +104,8 @@
         <kbd>Tab</kbd> focuses each gutter. The arrow keys along the layout axis resize the before
         pane by 2%, or 10% with <kbd>Shift</kbd>. <kbd>Home</kbd> collapses it to its
         <code>minSize</code> and <kbd>End</kbd> expands it to the maximum the after pane allows.
-        <kbd>Escape</kbd> cancels an active drag and restores the earlier sizes.
+        <kbd>Escape</kbd> cancels an active drag, restores the earlier sizes and emits them through
+        <code>sizesChange</code>.
       </li>
     </ul>
   </app-doc-section>

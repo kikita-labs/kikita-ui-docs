@@ -25,7 +25,8 @@
     <app-code-tabs [tabs]="basicTabs" />
     <p class="otp-input-page__note">
       <code>length</code> defaults to 6. <code>size</code> uses the <code>xs</code> to
-      <code>lg</code> scale of Input. <code>autoFocus</code> focuses the first cell after render.
+      <code>lg</code> scale of Input and follows the size of a parent <code>kui-field</code>.
+      <code>autoFocus</code> focuses the first cell after render.
     </p>
   </app-doc-section>
 
@@ -38,6 +39,11 @@
       <app-otp-input-variants-example />
     </app-live-preview>
     <app-code-tabs [tabs]="variantsTabs" />
+    <p class="otp-input-page__note">
+      <code>allowedCharacters</code> narrows the accepted characters further. A hexadecimal code
+      combines <code>[integerOnly]="false"</code> with the expression <code>/[0-9A-F]/</code>;
+      typing and pasting drop every other character.
+    </p>
   </app-doc-section>
 
   <app-doc-section
@@ -89,8 +95,8 @@
         Typing a valid character fills the cell and moves to the next empty one.
         <kbd>Backspace</kbd> on an empty cell clears and refocuses the previous cell.
         <kbd>ArrowLeft</kbd> and <kbd>ArrowRight</kbd> move without changing values, and
-        <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and last cell. <kbd>Tab</kbd> leaves
-        the whole group.
+        <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and last cell. The group is one tab
+        stop: <kbd>Tab</kbd> enters it at the first cell and leaves the whole group.
       </li>
       <li>
         <kbd>Ctrl</kbd> or <kbd>Cmd</kbd> + <kbd>V</kbd> distributes a pasted code from the first
@@ -98,7 +104,7 @@
       </li>
       <li>
         The first cell carries <code>autocomplete="one-time-code"</code> for SMS autofill on iOS and
-        Android.
+        Android, and an autofilled code fills every cell.
       </li>
       <li>
         <code>disabled</code> and <code>loading</code> use the native attribute, so the cells leave

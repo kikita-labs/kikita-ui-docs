@@ -75,6 +75,14 @@ describe('AlertPlaygroundPage', () => {
     expect(snippet()).toContain('appearance="danger" shape="solid" size="sm"');
   });
 
+  it('overrides the announcement with live', () => {
+    option('off')?.click();
+    fixture.detectChanges();
+
+    expect(previewAlert()?.getAttribute('role')).toBe('note');
+    expect(snippet()).toContain('live="off"');
+  });
+
   it('adds the action binding only while an action label is set', () => {
     const root = fixture.nativeElement as HTMLElement;
     const input = [...root.querySelectorAll<HTMLLabelElement>('label')].find(

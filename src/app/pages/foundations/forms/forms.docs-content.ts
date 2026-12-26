@@ -93,3 +93,49 @@ export const FORMS_COMPONENT_TABS = [
 </kui-field>`,
   },
 ] as const satisfies readonly CodeTab[];
+
+export const FORMS_PARSE_ERROR_TABS = [
+  {
+    label: 'Template',
+    filename: 'booking-form.html',
+    language: 'html',
+    code: `<kui-field>
+  <label kuiLabel>Arrival</label>
+  <input kuiDatePicker [formField]="bookingForm.arrival" />
+  <kui-dropdown panelRole="dialog" panelWidth="auto">
+    <kui-calendar flat />
+  </kui-dropdown>
+
+  @if (unreadableDate()) {
+    <p kuiError>Enter a date such as 05/24/2026</p>
+  }
+</kui-field>`,
+  },
+  {
+    label: 'Component',
+    filename: 'booking-form.ts',
+    language: 'ts',
+    code: `protected readonly unreadableDate = computed(() =>
+  this.bookingForm
+    .arrival()
+    .errors()
+    .some((error) => error.kind === 'kuiDate'),
+);`,
+  },
+] as const satisfies readonly CodeTab[];
+
+export const FORMS_SIGNAL_TABS = [
+  {
+    label: 'Signals',
+    filename: 'settings.html',
+    language: 'html',
+    code: `<!-- amount = signal<number | null>(1), volume = signal(40) -->
+<kui-field label="Amount">
+  <input type="number" kuiNumberInput [(value)]="amount" />
+</kui-field>
+
+<kui-field label="Volume">
+  <input type="range" kuiSlider [(value)]="volume" />
+</kui-field>`,
+  },
+] as const satisfies readonly CodeTab[];

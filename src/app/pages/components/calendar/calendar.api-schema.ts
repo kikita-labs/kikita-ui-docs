@@ -19,7 +19,8 @@ export const CALENDAR_API_ROWS: readonly ApiTableRow[] = [
     name: '[(viewDate)]',
     type: 'Date',
     defaultValue: 'current month',
-    description: 'First-of-month date that controls the visible month.',
+    description:
+      'First-of-month date that controls the visible month. Left unbound it follows the month of value until the user navigates, and defaults to the current month.',
   },
   {
     name: 'size',
@@ -55,7 +56,7 @@ export const CALENDAR_API_ROWS: readonly ApiTableRow[] = [
   },
   {
     name: 'disabledDates',
-    type: 'Date[] | ((date: Date) => boolean) | undefined',
+    type: 'readonly Date[] | ((date: Date) => boolean) | undefined',
     defaultValue: 'undefined',
     description: 'Individual disabled dates or a predicate evaluated for each rendered date.',
   },
@@ -64,14 +65,21 @@ export const CALENDAR_API_ROWS: readonly ApiTableRow[] = [
     type: 'KuiCalendarDayClass | undefined',
     defaultValue: 'undefined',
     description:
-      'Function (date: Date) => string that returns extra CSS classes for a day button. Available since 2.1.0.',
+      'KuiCalendarDayClass, a function (date: Date) => string | null | undefined that returns extra CSS classes for a day button.',
+  },
+  {
+    name: 'firstDayOfWeek',
+    type: 'number | undefined',
+    defaultValue: 'undefined',
+    description:
+      'First day of the week, from 0 (Sunday) to 6 (Saturday). Falls back to defaults.calendar.firstDayOfWeek, then the week start of the locale.',
   },
   {
     name: 'locale',
     type: 'string | undefined',
     defaultValue: 'KUI_LOCALE',
     description:
-      'BCP 47 locale override for month names, weekday names, the heading, week start and weekend. It wins over the locale of the nearest KuiI18n level.',
+      'BCP 47 locale override for month names, weekday names, the heading, week start and weekend. firstDayOfWeek overrides the week start. It wins over the locale of the nearest KuiI18n level.',
   },
   {
     name: 'showPrevNav / showNextNav',
@@ -103,7 +111,7 @@ export const CALENDAR_API_ROWS: readonly ApiTableRow[] = [
     type: 'interfaces',
     defaultValue: '-',
     description:
-      'Shape of defaults.calendar (size, flat, showWeekend, showFooter, showPrevNav, showNextNav, previousIcon, nextIcon), shared with kui-calendar-range.',
+      'Shape of defaults.calendar (size, flat, firstDayOfWeek, showWeekend, showFooter, showPrevNav, showNextNav, previousIcon, nextIcon), shared with kui-calendar-range.',
   },
   {
     name: 'KuiCalendarMessages',

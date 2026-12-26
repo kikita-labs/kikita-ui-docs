@@ -16,17 +16,25 @@ export const SPLITTER_API_ROWS: readonly ApiTableRow[] = [
       'Disables every gutter: aria-disabled, tabindex -1, and no drag or keyboard resize. Pane content stays interactive.',
   },
   {
+    name: 'kui-splitter messages',
+    type: 'Partial<KuiSplitterMessages> | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Per-instance text overrides for the collapse button: collapsePane and expandPane. They win over scoped and root messages.',
+  },
+  {
     name: '(sizesChange)',
     type: 'readonly number[]',
     defaultValue: '-',
-    description: 'Emitted with the full sizes array, in percent, on every drag or keyboard resize.',
+    description:
+      'Emitted with the full sizes array, in percent, on every drag or keyboard resize, and with the restored sizes when Escape cancels a drag.',
   },
   {
     name: 'kui-splitter-pane size',
     type: 'number | undefined',
     defaultValue: 'undefined',
     description:
-      'Initial or requested share in percent. The splitter owns the live size afterwards. Panes without a size split the remaining space evenly.',
+      'Initial or requested share in percent. The splitter owns the live size afterwards. Panes without a size split the remaining space evenly; explicit sizes that do not add up to 100 keep their proportions and fill the container.',
   },
   {
     name: 'kui-splitter-pane minSize',
@@ -52,7 +60,8 @@ export const SPLITTER_API_ROWS: readonly ApiTableRow[] = [
     name: 'collapsed',
     type: 'Signal<boolean>',
     defaultValue: '-',
-    description: 'True while the pane is collapsed to its minSize.',
+    description:
+      'True while a collapsible pane is at its minSize, also after a drag, an arrow key or Home.',
   },
   {
     name: 'toggleCollapse()',

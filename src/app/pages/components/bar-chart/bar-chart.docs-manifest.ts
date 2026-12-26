@@ -13,6 +13,7 @@ export const BAR_CHART_DOCS_MANIFEST = {
     'bar-stacked-chart-example',
     'bar-horizontal-chart-example',
     'bar-patterns-chart-example',
+    'bar-point-click-chart-example',
     'bar-states-chart-example',
   ],
   loadPage: () => import('./bar-chart-page').then((module) => module.BarChartPage),

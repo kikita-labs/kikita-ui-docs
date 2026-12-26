@@ -9,13 +9,13 @@ export const SLIDER_EXAMPLE_SOURCES = {
       label: "HTML",
       filename: "basic-slider-example.html",
       language: "html",
-      code: "<div class=\"basic-slider-example\">\n  <kui-field label=\"Volume\" hint=\"Use arrow keys, Home, and End.\">\n    <input type=\"range\" kuiSlider min=\"0\" max=\"100\" value=\"60\" />\n  </kui-field>\n\n  <input\n    type=\"range\"\n    kuiSlider\n    color=\"success\"\n    size=\"lg\"\n    min=\"0\"\n    max=\"100\"\n    value=\"40\"\n    minLabel=\"0\"\n    maxLabel=\"100\"\n    aria-label=\"Progress\"\n  />\n</div>",
+      code: "<div class=\"basic-slider-example\">\n  <kui-field label=\"Volume\" hint=\"Use arrow keys, Home, and End.\">\n    <input type=\"range\" kuiSlider min=\"0\" max=\"100\" [(value)]=\"volume\" />\n  </kui-field>\n\n  <input\n    type=\"range\"\n    kuiSlider\n    color=\"success\"\n    size=\"lg\"\n    min=\"0\"\n    max=\"100\"\n    value=\"40\"\n    minLabel=\"0\"\n    maxLabel=\"100\"\n    aria-label=\"Progress\"\n  />\n</div>",
     },
     {
       label: "TS",
       filename: "basic-slider-example.ts",
       language: "ts",
-      code: "import { Component } from '@angular/core';\n\nimport { KuiField, KuiSlider } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-basic-slider-example',\n  imports: [KuiField, KuiSlider],\n  templateUrl: './basic-slider-example.html',\n  styleUrl: './basic-slider-example.scss',\n})\nexport class BasicSliderExample {}",
+      code: "import { Component, signal } from '@angular/core';\n\nimport { KuiField, KuiSlider } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-basic-slider-example',\n  imports: [KuiField, KuiSlider],\n  templateUrl: './basic-slider-example.html',\n  styleUrl: './basic-slider-example.scss',\n})\nexport class BasicSliderExample {\n  protected readonly volume = signal(60);\n}",
     },
     {
       label: "SCSS",
@@ -69,13 +69,13 @@ export const SLIDER_EXAMPLE_SOURCES = {
       label: "HTML",
       filename: "slider-range-example.html",
       language: "html",
-      code: "<div class=\"slider-range-example\">\n  <kui-field label=\"Playback speed\" hint=\"min 0.5, max 2, step 0.25\">\n    <input\n      type=\"range\"\n      kuiSlider\n      min=\"0.5\"\n      max=\"2\"\n      step=\"0.25\"\n      value=\"1\"\n      minLabel=\"0.5x\"\n      maxLabel=\"2x\"\n    />\n  </kui-field>\n\n  <kui-field label=\"Rating\" hint=\"min 1, max 5, step 1\">\n    <input type=\"range\" kuiSlider min=\"1\" max=\"5\" step=\"1\" value=\"3\" minLabel=\"1\" maxLabel=\"5\" />\n  </kui-field>\n</div>",
+      code: "<div class=\"slider-range-example\">\n  <kui-field label=\"Playback speed\" hint=\"min 0.5, max 2, step 0.25\">\n    <input\n      type=\"range\"\n      kuiSlider\n      min=\"0.5\"\n      max=\"2\"\n      step=\"0.25\"\n      value=\"1\"\n      minLabel=\"0.5x\"\n      maxLabel=\"2x\"\n      [formatValue]=\"asSpeed\"\n    />\n  </kui-field>\n\n  <kui-field label=\"Rating\" hint=\"min 1, max 5, step 1\">\n    <input type=\"range\" kuiSlider min=\"1\" max=\"5\" step=\"1\" value=\"3\" minLabel=\"1\" maxLabel=\"5\" />\n  </kui-field>\n</div>",
     },
     {
       label: "TS",
       filename: "slider-range-example.ts",
       language: "ts",
-      code: "import { Component } from '@angular/core';\n\nimport { KuiField, KuiSlider } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-slider-range-example',\n  imports: [KuiField, KuiSlider],\n  templateUrl: './slider-range-example.html',\n  styleUrl: './slider-range-example.scss',\n})\nexport class SliderRangeExample {}",
+      code: "import { Component } from '@angular/core';\n\nimport { KuiField, KuiSlider } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-slider-range-example',\n  imports: [KuiField, KuiSlider],\n  templateUrl: './slider-range-example.html',\n  styleUrl: './slider-range-example.scss',\n})\nexport class SliderRangeExample {\n  protected readonly asSpeed = (value: number): string => `${value}x`;\n}",
     },
     {
       label: "SCSS",

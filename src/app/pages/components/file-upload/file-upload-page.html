@@ -8,7 +8,7 @@
 
   <app-doc-section
     heading="Import"
-    description="File Upload is a standalone package component plus the KuiUploadFile type for controlled state."
+    description="File Upload is a standalone package component plus the KuiUploadFile type for controlled state and KuiFileRejection for refused files."
   >
     <app-code-tabs [tabs]="importTabs" />
   </app-doc-section>
@@ -35,6 +35,16 @@
       <li>Consumers update each entry to uploading, success, or error as their transport runs.</li>
       <li>
         The retry output only reports intent; restart the upload and write new state yourself.
+      </li>
+      <li>
+        <code>accept</code> follows the native attribute: MIME types such as <code>image/png</code>,
+        wildcards such as <code>image/*</code> and extensions such as <code>.pdf</code>.
+      </li>
+      <li>
+        The <code>rejected</code> output reports the files of one pick or drop that broke a limit,
+        with the reason <code>type</code>, <code>size</code> or <code>count</code>. Files over
+        <code>maxCount</code> are not added to the list, so this output is the only place that names
+        them.
       </li>
       <li>Use compact variant for dense forms and dropzone when drag-and-drop is useful.</li>
       <li>
@@ -65,7 +75,15 @@
     description="Drag-and-drop is optional; keyboard users still activate a native file input."
   >
     <ul class="file-upload-page__notes">
-      <li>Keep the visible acceptLabel specific so the dropzone aria-label is meaningful.</li>
+      <li>
+        The dropzone is named by the <code>dropzoneLabel</code> message, its visible prompt and
+        <code>acceptLabel</code>, so voice control finds it by the text on screen. Keep
+        <code>acceptLabel</code> specific.
+      </li>
+      <li>
+        Inside <code>kui-field</code> the component is a <code>role="group"</code> named by the
+        field label, and the dropzone or button is described by the hint and error.
+      </li>
       <li>
         Use Enter or Space on the dropzone or the compact <code>Attach file</code> button to open
         the native picker. The native file input is <code>aria-hidden</code> and out of the tab
@@ -76,7 +94,10 @@
         (<code>aria-hidden</code>), not a second button, so a click on it reaches the dropzone and
         no interactive control is nested inside another.
       </li>
-      <li>Tab reaches file rows and actions; Delete or Backspace removes a focused file item.</li>
+      <li>
+        Tab reaches file rows and actions; Delete or Backspace removes a focused file item and moves
+        focus to the next one, the last one or the trigger.
+      </li>
       <li>
         File Upload is not a Signal Forms control; compose required state around the files model.
       </li>

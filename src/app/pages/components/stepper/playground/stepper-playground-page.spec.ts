@@ -66,6 +66,23 @@ describe('StepperPlaygroundPage', () => {
     expect(snippet?.textContent).toContain('[hasError]="true"');
   });
 
+  it('applies the custom messages to the preview and the snippet', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const custom = [...root.querySelectorAll<HTMLButtonElement>('[role="radio"]')].find(
+      (button) => button.textContent?.trim() === 'custom',
+    );
+
+    custom?.click();
+    fixture.detectChanges();
+
+    expect(root.querySelector('kui-stepper button')?.getAttribute('aria-label')).toBe(
+      'Return to Details',
+    );
+    expect(root.querySelector('.code-tabs__fallback code')?.textContent).toContain(
+      '[messages]="messages"',
+    );
+  });
+
   it('has no automated accessibility violations', async () => {
     await expectNoAxeViolations(fixture.nativeElement as HTMLElement);
   });

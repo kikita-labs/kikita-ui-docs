@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import {
   KuiAlert,
   type KuiAlertAppearance,
+  type KuiAlertLive,
   type KuiAlertShape,
   type KuiAlertSize,
 } from '@kikita-labs/ui';
@@ -52,6 +53,13 @@ const ALERT_PLAYGROUND_CONTROLS = definePlaygroundControls([
     kind: 'string',
     defaultValue: '',
   },
+  {
+    key: 'live',
+    label: 'live',
+    kind: 'enum',
+    options: ['auto', 'assertive', 'polite', 'off'],
+    defaultValue: 'auto',
+  },
   { key: 'banner', label: 'banner', kind: 'boolean', defaultValue: false },
   { key: 'showIcon', label: 'showIcon', kind: 'boolean', defaultValue: true },
   { key: 'closable', label: 'closable', kind: 'boolean', defaultValue: true },
@@ -83,6 +91,7 @@ export class AlertPlaygroundPage {
       { name: 'message', value: values.message || null },
       { name: 'actionLabel', value: values.actionLabel || null },
       { name: 'closeLabel', value: values.closeLabel || null },
+      { name: 'live', value: values.live, defaultValue: 'auto' },
       { name: '[showIcon]', value: values.showIcon ? null : 'false' },
       { name: '[closable]', value: values.closable ? null : 'false' },
       playgroundEvent('action', values.actionLabel ? 'onAction()' : null),
@@ -118,6 +127,10 @@ export class AlertPlaygroundPage {
 
   protected closeLabelOf(values: AlertPlaygroundValues): string | undefined {
     return values.closeLabel || undefined;
+  }
+
+  protected liveOf(values: AlertPlaygroundValues): KuiAlertLive | undefined {
+    return values.live === 'auto' ? undefined : values.live;
   }
 
   protected bannerOf(values: AlertPlaygroundValues): boolean {

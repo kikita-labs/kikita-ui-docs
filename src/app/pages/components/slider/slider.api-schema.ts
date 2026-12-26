@@ -11,13 +11,15 @@ export const SLIDER_API_ROWS: readonly ApiTableRow[] = [
     name: 'color',
     type: `'primary' | 'success' | 'danger' | 'neutral' | undefined`,
     defaultValue: 'undefined',
-    description: 'Semantic color applied to the generated slider fill and thumb.',
+    description:
+      'Semantic color applied to the generated slider fill and thumb. Falls back to defaults.slider.color, then primary.',
   },
   {
     name: 'size',
     type: `'sm' | 'md' | 'lg' | undefined`,
     defaultValue: 'undefined',
-    description: 'Visual size of the generated slider control.',
+    description:
+      'Visual size of the generated slider control. Falls back to defaults.slider.size, then the global defaults.size when the slider supports it, then md.',
   },
   {
     name: 'minLabel',
@@ -32,10 +34,17 @@ export const SLIDER_API_ROWS: readonly ApiTableRow[] = [
     description: 'Optional label rendered below the maximum side of the track.',
   },
   {
+    name: 'formatValue',
+    type: '((value: number) => string) | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Text of a value for the tooltip and aria-valuetext, for example with a unit or a currency. Without it the tooltip shows the plain number.',
+  },
+  {
     name: 'disabled',
     type: 'boolean',
     defaultValue: 'false',
-    description: 'Mirrors disabled styling on the generated slider wrapper.',
+    description: 'Disables the native input and mirrors the state on the generated slider wrapper.',
   },
   {
     name: 'invalid',
@@ -49,6 +58,13 @@ export const SLIDER_API_ROWS: readonly ApiTableRow[] = [
     description: 'Explicit native input id. Falls back to the parent kui-field control id.',
   },
   {
+    name: '[(value)] / (valueChange)',
+    type: 'number',
+    defaultValue: '-',
+    description:
+      'The native value property plus an output that emits the number the user sets. Use it with a signal; with [formField] or [(ngModel)] the form owns the value.',
+  },
+  {
     name: 'min / max / step / value',
     type: 'native attributes',
     description:
@@ -57,8 +73,9 @@ export const SLIDER_API_ROWS: readonly ApiTableRow[] = [
   {
     name: 'kuiTooltip',
     type: 'string',
+    defaultValue: '-',
     description:
-      'When set to a non-empty string on the same host, the static tooltip text wins over the default value tooltip. Otherwise kuiSlider shows the current numeric value in a tooltip on hover.',
+      'When set to a non-empty string on the same host, the static tooltip text wins over the default value tooltip. Otherwise kuiSlider shows the current value on hover, on keyboard focus and while adjusting with the keyboard.',
   },
   {
     name: '[formField]',

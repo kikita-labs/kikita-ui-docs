@@ -35,7 +35,7 @@
   <app-doc-section
     anchor="items-per-view"
     heading="Items per view and loop"
-    description="itemsPerView sets how many slides are visible. The highest reachable index is slideCount - itemsPerView, so the dot picker has exactly that many dots. loop wraps at the edges instead of disabling Prev and Next."
+    description="itemsPerView sets how many slides are visible. The highest reachable index is slideCount - itemsPerView, so the dot picker has one dot per position, one more than that. loop wraps at the edges instead of disabling Prev and Next."
   >
     <app-live-preview previewLabel="Two slides per view with loop">
       <app-carousel-items-example />
@@ -54,7 +54,10 @@
     <app-code-tabs [tabs]="autoplayTabs" />
     <p class="carousel-page__note">
       The track's <code>aria-live</code> is <code>off</code> while autoplay is advancing and
-      <code>polite</code> whenever it is paused, so manual navigation is still announced.
+      <code>polite</code> whenever it is paused, so manual navigation is still announced. Hover and
+      focus never change the control: it says Pause until the user presses it, and autoplay goes on
+      only after both the pointer and focus have left. Without <code>loop</code> autoplay stops on
+      the last slide.
     </p>
   </app-doc-section>
 
@@ -72,6 +75,10 @@
         Touch swipe and trackpad scroll always work through the native
         <code>overflow-x: auto</code>; a debounced scroll listener snaps <code>index</code> to the
         nearest slide once scrolling settles.
+      </li>
+      <li>
+        A mouse press becomes a drag after 5px of movement, so links and buttons inside a slide keep
+        their click. A press on a text field never drags.
       </li>
       <li>
         <code>showArrows="false"</code> with <code>showDots="false"</code> (swipe only) is reachable
@@ -123,7 +130,8 @@
       </li>
       <li>
         The region also responds to <code>ArrowLeft</code>, <code>ArrowRight</code>,
-        <code>Home</code> and <code>End</code> to change slide, independent of dot focus.
+        <code>Home</code> and <code>End</code> to change slide, independent of dot focus. The keys
+        keep their normal meaning in a text field inside a slide.
       </li>
       <li>
         While <code>draggable</code> is true the scrollable track is a keyboard tab stop
@@ -133,7 +141,8 @@
       <li>
         Prev, Next, Play and Pause are <code>kuiIconButton</code>s with a required
         <code>aria-label</code>. At the range boundary (without <code>loop</code>) Prev or Next gets
-        the native <code>disabled</code> attribute and leaves the tab order.
+        the native <code>disabled</code> attribute and leaves the tab order; when it was the pressed
+        arrow, the focus moves to the other one.
       </li>
       <li>
         Play/Pause order and pausing on hover and focus follow the W3C APG auto-rotating carousel.

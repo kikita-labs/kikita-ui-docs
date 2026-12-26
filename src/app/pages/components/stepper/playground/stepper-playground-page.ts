@@ -3,6 +3,7 @@ import { Component, signal } from '@angular/core';
 import {
   KuiStep,
   KuiStepper,
+  type KuiStepperMessages,
   type KuiStepperOrientation,
   type KuiStepperSize,
 } from '@kikita-labs/ui';
@@ -10,6 +11,8 @@ import {
 import {
   ApiPlayground,
   definePlaygroundControls,
+  PLAYGROUND_MESSAGES_CONTROL,
+  playgroundBinding,
   type PlaygroundValues,
   serializePlaygroundAttributes,
 } from '@shared/docs-ui/api-playground';
@@ -18,6 +21,7 @@ import { type CodeTab } from '@shared/docs-ui/code-tabs';
 
 import { STEPPER_API_ROWS } from '../stepper.api-schema';
 import { STEPPER_API_DESCRIPTION } from '../stepper.docs-content';
+import { STEPPER_PLAYGROUND_MESSAGES } from './constants';
 
 const STEPPER_PLAYGROUND_CONTROLS = definePlaygroundControls([
   {
@@ -31,6 +35,7 @@ const STEPPER_PLAYGROUND_CONTROLS = definePlaygroundControls([
   { key: 'linear', label: 'linear', kind: 'boolean', defaultValue: true },
   { key: 'compact', label: 'compact', kind: 'boolean', defaultValue: false },
   { key: 'reviewError', label: 'review error', kind: 'boolean', defaultValue: false },
+  PLAYGROUND_MESSAGES_CONTROL,
 ] as const);
 
 type StepperPlaygroundValues = PlaygroundValues<typeof STEPPER_PLAYGROUND_CONTROLS>;
@@ -55,6 +60,7 @@ export class StepperPlaygroundPage {
       { name: 'size', value: values.size, defaultValue: 'md' },
       { name: '[linear]', value: values.linear ? null : 'false' },
       { name: 'compact', value: values.compact },
+      playgroundBinding('messages', values.messages === 'custom' ? 'messages' : null),
     ]);
     const errorAttr = values.reviewError ? ' [hasError]="true"' : '';
 
@@ -70,6 +76,10 @@ export class StepperPlaygroundPage {
       },
     ];
   };
+
+  protected messagesOf(values: StepperPlaygroundValues): Partial<KuiStepperMessages> | undefined {
+    return values.messages === 'custom' ? STEPPER_PLAYGROUND_MESSAGES : undefined;
+  }
 
   protected orientationOf(values: StepperPlaygroundValues): KuiStepperOrientation {
     return values.orientation;

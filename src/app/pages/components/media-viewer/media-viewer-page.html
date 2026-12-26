@@ -25,7 +25,10 @@
     <app-code-tabs [tabs]="basicTabs" />
     <p class="media-viewer-page__note">
       <code>onIndexChange</code> fires once on open with the clamped index and again on every
-      navigation while the lightbox stays open. Photos only: video is out of scope.
+      navigation while the lightbox stays open. An empty <code>items</code> array shows "No photos".
+      The opener returns a <code>KuiDialogRef</code>: subscribe to it to learn when the viewer
+      closed, or call <code>close()</code> to close it from code. Photos only: video is out of
+      scope.
     </p>
   </app-doc-section>
 
@@ -107,16 +110,18 @@
       </li>
       <li>
         Close, Prev, Next, Zoom in and Zoom out are icon buttons that get the native
-        <code>disabled</code> at their bounds; Prev and Next are not rendered for a single photo.
+        <code>disabled</code> at their bounds; when the pressed button is disabled this way, the
+        focus moves to the other one of its pair. Prev and Next are not rendered for a single photo.
       </li>
       <li>
         Every thumbnail is a real button named <code>Go to photo N of total</code> with
         <code>aria-current="true"</code> on the viewed one.
       </li>
       <li>
-        <kbd>Escape</kbd> closes; <kbd>ArrowLeft</kbd> and <kbd>ArrowRight</kbd> go to the previous
-        and next photo without wrapping; <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and
-        last; <kbd>Tab</kbd> cycles inside the lightbox.
+        <kbd>Escape</kbd> closes (the viewer fills the viewport, so there is no backdrop to click);
+        <kbd>ArrowLeft</kbd> and <kbd>ArrowRight</kbd> go to the previous and next photo without
+        wrapping; <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and last;
+        <kbd>Tab</kbd> cycles inside the lightbox.
       </li>
     </ul>
   </app-doc-section>

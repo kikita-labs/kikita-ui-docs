@@ -226,3 +226,19 @@ export const STRUCTURAL_ICONS_STROKE_CODE_TABS = [
     code: `<kui-icon name="settings" size="96" [strokeWidth]="1.5" absoluteStrokeWidth />`,
   },
 ] as const satisfies readonly CodeTab[];
+
+export const STRUCTURAL_ICONS_TYPED_NAME_TABS = [
+  {
+    label: 'Declare the names',
+    filename: 'icons.d.ts',
+    language: 'ts',
+    code: `import '@kikita-labs/ui';
+
+declare module '@kikita-labs/ui' {
+  interface KuiIconNames {
+    bell: true;
+    'chevron-down': true;
+  }
+}`,
+  },
+] as const satisfies readonly CodeTab[];

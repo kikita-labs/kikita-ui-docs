@@ -45,7 +45,7 @@ export const TREE_API_ROWS: readonly ApiTableRow[] = [
     type: 'string | null',
     defaultValue: 'null',
     description:
-      'Deprecated alias for value, kept in sync with it. Use value instead; planned for removal in the next major version.',
+      'Deprecated alias for value, kept in sync with it. Use value instead; planned for removal in 3.0.',
   },
   {
     name: '[(checkedIds)]',
@@ -63,13 +63,40 @@ export const TREE_API_ROWS: readonly ApiTableRow[] = [
     name: 'loadChildren',
     type: '(node: KuiTreeNode) => Promise<readonly KuiTreeNode[]>',
     defaultValue: '-',
-    description: 'Lazy child loader called once for nodes marked lazy.',
+    description:
+      'Lazy child loader called the first time a node marked lazy is expanded. The result is cached until resetChildren(). When the promise is rejected the node stays collapsed, and expanding it again retries.',
+  },
+  {
+    name: '(loadError)',
+    type: 'KuiTreeLoadError',
+    defaultValue: '-',
+    description: 'Emits { node, error } when loadChildren is rejected.',
+  },
+  {
+    name: 'resetChildren(id?)',
+    type: '(id?: string) => void',
+    defaultValue: '-',
+    description:
+      'Forgets the children loadChildren returned for a node and collapses it, so the next expand loads them again. Without an id every loaded node is reset. Call it on the component, for example through a template reference.',
   },
   {
     name: 'KuiTreeNode.icon',
     type: `'folder' | 'file'`,
     defaultValue: '-',
     description: 'Optional built-in glyph. Custom icon templates are not implemented.',
+  },
+  {
+    name: 'KuiTreeNode.disabled',
+    type: 'boolean',
+    defaultValue: 'false',
+    description:
+      'The node cannot be expanded, collapsed, selected or checked. It stays reachable by keyboard navigation.',
+  },
+  {
+    name: 'KuiTreeNode.lazy',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'Marks the children of the node as loaded on demand through loadChildren.',
   },
   {
     name: 'KuiTreeOptions',

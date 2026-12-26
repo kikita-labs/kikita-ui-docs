@@ -2,14 +2,18 @@ import { Component } from '@angular/core';
 
 import {
   type KuiChartAxesOptions,
+  type KuiChartPointClick,
   type KuiChartScatterSeries,
   KuiScatterChart,
 } from '@kikita-labs/ui';
 
 import {
   ApiPlayground,
+  createPlaygroundEventLog,
   definePlaygroundControls,
   playgroundBinding,
+  playgroundEvent,
+  PlaygroundEventLogView,
   type PlaygroundValues,
   serializePlaygroundAttributes,
 } from '@shared/docs-ui/api-playground';
@@ -35,6 +39,7 @@ const SCATTER_CHART_PLAYGROUND_CONTROLS = definePlaygroundControls([
   { key: 'seriesCount', label: 'series', kind: 'number', defaultValue: 2 },
   { key: 'bubble', label: 'bubble', kind: 'boolean', defaultValue: false },
   ...CHART_PLAYGROUND_COMMON_CONTROLS,
+  { key: 'tableToggle', label: 'tableToggle', kind: 'boolean', defaultValue: true },
   ...CHART_PLAYGROUND_AXES_CONTROLS,
 ] as const);
 
@@ -42,13 +47,14 @@ type ScatterChartPlaygroundValues = PlaygroundValues<typeof SCATTER_CHART_PLAYGR
 
 @Component({
   selector: 'app-scatter-chart-playground-page',
-  imports: [ApiPlayground, ApiTable, KuiScatterChart],
+  imports: [ApiPlayground, ApiTable, KuiScatterChart, PlaygroundEventLogView],
   templateUrl: './scatter-chart-playground-page.html',
   styleUrl: './scatter-chart-playground-page.scss',
 })
 export class ScatterChartPlaygroundPage {
   protected readonly apiDescription = SCATTER_CHART_API_DESCRIPTION;
   protected readonly apiRows = SCATTER_CHART_API_ROWS;
+  protected readonly eventLog = createPlaygroundEventLog();
   protected readonly playgroundControls = SCATTER_CHART_PLAYGROUND_CONTROLS;
 
   protected readonly buildPlaygroundSnippet = (
@@ -64,10 +70,12 @@ export class ScatterChartPlaygroundPage {
         'legend',
         values.legend === 'auto' ? null : String(values.legend === 'show'),
       ),
+      playgroundBinding('tableToggle', values.tableToggle ? null : 'false'),
       playgroundBinding('valueFormat', values.valueFormat === 'currency' ? 'formatValue' : null),
       playgroundBinding('tooltip', values.tooltip === 'custom' ? 'formatTooltip' : null),
       playgroundBinding('messages', values.messages === 'custom' ? 'messages' : null),
       playgroundBinding('axes', chartAxesAreDefault(values) ? null : 'axes'),
+      playgroundEvent('pointClick', 'onPointClick($event)'),
     ]);
     const lines: string[] = [];
 
@@ -115,6 +123,14 @@ export class ScatterChartPlaygroundPage {
 
   protected legendOf(values: ScatterChartPlaygroundValues): boolean | undefined {
     return chartLegendInput(values.legend);
+  }
+
+  protected tableToggleOf(values: ScatterChartPlaygroundValues): boolean {
+    return values.tableToggle;
+  }
+
+  protected onPointClick(point: KuiChartPointClick): void {
+    this.eventLog.log('pointClick', point);
   }
 
   protected valueFormatOf(

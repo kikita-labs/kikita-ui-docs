@@ -20,7 +20,11 @@ export class ObjectValueSelectExample {
     { id: 3, label: 'Product Manager' },
   ];
 
-  protected readonly role = signal<Role | null>(this.roles[0] ?? null);
+  // Loaded separately from the options, so it is equal by id and not by reference.
+  protected readonly role = signal<Role | null>({ id: 1, label: 'Software Engineer' });
 
   protected readonly roleLabel = (role: Role): string => role.label;
+
+  protected readonly isSameRole = (option: Role, selected: Role): boolean =>
+    option.id === selected.id;
 }

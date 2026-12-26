@@ -13,6 +13,7 @@
       <kui-splitter
         [orientation]="orientationOf(playground.values())"
         [disabled]="disabledOf(playground.values())"
+        [messages]="messagesOf(playground.values())"
         (sizesChange)="onResize($event)"
       >
         @for (number of paneNumbers(playground.values()); track number) {

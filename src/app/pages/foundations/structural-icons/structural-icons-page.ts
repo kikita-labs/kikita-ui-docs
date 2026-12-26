@@ -13,6 +13,7 @@ import {
   STRUCTURAL_ICONS_SLOTS_ROWS,
   STRUCTURAL_ICONS_STROKE_CODE_TABS,
   STRUCTURAL_ICONS_STROKE_ROWS,
+  STRUCTURAL_ICONS_TYPED_NAME_TABS,
 } from './structural-icons.docs-content';
 
 @Component({
@@ -33,6 +34,8 @@ export class StructuralIconsPage {
   protected readonly glyphRulesRows = STRUCTURAL_ICONS_GLYPH_RULES_ROWS;
 
   protected readonly strokeRows = STRUCTURAL_ICONS_STROKE_ROWS;
+
+  protected readonly typedNameTabs = STRUCTURAL_ICONS_TYPED_NAME_TABS;
 
   protected readonly strokeCodeTabs = STRUCTURAL_ICONS_STROKE_CODE_TABS;
 }

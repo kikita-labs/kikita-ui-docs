@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
 
-import { KuiSplitter, KuiSplitterPane } from '@kikita-labs/ui';
+import { KuiSplitter, type KuiSplitterMessages, KuiSplitterPane } from '@kikita-labs/ui';
 
 import {
   ApiPlayground,
   createPlaygroundEventLog,
   definePlaygroundControls,
+  PLAYGROUND_MESSAGES_CONTROL,
   playgroundBinding,
   playgroundEvent,
   PlaygroundEventLogView,
@@ -17,6 +18,7 @@ import { type CodeTab } from '@shared/docs-ui/code-tabs';
 
 import { SPLITTER_API_ROWS } from '../splitter.api-schema';
 import { SPLITTER_API_DESCRIPTION } from '../splitter.docs-content';
+import { SPLITTER_PLAYGROUND_MESSAGES } from './constants';
 
 const SPLITTER_PLAYGROUND_CONTROLS = definePlaygroundControls([
   {
@@ -31,6 +33,7 @@ const SPLITTER_PLAYGROUND_CONTROLS = definePlaygroundControls([
   { key: 'minSize', label: 'minSize', kind: 'number', defaultValue: 10 },
   { key: 'collapsible', label: 'first pane collapsible', kind: 'boolean', defaultValue: false },
   { key: 'disabled', label: 'disabled', kind: 'boolean', defaultValue: false },
+  PLAYGROUND_MESSAGES_CONTROL,
 ] as const);
 
 type SplitterPlaygroundValues = PlaygroundValues<typeof SPLITTER_PLAYGROUND_CONTROLS>;
@@ -60,6 +63,7 @@ export class SplitterPlaygroundPage {
     const attrString = serializePlaygroundAttributes([
       { name: 'orientation', value: values.orientation, defaultValue: 'horizontal' },
       { name: 'disabled', value: values.disabled },
+      playgroundBinding('messages', values.messages === 'custom' ? 'messages' : null),
       playgroundEvent('sizesChange', 'onResize($event)'),
     ]);
     const panes = paneNumbers(values)
@@ -88,6 +92,10 @@ export class SplitterPlaygroundPage {
 
   protected paneNumbers(values: SplitterPlaygroundValues): readonly number[] {
     return paneNumbers(values);
+  }
+
+  protected messagesOf(values: SplitterPlaygroundValues): Partial<KuiSplitterMessages> | undefined {
+    return values.messages === 'custom' ? SPLITTER_PLAYGROUND_MESSAGES : undefined;
   }
 
   protected orientationOf(values: SplitterPlaygroundValues): 'horizontal' | 'vertical' {

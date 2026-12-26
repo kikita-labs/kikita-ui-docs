@@ -36,6 +36,7 @@ const TOOLTIP_PLAYGROUND_CONTROLS = definePlaygroundControls([
     defaultValue: 'auto',
   },
   { key: 'offset', label: 'offset', kind: 'number', defaultValue: 6 },
+  { key: 'showDelay', label: 'showDelay', kind: 'number', defaultValue: 0 },
   { key: 'text', label: 'text', kind: 'string', defaultValue: 'Save the current draft' },
 ] as const);
 
@@ -59,6 +60,7 @@ export class TooltipPlaygroundPage {
       { name: 'placement', value: values.placement, defaultValue: 'top' },
       { name: 'triggerType', value: values.triggerType, defaultValue: 'auto' },
       { name: '[offset]', value: values.offset, defaultValue: 6 },
+      { name: '[showDelay]', value: values.showDelay, defaultValue: 0 },
     ]);
 
     return [
@@ -78,6 +80,10 @@ export class TooltipPlaygroundPage {
 
   protected offsetOf(values: TooltipPlaygroundValues): number {
     return values.offset;
+  }
+
+  protected showDelayOf(values: TooltipPlaygroundValues): number {
+    return values.showDelay;
   }
 
   protected textOf(values: TooltipPlaygroundValues): string {

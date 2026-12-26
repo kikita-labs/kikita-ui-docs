@@ -13,7 +13,7 @@ export const CALENDAR_RANGE_API_ROWS: readonly ApiTableRow[] = [
     type: 'Date',
     defaultValue: 'current month',
     description:
-      'First-of-month date that controls the visible month. Left unbound it defaults to today, or to the month of the bound value.start at construction.',
+      'First-of-month date that controls the visible month. Left unbound it follows the month of value.start until the user navigates, and defaults to the current month.',
   },
   {
     name: 'size',
@@ -58,16 +58,30 @@ export const CALENDAR_RANGE_API_ROWS: readonly ApiTableRow[] = [
   },
   {
     name: 'disabledDates',
-    type: 'Date[] | ((date: Date) => boolean) | undefined',
+    type: 'readonly Date[] | ((date: Date) => boolean) | undefined',
     defaultValue: 'undefined',
     description: 'Individual disabled dates or a predicate evaluated for each rendered date.',
+  },
+  {
+    name: 'dayClass',
+    type: 'KuiCalendarDayClass | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Function (date: Date) => string | null | undefined that returns extra CSS classes for a day button, the same as for kui-calendar.',
+  },
+  {
+    name: 'firstDayOfWeek',
+    type: 'number | undefined',
+    defaultValue: 'undefined',
+    description:
+      'First day of the week, from 0 (Sunday) to 6 (Saturday). Falls back to defaults.calendarRange.firstDayOfWeek, then the week start of the locale.',
   },
   {
     name: 'locale',
     type: 'string | undefined',
     defaultValue: 'undefined',
     description:
-      'BCP 47 locale for month and weekday names, heading order, week start and weekend. It overrides the locale of the nearest KuiI18n level for this instance.',
+      'BCP 47 locale for month and weekday names, heading order, week start and weekend. firstDayOfWeek overrides the week start. It overrides the locale of the nearest KuiI18n level for this instance.',
   },
   {
     name: 'messages',
@@ -100,6 +114,6 @@ export const CALENDAR_RANGE_API_ROWS: readonly ApiTableRow[] = [
     type: 'interfaces',
     defaultValue: '-',
     description:
-      'Shape of defaults.calendarRange (size, flat, showWeekend, showFooter, showPrevNav, showNextNav, previousIcon, nextIcon), shared with kui-calendar.',
+      'Shape of defaults.calendarRange (size, flat, firstDayOfWeek, showWeekend, showFooter, showPrevNav, showNextNav, previousIcon, nextIcon), shared with kui-calendar.',
   },
 ];

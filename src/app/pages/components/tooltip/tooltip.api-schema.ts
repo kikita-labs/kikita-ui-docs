@@ -12,7 +12,7 @@ export const TOOLTIP_API_ROWS: readonly ApiTableRow[] = [
     type: `'top' | 'bottom' | 'left' | 'right' | undefined`,
     defaultValue: 'undefined',
     description:
-      'Preferred placement relative to the trigger (defaults.tooltip.placement, then top). The CDK overlay can still adjust.',
+      'Preferred placement relative to the trigger (defaults.tooltip.placement, then top). The tooltip moves to the opposite side when the preferred one does not fit into the viewport.',
   },
   {
     name: 'offset',
@@ -20,6 +20,13 @@ export const TOOLTIP_API_ROWS: readonly ApiTableRow[] = [
     defaultValue: 'undefined',
     description:
       'Gap in px between the trigger and the tooltip. Falls back to defaults.tooltip.offset, then 6. A static numeric string is coerced.',
+  },
+  {
+    name: 'showDelay',
+    type: 'number | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Time in ms the pointer rests on the trigger before the tooltip shows. Falls back to defaults.tooltip.showDelay, then 0. Keyboard focus and a tap show it at once.',
   },
   {
     name: 'triggerType',
@@ -39,7 +46,7 @@ export const TOOLTIP_API_ROWS: readonly ApiTableRow[] = [
     type: 'interface',
     defaultValue: '-',
     description:
-      'Shape of defaults.tooltip: triggerType, placement and offset, for app-wide and scoped tooltip defaults.',
+      'Shape of defaults.tooltip: triggerType, placement, offset and showDelay, for app-wide and scoped tooltip defaults.',
   },
   {
     name: 'provideKuiDefaults({ tooltip })',
@@ -64,12 +71,19 @@ export const TOOLTIP_API_ROWS: readonly ApiTableRow[] = [
     name: 'aria-describedby',
     type: 'string | null',
     defaultValue: 'null',
-    description: 'Applied only while the tooltip is visible, preventing stale removed ids.',
+    description:
+      'The tooltip id is added only while the tooltip is visible. Ids you write in the template stay in place.',
   },
   {
     name: 'CSS variables',
     type: '--kui-tooltip-*',
     defaultValue: '-',
     description: 'Controls padding, radius, colors, and shadow through documented tooltip tokens.',
+  },
+  {
+    name: 'kuiProvideTooltipOptions(options)',
+    type: '(opts: KuiTooltipOptions) => Provider[]',
+    defaultValue: '-',
+    description: 'Deprecated, removed in 3.0. Use provideKuiDefaults({ tooltip }).',
   },
 ];

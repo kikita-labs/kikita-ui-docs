@@ -3,9 +3,10 @@ import { type ApiTableRow } from '@shared/docs-ui/api-table';
 export const CHECKBOX_API_ROWS: readonly ApiTableRow[] = [
   {
     name: 'size',
-    type: `'xs' | 'sm' | 'md' | 'lg'`,
-    defaultValue: `'md'`,
-    description: 'Checkbox size mapped to Kikita checkbox tokens.',
+    type: `'xs' | 'sm' | 'md' | 'lg' | undefined`,
+    defaultValue: 'undefined',
+    description:
+      'Checkbox size. Without it: the size set on the parent kui-field, then defaults.checkbox.size, then the size the field resolves from its own defaults, then the global defaults.size, then md.',
   },
   {
     name: 'invalid',
@@ -39,5 +40,11 @@ export const CHECKBOX_API_ROWS: readonly ApiTableRow[] = [
     defaultValue: 'false',
     description:
       'Native DOM property, not an HTML attribute or directive input. Set it imperatively on the element to show the dash-mark state; .kui-checkbox styles :indeterminate.',
+  },
+  {
+    name: 'KuiCheckboxOptions',
+    type: 'interface',
+    defaultValue: '-',
+    description: 'Shape of defaults.checkbox: size.',
   },
 ];

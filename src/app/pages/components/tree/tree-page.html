@@ -33,7 +33,19 @@
     <ul class="tree-page__notes">
       <li>Checkable mode cascades checked state to non-disabled descendants.</li>
       <li>Partially checked parents expose mixed state when descendants differ.</li>
-      <li>Lazy nodes call loadChildren once on first expansion and cache the result.</li>
+      <li>
+        Lazy nodes call <code>loadChildren</code> on first expansion and cache the result. Children
+        loaded into a checked node are checked with it.
+      </li>
+      <li>
+        When <code>loadChildren</code> is rejected, the node stays collapsed and
+        <code>(loadError)</code> emits the node and the error. Expanding the node again retries.
+      </li>
+      <li>
+        Call <code>resetChildren(id)</code> on the component when the data changed: the node
+        collapses and its next expand loads the children again. Without an id every loaded node is
+        reset.
+      </li>
       <li>Built-in icons are limited to folder and file; very large trees are not virtualized.</li>
     </ul>
   </app-doc-section>
@@ -59,7 +71,10 @@
     <ul class="tree-page__notes">
       <li>Set ariaLabel when nearby text does not already name the tree.</li>
       <li>Arrow keys, Home, End, Enter, Space, and type-ahead move through visible nodes.</li>
-      <li>Disabled nodes stay reachable by navigation but cannot be selected or checked.</li>
+      <li>
+        Disabled nodes stay reachable by navigation but cannot be expanded, collapsed, selected or
+        checked.
+      </li>
       <li>
         The root is <code>role="tree"</code> and nodes are <code>role="treeitem"</code> with
         <code>aria-expanded</code>, <code>aria-selected</code> (display) or

@@ -62,7 +62,7 @@ export const POPOVER_API_ROWS: readonly ApiTableRow[] = [
     type: 'boolean (model)',
     defaultValue: 'false',
     description:
-      'Current open state exposed for trigger integrations via openChange. Not intended as a standalone controlled API.',
+      'Two-way open state. Writing true opens the panel at its [kuiPopoverFor] trigger (the one used last, or the first one) and writing false closes it. Without a trigger call openFor(element).',
   },
   {
     name: '[kuiPopoverFor]',

@@ -15,7 +15,7 @@
 
   <app-doc-section
     heading="Usage"
-    description="Implement KuiDialogHost on your dialog component, inject KUI_DIALOG_CONTEXT to read data and close, then create a typed opener with kuiDialog() and call it with data to open. The returned observable emits the typed result once and completes."
+    description="Implement KuiDialogHost on your dialog component, inject KUI_DIALOG_CONTEXT to read data and close, then create a typed opener with kuiDialog() and call it with data to open. The opener returns a KuiDialogRef: an observable that emits the typed result once and completes, with a close() method for the code that opened it."
   >
     <app-playground-route-button docSectionActions />
 
@@ -23,6 +23,11 @@
       <app-basic-dialog-example />
     </app-live-preview>
     <app-code-tabs [tabs]="basicTabs" />
+    <p class="dialog-page__note">
+      Keep the ref when the page must close the dialog itself, for example on a timeout or when the
+      edited item disappears: <code>const opened = this.openDialog(data); opened.close();</code>.
+      Unsubscribing from it does not close the dialog.
+    </p>
   </app-doc-section>
 
   <app-doc-section
@@ -37,7 +42,7 @@
 
   <app-doc-section
     heading="Confirm"
-    description="kuiConfirm() opens a pre-built confirmation dialog without a custom component. It always sets dismissable: false and closable: false, so the user must pick Confirm or Cancel. It resolves Observable<boolean>."
+    description="kuiConfirm() opens a pre-built confirmation dialog without a custom component. It always sets dismissable: false and closable: false, so the user must pick Confirm or Cancel. It returns a KuiDialogRef<boolean>."
   >
     <app-live-preview previewLabel="Confirm dialog">
       <app-dialog-confirm-example />

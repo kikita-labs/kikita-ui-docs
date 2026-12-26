@@ -25,6 +25,7 @@ import {
 import {
   AppearanceAccordionExample,
   BasicAccordionExample,
+  HeaderAccordionExample,
   IconAccordionExample,
   MultiAccordionExample,
 } from './examples';
@@ -37,6 +38,7 @@ import {
     BasicAccordionExample,
     CodeTabs,
     DocSection,
+    HeaderAccordionExample,
     IconAccordionExample,
     LivePreview,
     MultiAccordionExample,
@@ -64,6 +66,8 @@ export class AccordionPage {
   protected readonly multiTabs = ACCORDION_EXAMPLE_SOURCES['multi-accordion-example'];
 
   protected readonly appearanceTabs = ACCORDION_EXAMPLE_SOURCES['appearance-accordion-example'];
+
+  protected readonly headerTabs = ACCORDION_EXAMPLE_SOURCES['header-accordion-example'];
 
   protected readonly iconTabs = ACCORDION_EXAMPLE_SOURCES['icon-accordion-example'];
 }

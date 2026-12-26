@@ -1,5 +1,5 @@
 <div class="combined-table-example__scroll">
-  <table kuiTable [data]="rows" #table="kuiTable" (selectionChange)="onSelectionChange($event)">
+  <table kuiTable [data]="rows" #table="kuiTable" [(selected)]="selected">
     <thead>
       <tr kuiThGroup sticky>
         <th kuiSelectTh ariaLabel="Select all team members"></th>
@@ -13,7 +13,7 @@
       @for (row of table.sortedData(); track row.id) {
         <tr kuiRow [value]="row">
           <td kuiSelectCell [ariaLabel]="'Select ' + row.name"></td>
-          <td kuiCell>{{ row.name }}</td>
+          <td kuiCell sticky>{{ row.name }}</td>
           <td kuiCell>{{ row.role }}</td>
           <td kuiCell>{{ row.department }}</td>
           <td kuiCell>{{ row.status }}</td>

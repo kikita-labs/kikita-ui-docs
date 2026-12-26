@@ -44,6 +44,26 @@ export const ACCORDION_EXAMPLE_SOURCES = {
       code: ":host {\n  display: block;\n}",
     },
   ],
+  "header-accordion-example": [
+    {
+      label: "HTML",
+      filename: "header-accordion-example.html",
+      language: "html",
+      code: "<kui-accordion [headingLevel]=\"3\">\n  <kui-accordion-item id=\"members\">\n    <ng-template kuiAccordionHeader>Members <span kuiBadge>12</span></ng-template>\n    People with access to this workspace.\n  </kui-accordion-item>\n\n  <kui-accordion-item id=\"invitations\">\n    <ng-template kuiAccordionHeader>Invitations <span kuiBadge>3</span></ng-template>\n    Invitations that have not been accepted yet.\n  </kui-accordion-item>\n</kui-accordion>",
+    },
+    {
+      label: "TS",
+      filename: "header-accordion-example.ts",
+      language: "ts",
+      code: "import { Component } from '@angular/core';\n\nimport { KuiAccordion, KuiAccordionHeader, KuiAccordionItem, KuiBadge } from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-header-accordion-example',\n  imports: [KuiAccordion, KuiAccordionHeader, KuiAccordionItem, KuiBadge],\n  templateUrl: './header-accordion-example.html',\n  styleUrl: './header-accordion-example.scss',\n})\nexport class HeaderAccordionExample {}",
+    },
+    {
+      label: "SCSS",
+      filename: "header-accordion-example.scss",
+      language: "scss",
+      code: ":host {\n  display: block;\n}",
+    },
+  ],
   "icon-accordion-example": [
     {
       label: "HTML",

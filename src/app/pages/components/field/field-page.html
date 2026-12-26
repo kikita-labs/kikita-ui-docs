@@ -90,7 +90,8 @@
       <li>
         A <code>span kuiLoader kuiFieldAffix</code> is detected as an icon and keeps its own
         <code>role="status"</code> and label. <code>kuiFieldAffixIcon</code> and
-        <code>kuiFieldAction</code> remain as explicit overrides for older markup.
+        <code>kuiFieldAction</code> are deprecated and planned for removal in 3.0; use
+        <code>kuiFieldAffix</code> instead.
       </li>
       <li>
         Decorative icons use <code>aria-hidden="true"</code>; interactive field actions must be
@@ -131,6 +132,18 @@
       <li>
         Projected <code>kuiHint</code> and <code>kuiError</code> participate in
         <code>aria-describedby</code>.
+      </li>
+      <li>
+        The label points at the first control of the field. A control with its own
+        <code>id</code> keeps it, and the label follows that id.
+      </li>
+      <li>
+        An <code>aria-describedby</code> written on the control is kept; the field adds the ids of
+        its hint and error to it.
+      </li>
+      <li>
+        <code>kui-segmented</code> and <code>kui-file-upload</code> are groups: they take the field
+        label as their name and the hint and error as their description.
       </li>
       <li>The field does not replace the native control role.</li>
       <li>

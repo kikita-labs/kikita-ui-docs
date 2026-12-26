@@ -3,9 +3,37 @@ import { type ApiTableRow } from '@shared/docs-ui/api-table';
 export const TABLE_API_ROWS: readonly ApiTableRow[] = [
   {
     name: 'data',
-    type: 'T[]',
+    type: 'readonly T[]',
     defaultValue: '[]',
     description: 'Source rows for sorting and selection. Selector: table[kuiTable].',
+  },
+  {
+    name: 'rowKey',
+    type: '((row: T) => unknown) | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Returns the identity of a row, for example (row) => row.id. With it a selected row stays selected when data is replaced by fresh copies; without it rows are compared by reference. Selector: table[kuiTable].',
+  },
+  {
+    name: '[(selected)]',
+    type: 'readonly T[] | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Selected rows. Bind it two-way to control the selection from outside, or bind [selected] to set the initial one. A bound value also shows the selection column. Selector: table[kuiTable].',
+  },
+  {
+    name: 'sort',
+    type: 'KuiSortState | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Active sort, { key, direction } or null. [sort] sets the initial sort and later changes, and the table still orders the rows. [(sort)] observes (sortChange), so the parent orders them. Selector: table[kuiTable].',
+  },
+  {
+    name: 'messages',
+    type: 'Partial<KuiTableMessages> | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Per-instance text overrides (row checkboxes and sort buttons). They win over scoped and root messages. Selector: table[kuiTable].',
   },
   {
     name: 'size',
@@ -18,7 +46,7 @@ export const TABLE_API_ROWS: readonly ApiTableRow[] = [
     name: 'selectionChange',
     type: 'output<T[]>',
     description:
-      'Emits current selection whenever it changes. Observing this output is what makes the selection column appear. Selector: table[kuiTable].',
+      'Emits the selected rows after the user changes the selection, together with selectedChange. The selection column appears when this output is observed or selected is bound. Selector: table[kuiTable].',
   },
   {
     name: 'sortChange',
@@ -35,13 +63,27 @@ export const TABLE_API_ROWS: readonly ApiTableRow[] = [
     name: 'sortedData',
     type: 'Signal<T[]>',
     description:
-      'Rows in current sort order. Use this in the template instead of data when sort is uncontrolled. Selector: table[kuiTable].',
+      'Rows in the order to render: sorted by the table, or as given while (sortChange) is observed. Use it in the template instead of data. Selector: table[kuiTable].',
   },
   {
     name: 'isSelected(item)',
     type: '(item: T) => boolean',
     description:
       'Returns whether a given row value is currently selected. Selector: table[kuiTable].',
+  },
+  {
+    name: 'toggle(item) / toggleAll()',
+    type: 'methods',
+    defaultValue: '-',
+    description:
+      'Change the selection from code. toggleAll() selects every row of data, or clears them when all are selected; rows that are not in data keep their state. Selector: table[kuiTable].',
+  },
+  {
+    name: 'allSelected / someSelected',
+    type: 'Signal<boolean>',
+    defaultValue: '-',
+    description:
+      'Whether every row of data, or some but not all of them, are selected. Selector: table[kuiTable].',
   },
   {
     name: '#table="kuiTable"',
@@ -60,7 +102,7 @@ export const TABLE_API_ROWS: readonly ApiTableRow[] = [
     type: '(a: T, b: T) => number',
     defaultValue: '-',
     description:
-      'Custom sort function for the column, used instead of default comparison. Selector: th[kuiTh].',
+      'Orders two rows in ascending order, instead of the default comparison. T is inferred from it. Without it numbers and dates are ordered by value and everything else as text of the library locale; empty values come first. Selector: th[kuiTh].',
   },
   {
     name: 'sticky',
@@ -92,9 +134,15 @@ export const TABLE_API_ROWS: readonly ApiTableRow[] = [
   },
   {
     name: 'td[kuiCell]',
-    type: 'marker directive',
+    type: 'directive',
+    description: 'Applies Kikita table cell styling to a native td.',
+  },
+  {
+    name: 'sticky',
+    type: 'boolean',
+    defaultValue: 'false',
     description:
-      'Applies Kikita table cell styling to a native td. No inputs in the installed version.',
+      'Pins the body cell while the table scrolls sideways. Set it on the matching th[kuiTh] too. Selector: td[kuiCell].',
   },
   {
     name: '--kui-table-font-size',
@@ -166,5 +214,12 @@ export const TABLE_API_ROWS: readonly ApiTableRow[] = [
     type: 'interface',
     defaultValue: '-',
     description: 'Shape of defaults.table: size.',
+  },
+  {
+    name: 'KuiSortState / KuiActiveSortState',
+    type: 'types',
+    defaultValue: '-',
+    description:
+      "The active sort { key: string; direction: 'asc' | 'desc' }, and the same type or null for no sort.",
   },
 ];

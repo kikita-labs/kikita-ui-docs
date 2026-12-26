@@ -49,13 +49,13 @@ export const SELECT_EXAMPLE_SOURCES = {
       label: "HTML",
       filename: "object-value-select-example.html",
       language: "html",
-      code: "<kui-field label=\"Role\" hint=\"Object values are shown through kuiLabelFn\">\n  <input kuiSelect [(value)]=\"role\" [kuiLabelFn]=\"roleLabel\" placeholder=\"Select a role...\" />\n  <kui-dropdown>\n    @for (role of roles; track role.id) {\n      <div kuiOption [value]=\"role\">{{ role.label }}</div>\n    }\n  </kui-dropdown>\n</kui-field>",
+      code: "<kui-field label=\"Role\" hint=\"The saved role is a separate object, matched by id\">\n  <input\n    kuiSelect\n    [(value)]=\"role\"\n    [kuiLabelFn]=\"roleLabel\"\n    [compareWith]=\"isSameRole\"\n    placeholder=\"Select a role...\"\n  />\n  <kui-dropdown>\n    @for (role of roles; track role.id) {\n      <div kuiOption [value]=\"role\">{{ role.label }}</div>\n    }\n  </kui-dropdown>\n</kui-field>",
     },
     {
       label: "TS",
       filename: "object-value-select-example.ts",
       language: "ts",
-      code: "import { Component, signal } from '@angular/core';\n\nimport { KuiDropdown, KuiField, KuiOption, KuiSelect } from '@kikita-labs/ui';\n\ninterface Role {\n  readonly id: number;\n  readonly label: string;\n}\n\n@Component({\n  selector: 'app-object-value-select-example',\n  imports: [KuiDropdown, KuiField, KuiOption, KuiSelect],\n  templateUrl: './object-value-select-example.html',\n  styleUrl: './object-value-select-example.scss',\n})\nexport class ObjectValueSelectExample {\n  protected readonly roles: readonly Role[] = [\n    { id: 1, label: 'Software Engineer' },\n    { id: 2, label: 'Designer' },\n    { id: 3, label: 'Product Manager' },\n  ];\n\n  protected readonly role = signal<Role | null>(this.roles[0] ?? null);\n\n  protected readonly roleLabel = (role: Role): string => role.label;\n}",
+      code: "import { Component, signal } from '@angular/core';\n\nimport { KuiDropdown, KuiField, KuiOption, KuiSelect } from '@kikita-labs/ui';\n\ninterface Role {\n  readonly id: number;\n  readonly label: string;\n}\n\n@Component({\n  selector: 'app-object-value-select-example',\n  imports: [KuiDropdown, KuiField, KuiOption, KuiSelect],\n  templateUrl: './object-value-select-example.html',\n  styleUrl: './object-value-select-example.scss',\n})\nexport class ObjectValueSelectExample {\n  protected readonly roles: readonly Role[] = [\n    { id: 1, label: 'Software Engineer' },\n    { id: 2, label: 'Designer' },\n    { id: 3, label: 'Product Manager' },\n  ];\n\n  // Loaded separately from the options, so it is equal by id and not by reference.\n  protected readonly role = signal<Role | null>({ id: 1, label: 'Software Engineer' });\n\n  protected readonly roleLabel = (role: Role): string => role.label;\n\n  protected readonly isSameRole = (option: Role, selected: Role): boolean =>\n    option.id === selected.id;\n}",
     },
     {
       label: "SCSS",

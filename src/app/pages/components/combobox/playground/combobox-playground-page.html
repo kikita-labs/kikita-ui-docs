@@ -24,6 +24,7 @@
         [disabled]="disabledOf(playground.values())"
         [readonly]="readonlyOf(playground.values())"
         [invalid]="invalidOf(playground.values())"
+        [messages]="messagesOf(playground.values())"
       />
       <kui-dropdown>
         @for (person of filteredPeople(); track person.id) {

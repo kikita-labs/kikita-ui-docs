@@ -47,6 +47,13 @@ const ACCORDION_PLAYGROUND_CONTROLS = definePlaygroundControls([
     defaultValue: 'md',
   },
   {
+    key: 'headingLevel',
+    label: 'headingLevel',
+    kind: 'enum',
+    options: ['none', '2', '3', '4'],
+    defaultValue: 'none',
+  },
+  {
     key: 'item1Header',
     label: 'item 1 header',
     kind: 'string',
@@ -101,6 +108,7 @@ export class AccordionPlaygroundPage {
       mode !== 'exclusive' ? `mode="${mode}"` : null,
       appearance !== 'default' ? `appearance="${appearance}"` : null,
       size !== 'md' ? `size="${size}"` : null,
+      values.headingLevel !== 'none' ? `headingLevel="${values.headingLevel}"` : null,
     ]
       .filter((attr): attr is string => attr !== null)
       .join(' ');
@@ -136,6 +144,10 @@ export class AccordionPlaygroundPage {
 
   protected sizeOf(values: AccordionPlaygroundValues): KuiSize {
     return values.size;
+  }
+
+  protected headingLevelOf(values: AccordionPlaygroundValues): number | undefined {
+    return values.headingLevel === 'none' ? undefined : Number(values.headingLevel);
   }
 
   protected disabledItemOf(values: AccordionPlaygroundValues): boolean {

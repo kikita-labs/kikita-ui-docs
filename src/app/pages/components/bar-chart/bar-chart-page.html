@@ -59,6 +59,17 @@
   </app-doc-section>
 
   <app-doc-section
+    anchor="point-click"
+    heading="Choosing a bar"
+    description="pointClick emits the chosen bar: its series, category, value and index. It fires for a click or a tap, and for Enter or Space on the focused bar. While something listens, each bar is a button for assistive technology."
+  >
+    <app-live-preview previewLabel="Bar chart with selectable bars">
+      <app-bar-point-click-chart-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="pointClickTabs" />
+  </app-doc-section>
+
+  <app-doc-section
     anchor="states"
     heading="State examples"
     description="loading shows a silhouette of bars with varying heights that shrinks with its container; an empty series shows the empty composition."

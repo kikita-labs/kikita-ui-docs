@@ -23,6 +23,7 @@
       [files]="files()"
       (filesChange)="onFilesChange($event)"
       (retry)="handleRetry($event)"
+      (rejected)="onRejected($event)"
     />
   </app-api-playground>
 

@@ -24,11 +24,10 @@
     </app-live-preview>
     <app-code-tabs [tabs]="basicTabs" />
     <p class="calendar-range-page__note">
-      <code>viewDate</code> defaults to the current month; the documented fallback to the month of
-      <code>value.start</code> applies only when the value exists at construction, so bind
-      <code>[(viewDate)]</code> to open the grid at the month of a template-bound range.
-      <code>end</code> is <code>null</code> while the range is still open, so check it before using
-      the value as a closed range. The header navigation and the Today button are ghost
+      Left unbound, <code>viewDate</code> follows the month of <code>value.start</code> until the
+      user navigates, and defaults to the current month; bind <code>[(viewDate)]</code> to control
+      it. <code>end</code> is <code>null</code> while the range is still open, so check it before
+      using the value as a closed range. The header navigation and the Today button are ghost
       <code>kuiButton</code>s and the rule above the footer is <code>hr[kuiSeparator]</code>.
       Calendar Range reuses the Calendar stylesheet and class names, so it shares the Calendar
       theming tokens listed below.
@@ -38,7 +37,7 @@
   <app-doc-section
     anchor="states"
     heading="Bounds and disabled dates"
-    description="minDate and maxDate are inclusive bounds. disabledDates takes dates or a predicate. showWeekend mutes the weekend of the locale."
+    description="minDate and maxDate are inclusive bounds. disabledDates takes dates or a predicate. showWeekend mutes the weekend of the locale. dayClass adds CSS classes to single days, as in Calendar."
   >
     <app-live-preview previewLabel="Range calendars with bounds">
       <app-calendar-range-states-example />
@@ -60,7 +59,7 @@
   <app-doc-section
     anchor="locale-and-messages"
     heading="Locale and messages"
-    description="Month and weekday names, the heading order, the first day of the week and the weekend come from Intl for the locale of the nearest i18n level. locale and messages override them for one instance."
+    description="Month and weekday names, the heading order, the first day of the week and the weekend come from Intl for the locale of the nearest i18n level. locale and messages override them for one instance, and firstDayOfWeek (0 for Sunday to 6 for Saturday) chooses the first column independently of the locale."
   >
     <app-live-preview previewLabel="Locale and message overrides">
       <app-calendar-range-locale-example />
@@ -121,7 +120,8 @@
         <code>Space</code> selects the focused date.
       </li>
       <li>
-        Month and year changes are announced through an <code>aria-live="polite"</code> region.
+        The new month, year or decade is announced after every navigation through an
+        <code>aria-live="polite"</code> region.
       </li>
     </ul>
   </app-doc-section>

@@ -6,7 +6,7 @@ export const RADIO_API_ROWS: readonly ApiTableRow[] = [
     type: `'xs' | 'sm' | 'md' | 'lg' | undefined`,
     defaultValue: 'undefined',
     description:
-      'Radio size mapped to Kikita radio tokens. Resolved from defaults.radio.size, then the parent field, then the global defaults.size, then md.',
+      'Radio size. Without it: the size set on the parent kui-field, then defaults.radio.size, then the size the field resolves from its own defaults, then the global defaults.size, then md.',
   },
   {
     name: 'invalid',
@@ -19,7 +19,8 @@ export const RADIO_API_ROWS: readonly ApiTableRow[] = [
     name: 'id',
     type: 'string | undefined',
     defaultValue: 'undefined',
-    description: 'Explicit id override. Inside kui-field, the field id is used when omitted.',
+    description:
+      'Explicit id override. Inside kui-field only the first radio without its own id takes the id the field label points at.',
   },
   {
     name: 'KuiRadioOptions',

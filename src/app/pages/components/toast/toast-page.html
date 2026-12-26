@@ -63,7 +63,7 @@
   <app-doc-section
     anchor="with-action"
     heading="With action button"
-    description="Set actionLabel to render an inline action button. Clicking it emits once on the returned ref's action$ observable, which completes after emitting."
+    description="Set actionLabel to render an inline action button. Clicking it emits once on the returned ref's action$ observable, completes it and closes the toast. Call ref.update() in the handler to keep the toast open, for example to show a retry in progress."
   >
     <app-live-preview previewLabel="Action button">
       <app-toast-action-example />
@@ -109,10 +109,10 @@
         confirmations in a Dialog instead of a toast.
       </li>
       <li>
-        Hovering a toast pauses its auto-dismiss timer; leaving resumes it with the remaining time.
-        This gives pointer users time to read before it disappears, but there is no
-        keyboard-equivalent pause gesture documented yet &mdash; treat <code>persistent</code> as
-        the safer choice for messages a keyboard-only user must be able to act on.
+        Hovering a toast or focusing one of its buttons pauses the auto-dismiss timer; it goes on
+        with the remaining time once both the pointer and focus have left. Treat
+        <code>persistent</code> as the safer choice for messages a keyboard user must be able to act
+        on, because the toast can close before they reach it.
       </li>
       <li>
         Set <code>persistent</code> for errors or messages requiring a response instead of relying

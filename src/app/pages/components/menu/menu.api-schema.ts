@@ -67,13 +67,31 @@ export const MENU_API_ROWS: readonly ApiTableRow[] = [
     type: 'boolean',
     defaultValue: 'false',
     description:
-      'Prevents activation and applies disabled/aria-disabled semantics. Disabled items are skipped by keyboard navigation.',
+      'Prevents activation, including (click) handlers of an anchor item, and applies disabled/aria-disabled semantics. Disabled items are skipped by keyboard navigation.',
   },
   {
     name: 'isOpen',
     type: 'WritableSignal<boolean>',
     defaultValue: 'false',
     description: 'Whether the menu is currently open. Read it from a template reference.',
+  },
+  {
+    name: 'openFor(anchor, focus?)',
+    type: `(anchor: HTMLElement, focus?: 'first' | 'last' | 'none') => void`,
+    defaultValue: '-',
+    description: 'Opens the menu for a trigger element and chooses which item gets focus.',
+  },
+  {
+    name: 'toggleFor(anchor)',
+    type: '(anchor: HTMLElement) => void',
+    defaultValue: '-',
+    description: 'Opens or closes the menu for a trigger element.',
+  },
+  {
+    name: 'close(restoreFocus?)',
+    type: '(restoreFocus?: boolean) => void',
+    defaultValue: '-',
+    description: 'Closes the menu, optionally returning focus to the trigger.',
   },
   {
     name: 'KuiMenuOptions',

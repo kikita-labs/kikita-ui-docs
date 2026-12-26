@@ -11,7 +11,8 @@ export const BADGE_API_ROWS: readonly ApiTableRow[] = [
     name: 'size',
     type: `'xs' | 'sm' | 'md' | 'lg'`,
     defaultValue: `'md'`,
-    description: 'Badge size mapped to Kikita UI text and spacing tokens.',
+    description:
+      'Badge size mapped to Kikita UI text and spacing tokens. Falls back to defaults.badge.size, then the global defaults.size.',
   },
   {
     name: '--kui-badge-height',
@@ -72,5 +73,11 @@ export const BADGE_API_ROWS: readonly ApiTableRow[] = [
     type: 'CSS color',
     defaultValue: '-',
     description: 'Background color for the info appearance.',
+  },
+  {
+    name: 'KuiBadgeOptions',
+    type: 'interface',
+    defaultValue: '-',
+    description: 'Shape of defaults.badge: size.',
   },
 ];

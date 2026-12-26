@@ -27,6 +27,13 @@ export const COMBOBOX_API_ROWS: readonly ApiTableRow[] = [
       'Maps a selected object value to display text. Required when T is not a primitive.',
   },
   {
+    name: 'compareWith',
+    type: '(option: T, selected: T) => boolean',
+    defaultValue: '===',
+    description:
+      'Tells whether an option value and a selected value are the same. Use it for objects that are loaded separately, for example (a, b) => a.id === b.id.',
+  },
+  {
     name: 'placeholder',
     type: 'string',
     defaultValue: `''`,
@@ -66,6 +73,13 @@ export const COMBOBOX_API_ROWS: readonly ApiTableRow[] = [
     description: 'Keeps the value readable but prevents editing and opening the dropdown.',
   },
   {
+    name: 'messages',
+    type: 'Partial<KuiComboboxMessages> | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Per-instance text overrides (openOptions, closeOptions). They win over scoped and root messages.',
+  },
+  {
     name: 'invalid',
     type: 'boolean',
     defaultValue: 'false',
@@ -90,7 +104,7 @@ export const COMBOBOX_API_ROWS: readonly ApiTableRow[] = [
     type: 'output: void',
     defaultValue: '-',
     description:
-      'Emitted when an opened dropdown closes; marks the control touched for Signal Forms.',
+      'Emitted when the dropdown closes or focus leaves the control; marks the control touched for Signal Forms.',
   },
   {
     name: 'id',
@@ -123,8 +137,7 @@ export const COMBOBOX_API_ROWS: readonly ApiTableRow[] = [
     name: 'KuiComboboxOptions',
     type: 'interface',
     defaultValue: '-',
-    description:
-      'Shape of the defaults.combobox key, read by the directive for the clearable fallback.',
+    description: 'Shape of the defaults.combobox key: clearable, chevronIcon and clearIcon.',
   },
   {
     name: '--kui-combobox-affordance-size',

@@ -12,7 +12,7 @@
     <tbody>
       @for (row of table.sortedData(); track row.id) {
         <tr kuiRow [value]="row">
-          <td kuiCell>{{ row.name }}</td>
+          <td kuiCell sticky>{{ row.name }}</td>
           <td kuiCell>{{ row.role }}</td>
           <td kuiCell>{{ row.department }}</td>
           <td kuiCell>{{ row.location }}</td>

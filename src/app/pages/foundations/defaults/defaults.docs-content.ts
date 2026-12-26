@@ -91,8 +91,8 @@ export const DEFAULTS_OVERLAYS_ROWS = [
   },
   {
     name: 'tooltip',
-    type: 'triggerType, placement',
-    description: 'Built-in: auto, top.',
+    type: 'triggerType, placement, offset, showDelay',
+    description: 'Built-in: auto, top, 6, 0. showDelay is in ms and applies to the pointer only.',
   },
   {
     name: 'dialog',
@@ -104,14 +104,19 @@ export const DEFAULTS_OVERLAYS_ROWS = [
     type: 'side, size, closeOnBackdropClick, closeOnEscape, closable',
     description: 'Built-in: right, md, true, true, true.',
   },
+  {
+    name: 'toast',
+    type: 'position, duration, maxVisible, showProgress, closable, showIcon',
+    description: 'Built-in: bottom-center, 5000, 3, false, true, true.',
+  },
 ] as const satisfies readonly ApiTableRow[];
 
 export const DEFAULTS_DATA_ROWS = [
   {
     name: 'calendar, calendarRange',
-    type: 'size, flat, showWeekend, showFooter, showPrevNav, showNextNav',
+    type: 'size, flat, firstDayOfWeek, showWeekend, showFooter, showPrevNav, showNextNav',
     description:
-      'Built-in: global size, false, true, false, true, true. The two keys are separate and share KuiCalendarViewOptions.',
+      'Built-in: global size, false, the locale, true, false, true, true. The two keys are separate and share KuiCalendarViewOptions.',
   },
   {
     name: 'timePicker',
@@ -203,6 +208,16 @@ export const DEFAULTS_OTHER_ROWS = [
     description: '',
   },
   {
+    name: 'splitter',
+    type: 'orientation, minSize',
+    description: '',
+  },
+  {
+    name: 'typography',
+    type: 'variant, tone',
+    description: '',
+  },
+  {
     name: 'skeleton',
     type: 'shape, animation',
     description: '',
@@ -219,7 +234,7 @@ export const DEFAULTS_OTHER_ROWS = [
   },
   {
     name: 'barChart, lineChart, donutChart, scatterChart',
-    type: 'size, legend',
+    type: 'size, legend, tableToggle',
     description: '',
   },
 ] as const satisfies readonly ApiTableRow[];
@@ -267,21 +282,22 @@ export const DEFAULTS_MIGRATE_ROWS = [
   {
     name: 'provideKikitaUi({ tooltip })',
     type: 'provideKikitaUi({ defaults: { tooltip } })',
-    description: 'Deprecated.',
+    description: 'Deprecated, removed in 3.0.',
   },
   {
     name: 'KuiButtonOptions { button, iconButton }',
     type: 'KuiButtonProviderOptions',
-    description: 'Deprecated; KuiButtonOptions now describes one button (shape, appearance, size).',
+    description:
+      'Deprecated, removed in 3.0; KuiButtonOptions now describes one button (shape, appearance, size).',
   },
   {
     name: 'KuiButtonPrimitiveOptions',
     type: 'KuiButtonBaseOptions',
-    description: 'Renamed.',
+    description: 'Deprecated alias, removed in 3.0.',
   },
   {
     name: 'KikitaUiDefaults',
     type: 'KuiComponentDefaults',
-    description: 'Deprecated alias.',
+    description: 'Deprecated alias, removed in 3.0.',
   },
 ] as const satisfies readonly ApiTableRow[];

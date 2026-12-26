@@ -74,7 +74,7 @@ export const MIGRATION_PROVIDER_ROWS = [
   {
     name: 'provideKikitaUi({ tooltip })',
     type: 'provideKikitaUi({ defaults: { tooltip } })',
-    description: 'Deprecated.',
+    description: 'Deprecated, removed in 3.0.',
   },
   {
     name: 'KikitaUiDefaults',
@@ -84,6 +84,69 @@ export const MIGRATION_PROVIDER_ROWS = [
   {
     name: 'KuiButtonOptions as { button, iconButton }',
     type: 'KuiButtonProviderOptions',
-    description: 'KuiButtonOptions now describes one button.',
+    description:
+      'KuiButtonOptions now describes one button. The provider type is deprecated and removed in 3.0.',
+  },
+] as const satisfies readonly ApiTableRow[];
+
+export const MIGRATION_DEPRECATION_TABS = [
+  {
+    label: 'Report again',
+    filename: 'terminal',
+    language: 'bash',
+    code: `ng update @kikita-labs/ui --migrate-only --name report-deprecations`,
+  },
+] as const satisfies readonly CodeTab[];
+
+export const MIGRATION_DEPRECATED_ROWS = [
+  {
+    name: 'kuiProvideButtonOptions',
+    type: 'provideKuiDefaults({ button, iconButton })',
+    description: 'Export.',
+  },
+  {
+    name: 'kuiProvideFieldOptions, kuiProvideSelectOptions, kuiProvideComboboxOptions, kuiProvideTooltipOptions',
+    type: 'provideKuiDefaults({ field, select, combobox, tooltip })',
+    description: 'Exports, one key each.',
+  },
+  {
+    name: 'provideKuiToastOptions',
+    type: 'provideKuiDefaults({ toast })',
+    description: 'Export.',
+  },
+  {
+    name: 'tooltip option of provideKikitaUi',
+    type: 'defaults.tooltip',
+    description: 'Option.',
+  },
+  {
+    name: 'KuiButtonProviderOptions',
+    type: 'KuiButtonOptions and KuiIconButtonOptions',
+    description: 'Exported type.',
+  },
+  {
+    name: 'KuiButtonPrimitiveOptions',
+    type: 'KuiButtonBaseOptions',
+    description: 'Exported type.',
+  },
+  {
+    name: 'KikitaUiDefaults',
+    type: 'KuiComponentDefaults',
+    description: 'Exported type.',
+  },
+  {
+    name: 'KuiFieldAffixIcon, kuiFieldAffixIcon',
+    type: '<kui-icon kuiFieldAffix>',
+    description: 'Directive and its attribute.',
+  },
+  {
+    name: 'KuiFieldAction, kuiFieldAction',
+    type: 'kuiFieldAffix on the button',
+    description: 'Directive and its attribute.',
+  },
+  {
+    name: 'selected of kui-tabs, kui-tree and kui-segmented',
+    type: 'value',
+    description: 'Input.',
   },
 ] as const satisfies readonly ApiTableRow[];

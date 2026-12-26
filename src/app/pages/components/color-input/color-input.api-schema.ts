@@ -9,10 +9,10 @@ export const COLOR_INPUT_API_ROWS: readonly ApiTableRow[] = [
   },
   {
     name: 'size',
-    type: `'xs' | 'sm' | 'md' | 'lg'`,
-    defaultValue: `'md'`,
+    type: `'xs' | 'sm' | 'md' | 'lg' | undefined`,
+    defaultValue: 'undefined',
     description:
-      'Control height matched to Kikita UI size tokens. Falls back to defaults.colorInput.size, then the parent field, then the global defaults.size.',
+      'Control height. Without it: the size set on the parent kui-field, then defaults.colorInput.size, then the size the field resolves from its own defaults, then the global defaults.size, then md.',
   },
   {
     name: 'invalid',

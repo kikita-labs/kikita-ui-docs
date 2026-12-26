@@ -56,6 +56,17 @@
     <app-code-tabs [tabs]="iconTabs" />
   </app-doc-section>
 
+  <app-doc-section
+    anchor="header-template"
+    heading="Header template and headings"
+    description="Project an ng-template marked with kuiAccordionHeader when the title needs more than text, such as a badge. headingLevel puts the triggers into the heading outline of the page."
+  >
+    <app-live-preview previewLabel="Header template with badges">
+      <app-header-accordion-example />
+    </app-live-preview>
+    <app-code-tabs [tabs]="headerTabs" />
+  </app-doc-section>
+
   <app-provider-defaults-section [groups]="defaults">
     <p class="accordion-page__note">
       <code>disclosureIcon</code> replaces the expand icon of every trigger and takes precedence
@@ -83,6 +94,15 @@
         <code>aria-controls</code> pointing at its body region.
       </li>
       <li>The body region is linked back to the trigger through <code>aria-labelledby</code>.</li>
+      <li>
+        <code>headingLevel</code> wraps each trigger in a <code>role="heading"</code> element of
+        that level, for example 3 under an <code>h2</code>. Without it the triggers are not part of
+        the heading outline.
+      </li>
+      <li>
+        A <code>kuiAccordionHeader</code> template renders inside the trigger button, so it must not
+        contain links, buttons or other controls.
+      </li>
       <li>
         <code>disabled</code> items set <code>aria-disabled="true"</code> and are removed from tab
         order.

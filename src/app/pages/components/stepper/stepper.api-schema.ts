@@ -36,6 +36,13 @@ export const STEPPER_API_ROWS: readonly ApiTableRow[] = [
       'Shows step circles (dots) without labels or descriptions. Falls back to defaults.stepper.compact, then false.',
   },
   {
+    name: 'messages',
+    type: 'Partial<KuiStepperMessages> | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Per-instance text overrides for the step buttons: backToStep and goToStep. They win over scoped and root messages.',
+  },
+  {
     name: 'kui-step.label',
     type: 'string',
     defaultValue: `''`,

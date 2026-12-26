@@ -84,6 +84,26 @@ export const BAR_CHART_EXAMPLE_SOURCES = {
       code: ".chart-example {\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.chart-example--stack {\n  display: grid;\n  gap: var(--kui-space-6, 24px);\n}",
     },
   ],
+  "bar-point-click-chart-example": [
+    {
+      label: "HTML",
+      filename: "bar-point-click-chart-example.html",
+      language: "html",
+      code: "<div class=\"chart-example chart-example--stack\">\n  <kui-bar-chart\n    ariaLabel=\"MRR by plan\"\n    [series]=\"series\"\n    [categories]=\"categories\"\n    (pointClick)=\"chosen.set($event)\"\n  />\n  <p role=\"status\">\n    @if (chosen(); as point) {\n      {{ point.categoryLabel }}: {{ point.value }}\n    } @else {\n      Choose a bar to see its plan.\n    }\n  </p>\n</div>",
+    },
+    {
+      label: "TS",
+      filename: "bar-point-click-chart-example.ts",
+      language: "ts",
+      code: "import { Component, signal } from '@angular/core';\n\nimport {\n  KuiBarChart,\n  type KuiChartCartesianSeries,\n  type KuiChartPointClick,\n} from '@kikita-labs/ui';\n\n@Component({\n  selector: 'app-bar-point-click-chart-example',\n  imports: [KuiBarChart],\n  templateUrl: './bar-point-click-chart-example.html',\n  styleUrl: './bar-point-click-chart-example.scss',\n})\nexport class BarPointClickChartExample {\n  protected readonly series: readonly KuiChartCartesianSeries[] = [\n    { id: 'mrr', name: 'MRR', data: [1200, 4200, 9800, 15600] },\n  ];\n  protected readonly categories = ['Free', 'Pro', 'Business', 'Enterprise'];\n  protected readonly chosen = signal<KuiChartPointClick | null>(null);\n}",
+    },
+    {
+      label: "SCSS",
+      filename: "bar-point-click-chart-example.scss",
+      language: "scss",
+      code: ".chart-example {\n  inline-size: 100%;\n  min-inline-size: 0;\n}\n\n.chart-example--stack {\n  display: grid;\n  gap: var(--kui-space-6, 24px);\n}",
+    },
+  ],
   "bar-states-chart-example": [
     {
       label: "HTML",

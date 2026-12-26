@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 
 import {
+  type KuiFileRejection,
   KuiFileUpload,
   type KuiFileUploadMessages,
   type KuiSize,
@@ -107,6 +108,7 @@ export class FileUploadPlaygroundPage {
         code: `<kui-file-upload${attrString}
   [(files)]="files"
   (retry)="retryUpload($event)"
+  (rejected)="reportRejected($event)"
 />`,
       },
     ];
@@ -153,6 +155,13 @@ export class FileUploadPlaygroundPage {
   protected onFilesChange(files: readonly KuiUploadFile[]): void {
     this.files.set(files);
     this.eventLog.log('filesChange', `${files.length} file(s)`);
+  }
+
+  protected onRejected(rejections: readonly KuiFileRejection[]): void {
+    this.eventLog.log(
+      'rejected',
+      rejections.map(({ file, reason }) => `${file.name} (${reason})`).join(', '),
+    );
   }
 
   protected handleRetry(file: KuiUploadFile): void {

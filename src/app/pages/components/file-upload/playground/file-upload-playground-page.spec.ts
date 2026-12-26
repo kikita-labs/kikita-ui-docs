@@ -64,7 +64,7 @@ describe('FileUploadPlaygroundPage', () => {
 
   it('starts from the runtime defaults, so the snippet has no limits or hints', () => {
     expect(snippet()).toBe(
-      '<kui-file-upload\n  [(files)]="files"\n  (retry)="retryUpload($event)"\n/>',
+      '<kui-file-upload\n  [(files)]="files"\n  (retry)="retryUpload($event)"\n  (rejected)="reportRejected($event)"\n/>',
     );
   });
 

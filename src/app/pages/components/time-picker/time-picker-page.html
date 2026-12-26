@@ -27,7 +27,8 @@
       Every column centers on its selected cell when the panel opens and after each selection.
       Selecting a cell does not close the panel, so hours, minutes and seconds can all be picked;
       close with <kbd>Enter</kbd>, <kbd>Escape</kbd>, an outside click or the panel's Done button.
-      Now sets the current time without closing.
+      Now sets the current time, or the nearest one the steps, limits and disabled values allow,
+      without closing.
     </p>
   </app-doc-section>
 
@@ -45,7 +46,7 @@
   <app-doc-section
     anchor="limits"
     heading="Limits and disabled times"
-    description="minTime and maxTime bound the day; disabledHours, disabledMinutes and disabledSeconds return the values to disable. Typing is never rejected, only flagged with aria-invalid."
+    description="minTime and maxTime bound the day; disabledHours, disabledMinutes and disabledSeconds return the values to disable. An hour or minute stays available while some time in it is allowed, and picking it moves the smaller fields to the nearest allowed value. Typing is never rejected, only flagged with aria-invalid."
   >
     <app-live-preview previewLabel="Time picker with limits">
       <app-time-picker-limits-example />
@@ -81,11 +82,16 @@
       </li>
       <li>
         For <code>12h</code> the AM/PM suffix is optional: a fully typed <code>hh:mm</code> commits
-        at once and keeps the previous period.
+        at once and keeps the previous period. A typed <code>00:30</code> is read as 12:30 AM.
       </li>
       <li>
         <code>aria-invalid</code> is set for an incomplete group such as <code>12:3</code> and for a
         value in an excluded range or on a disabled slot, without discarding the last valid value.
+      </li>
+      <li>
+        Deleting the whole text sets <code>value</code> to <code>null</code>. Text that is not a
+        time adds a <code>kuiTime</code> parse error to the bound Signal Forms field, so the form is
+        not valid while the field shows something other than its value.
       </li>
       <li>
         The caret always lands at the end of the field after typing, and digits are Latin in every
@@ -145,10 +151,7 @@
   <app-doc-section heading="Known gaps" description="Documented limits of the installed package.">
     <ul class="time-picker-page__notes">
       <li>Range picking (from and to) is not implemented.</li>
-      <li>
-        Now only clamps into <code>minTime</code> and <code>maxTime</code>, not around the disabled
-        function results, so it can land on a disabled slot and is then marked invalid.
-      </li>
+
       <li>
         <code>aria-controls</code> does not point at the real dropdown panel id before the first
         open, the same gap as the date picker.

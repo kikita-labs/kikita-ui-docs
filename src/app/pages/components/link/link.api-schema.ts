@@ -41,14 +41,21 @@ export const LINK_API_ROWS: readonly ApiTableRow[] = [
     type: 'boolean | undefined',
     defaultValue: 'target() === "_blank"',
     description:
-      'Marks the link as leaving the app: adds rel="noopener noreferrer", the external-link glyph (unless iconEnd is set) and a hidden "(opens in a new tab)" suffix to the name.',
+      'Marks the link as leaving the app: adds rel="noopener noreferrer", the external-link glyph (unless iconEnd is set) and a hidden "(opens in a new tab)" suffix to the name. Also works as a plain attribute.',
   },
   {
     name: 'disabled',
     type: 'boolean',
     defaultValue: 'false',
     description:
-      'A disabled anchor gets aria-disabled, tabindex -1 and a blocked click; a button also gets the native disabled attribute.',
+      'A disabled anchor gets aria-disabled and tabindex -1, does not navigate and does not run (click) handlers; a button also gets the native disabled attribute.',
+  },
+  {
+    name: 'messages',
+    type: 'Partial<KuiLinkMessages> | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Per-instance text overrides (opensInNewTab). They win over scoped and root messages.',
   },
   {
     name: 'href, type, (click)',

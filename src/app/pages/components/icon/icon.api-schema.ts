@@ -9,7 +9,7 @@ export const ICON_API_ROWS: readonly ApiTableRow[] = [
   },
   {
     name: 'name',
-    type: 'KuiIconName | undefined',
+    type: 'string | undefined',
     defaultValue: 'undefined',
     description:
       'Icon name resolved from icons registered with provideKuiIcons(), falling back to the default pinned Lucide resolver unless disabled. A name in a static registry renders on the first pass; others render when the async resolver settles.',
@@ -81,6 +81,19 @@ export const ICON_API_ROWS: readonly ApiTableRow[] = [
     defaultValue: '-',
     description:
       'Glyph data { node, viewBox? } drawn through an allowlist, and the union of glyph data and trusted SVG markup accepted by source and by registries.',
+  },
+  {
+    name: 'KuiIconNames',
+    type: 'interface',
+    defaultValue: '-',
+    description:
+      'Empty interface to augment with the icon names of your application: declare module "@kikita-labs/ui" { interface KuiIconNames { bell: true } }. Then KuiIconName, the type icon registries and resolvers use, is limited to those names. Without any, a name is any string.',
+  },
+  {
+    name: 'KUI_BRAND_ICONS',
+    type: 'KuiIconRegistry',
+    defaultValue: '-',
+    description: 'The built-in brand set, registered together with the Lucide default.',
   },
   {
     name: 'createKuiLucideResolver(options?)',

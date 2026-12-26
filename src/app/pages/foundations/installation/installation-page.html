@@ -11,6 +11,7 @@
     description="Kikita UI is published under the @kikita-labs scope on the public npm registry. No registry configuration or auth token is required."
   >
     <app-code-tabs [tabs]="registryTabs" />
+    <app-api-table label="Peer dependencies" [rows]="peerRows" />
   </app-doc-section>
 
   <app-doc-section
@@ -18,6 +19,16 @@
     description="Use the package schematic when possible. It preserves existing style entries and configures the selected Angular project."
   >
     <app-code-tabs [tabs]="cliTabs" />
+    <ul class="installation-page__notes">
+      <li>
+        It reads an <code>angular.json</code> with comments and keeps them, does not add the
+        stylesheet twice and extends an existing <code>@kikita-labs/ui</code> import.
+      </li>
+      <li>
+        When it finds no <code>app.config.ts</code> or no <code>providers</code> array in it, it
+        only prints a warning; add <code>provideKikitaUi()</code> by hand.
+      </li>
+    </ul>
   </app-doc-section>
 
   <app-doc-section
@@ -62,7 +73,7 @@
 
   <app-doc-section
     heading="Icons and Content Security Policy"
-    description="The default Lucide set is read at a pinned lucide-static version (1.51.0) and converted to glyph data, not inserted as trusted HTML."
+    description="The default Lucide set is read at a pinned lucide-static version (1.51.0) and converted to glyph data, not inserted as trusted HTML. The generated theme style element carries the nonce of the application."
   >
     <app-code-tabs [tabs]="iconTabs" />
     <app-api-table label="Icon API" [rows]="iconRows" />
@@ -77,6 +88,17 @@
         A name that is not a Lucide kebab-case name resolves to nothing without a request, and
         structural icons never use the network.
       </li>
+      <li>
+        With a policy such as <code>style-src 'self' 'nonce-...'</code>, give Angular the nonce of
+        the response as usual: <code>ngCspNonce</code> on the root element or the
+        <code>CSP_NONCE</code> token. The <code>&lt;style&gt;</code> element of the theme gets the
+        same nonce.
+      </li>
+      <li>
+        Server-rendered pages also contain <code>style</code> attributes for measured positions and
+        sizes. A nonce does not cover attributes, so allow them with
+        <code>style-src-attr 'unsafe-inline'</code>.
+      </li>
     </ul>
   </app-doc-section>
 
@@ -90,6 +112,10 @@
         The migration renames only identifiers (<code>rename-symbols-v2</code>) and skips strings,
         comments and templates. Names used through a dynamic import are not seen, so search for the
         old suffixes with <code>git grep</code>.
+      </li>
+      <li>
+        The same command also runs <code>report-deprecations</code>, which lists the names your
+        workspace uses that 3.0 removes and changes nothing.
       </li>
       <li>
         If you render on the server, check that a cache in front of it sends

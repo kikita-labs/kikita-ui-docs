@@ -68,16 +68,17 @@
         messages.
       </li>
       <li>
-        The <code>messages</code> input exists on the components that own four or more messages:
-        Calendar, Calendar Range, Carousel, the charts, Color Input, Command Palette, Date Picker,
-        File Upload, Pagination and Time Picker. Calendar and Calendar Range also take a
-        <code>locale</code> input.
+        The <code>messages</code> input exists on every component with text of its own: Avatar,
+        Avatar Group, Calendar, Calendar Range, Carousel, the charts, Color Input, Combobox, Command
+        Palette, Date Picker, File Upload, Link, Number Input, OTP Input, Pagination, Select,
+        Splitter, Stepper, Table, Tabs and Time Picker. Alert, Menu, Popover, Tree and the busy
+        controls have one text and a label input for it instead. Calendar and Calendar Range also
+        take a <code>locale</code> input.
       </li>
       <li>
         Per-call data does the same for the imperative openers:
         <code>kuiMediaViewer({{ '{' }} messages {{ '}' }})</code> and
-        <code>kuiConfirm({{ '{' }} confirmLabel, cancelLabel {{ '}' }})</code>. For every other
-        component use a subtree level.
+        <code>kuiConfirm({{ '{' }} confirmLabel, cancelLabel {{ '}' }})</code>.
       </li>
       <li>
         Precedence: explicit label input, then <code>messages</code> input, then the nearest level,

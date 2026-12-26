@@ -1,11 +1,19 @@
 import { Component, computed, signal } from '@angular/core';
 
-import { KuiCombobox, KuiDropdown, KuiField, KuiOption } from '@kikita-labs/ui';
+import {
+  KuiCombobox,
+  type KuiComboboxMessages,
+  KuiDropdown,
+  KuiField,
+  KuiOption,
+} from '@kikita-labs/ui';
 
 import { ApiPlayground } from '@shared/docs-ui/api-playground';
 import {
   createPlaygroundEventLog,
   definePlaygroundControls,
+  PLAYGROUND_MESSAGES_CONTROL,
+  playgroundBinding,
   PlaygroundEventLogView,
   type PlaygroundValues,
   serializePlaygroundAttributes,
@@ -15,6 +23,7 @@ import { type CodeTab } from '@shared/docs-ui/code-tabs';
 
 import { COMBOBOX_API_ROWS } from '../combobox.api-schema';
 import { COMBOBOX_API_DESCRIPTION } from '../combobox.docs-content';
+import { COMBOBOX_PLAYGROUND_MESSAGES } from './constants';
 
 interface Person {
   readonly id: string;
@@ -43,6 +52,7 @@ const COMBOBOX_PLAYGROUND_CONTROLS = definePlaygroundControls([
   { key: 'disabled', label: 'disabled', kind: 'boolean', defaultValue: false },
   { key: 'readonly', label: 'readonly', kind: 'boolean', defaultValue: false },
   { key: 'invalid', label: 'invalid', kind: 'boolean', defaultValue: false },
+  PLAYGROUND_MESSAGES_CONTROL,
 ] as const);
 
 type ComboboxPlaygroundValues = PlaygroundValues<typeof COMBOBOX_PLAYGROUND_CONTROLS>;
@@ -91,6 +101,7 @@ export class ComboboxPlaygroundPage {
       { name: 'disabled', value: values.disabled },
       { name: 'readonly', value: values.readonly },
       { name: 'invalid', value: values.invalid },
+      playgroundBinding('messages', values.messages === 'custom' ? 'messages' : null),
     ]);
 
     return [
@@ -143,6 +154,10 @@ export class ComboboxPlaygroundPage {
 
   protected readonlyOf(values: ComboboxPlaygroundValues): boolean {
     return values.readonly;
+  }
+
+  protected messagesOf(values: ComboboxPlaygroundValues): Partial<KuiComboboxMessages> | undefined {
+    return values.messages === 'custom' ? COMBOBOX_PLAYGROUND_MESSAGES : undefined;
   }
 
   protected invalidOf(values: ComboboxPlaygroundValues): boolean {

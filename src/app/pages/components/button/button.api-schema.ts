@@ -32,7 +32,7 @@ export const BUTTON_API_ROWS: readonly ApiTableRow[] = [
     type: 'boolean',
     defaultValue: 'false',
     description:
-      'Disables button behavior. A button host gets the native disabled attribute; an anchor host gets aria-disabled="true", leaves the tab order and suppresses navigation.',
+      'Disables button behavior. A button host gets the native disabled attribute; an anchor host gets aria-disabled="true", leaves the tab order, suppresses navigation and does not run (click) handlers.',
   },
   {
     name: 'loading',
@@ -43,14 +43,14 @@ export const BUTTON_API_ROWS: readonly ApiTableRow[] = [
   },
   {
     name: 'iconStart',
-    type: 'KuiIconName | undefined',
+    type: 'string | undefined',
     defaultValue: 'undefined',
     description:
       'Renders a kui-icon resolved by registered name before the projected content, without hand-projecting kui-icon.',
   },
   {
     name: 'iconEnd',
-    type: 'KuiIconName | undefined',
+    type: 'string | undefined',
     defaultValue: 'undefined',
     description:
       'Renders a kui-icon resolved by registered name after the projected content, without hand-projecting kui-icon.',
@@ -88,6 +88,13 @@ export const BUTTON_API_ROWS: readonly ApiTableRow[] = [
     defaultValue: '-',
     description:
       'Forwards { button, iconButton } (KuiButtonProviderOptions) to provideKuiDefaults. Deprecated, removed in 3.0; use provideKuiDefaults.',
+  },
+  {
+    name: 'KuiButtonProviderOptions / KuiButtonPrimitiveOptions',
+    type: 'deprecated types',
+    defaultValue: '-',
+    description:
+      'Deprecated, removed in 3.0. Use KuiButtonOptions and KuiIconButtonOptions for the two defaults keys, or KuiButtonBaseOptions for the shape they share.',
   },
 ];
 

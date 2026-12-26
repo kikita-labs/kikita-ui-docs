@@ -6,7 +6,7 @@ export const ALERT_API_ROWS: readonly ApiTableRow[] = [
     type: `'neutral' | 'info' | 'success' | 'warning' | 'danger'`,
     defaultValue: `'neutral'`,
     description:
-      'Semantic type. Same five values as the toast. neutral never shows the built-in icon; danger is announced assertively, every other value politely.',
+      'Semantic type. Same five values as the toast. neutral never shows the built-in icon; danger is announced assertively and every other value politely unless live is set.',
   },
   {
     name: 'shape',
@@ -63,6 +63,13 @@ export const ALERT_API_ROWS: readonly ApiTableRow[] = [
     defaultValue: 'undefined',
     description:
       'Accessible label for the close button. Falls back to the alert.close message (Close notification).',
+  },
+  {
+    name: 'live',
+    type: `'assertive' | 'polite' | 'off' | undefined`,
+    defaultValue: 'undefined',
+    description:
+      'How a screen reader announces the alert: assertive interrupts, polite waits, off does not announce. Undefined follows appearance. Use off for an alert that is part of the page from the start.',
   },
   {
     name: 'actionLabel',

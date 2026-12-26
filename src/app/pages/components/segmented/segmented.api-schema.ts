@@ -13,7 +13,7 @@ export const SEGMENTED_API_ROWS: readonly ApiTableRow[] = [
     type: 'string',
     defaultValue: `''`,
     description:
-      'Deprecated alias for value, kept in sync with it. Use value instead; planned for removal in the next major version.',
+      'Deprecated alias for value, kept in sync with it. Use value instead; planned for removal in 3.0.',
   },
   {
     name: 'size',

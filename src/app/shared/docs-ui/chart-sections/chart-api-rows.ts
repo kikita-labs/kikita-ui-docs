@@ -87,6 +87,6 @@ export const CHART_LEGEND_API_ROWS: readonly ApiTableRow[] = [
     type: 'interfaces',
     defaultValue: '-',
     description:
-      'Shape of defaults.barChart, lineChart, scatterChart and donutChart: size and legend.',
+      'Shape of defaults.barChart, lineChart, scatterChart and donutChart: size, legend and tableToggle.',
   },
 ];

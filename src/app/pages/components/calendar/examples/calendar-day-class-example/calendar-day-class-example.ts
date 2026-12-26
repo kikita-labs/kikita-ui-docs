@@ -18,5 +18,5 @@ export class CalendarDayClassExample {
   protected readonly dayClass: KuiCalendarDayClass = (date) =>
     date.getMonth() === 6 && this.holidays.has(date.getDate())
       ? 'calendar-day-class-example__holiday'
-      : '';
+      : undefined;
 }

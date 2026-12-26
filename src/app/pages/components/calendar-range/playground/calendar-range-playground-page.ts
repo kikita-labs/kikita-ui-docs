@@ -36,6 +36,13 @@ const CALENDAR_RANGE_PLAYGROUND_CONTROLS = definePlaygroundControls([
     options: ['none', 'weekends', 'holidays'],
     defaultValue: 'none',
   },
+  {
+    key: 'firstDayOfWeek',
+    label: 'first day of week',
+    kind: 'enum',
+    options: ['locale', 'sunday', 'monday', 'saturday'],
+    defaultValue: 'locale',
+  },
   { key: 'showFooter', label: 'show footer', kind: 'boolean', defaultValue: false },
   { key: 'flat', label: 'flat', kind: 'boolean', defaultValue: false },
   { key: 'showWeekend', label: 'show weekend', kind: 'boolean', defaultValue: true },
@@ -44,6 +51,12 @@ const CALENDAR_RANGE_PLAYGROUND_CONTROLS = definePlaygroundControls([
   { key: 'minDate', label: 'min date', kind: 'boolean', defaultValue: false },
   { key: 'maxDate', label: 'max date', kind: 'boolean', defaultValue: false },
 ] as const);
+
+const CALENDAR_RANGE_FIRST_DAYS: Readonly<Record<string, number | undefined>> = {
+  sunday: 0,
+  monday: 1,
+  saturday: 6,
+};
 
 type CalendarRangePlaygroundValues = PlaygroundValues<typeof CALENDAR_RANGE_PLAYGROUND_CONTROLS>;
 
@@ -82,6 +95,10 @@ export class CalendarRangePlaygroundPage {
       playgroundBinding('showPrevNav', values.showPrevNav ? null : 'false'),
       playgroundBinding('showNextNav', values.showNextNav ? null : 'false'),
       { name: 'locale', value: values.locale, defaultValue: 'en-US' },
+      playgroundBinding(
+        'firstDayOfWeek',
+        CALENDAR_RANGE_FIRST_DAYS[values.firstDayOfWeek]?.toString() ?? null,
+      ),
       playgroundBinding('messages', values.messages === 'custom' ? 'messages' : null),
       playgroundBinding('minDate', values.minDate ? 'minDate' : null),
       playgroundBinding('maxDate', values.maxDate ? 'maxDate' : null),
@@ -136,6 +153,10 @@ export class CalendarRangePlaygroundPage {
     values: CalendarRangePlaygroundValues,
   ): Partial<KuiCalendarMessages> | undefined {
     return values.messages === 'custom' ? CALENDAR_RANGE_PLAYGROUND_MESSAGES : undefined;
+  }
+
+  protected firstDayOfWeekOf(values: CalendarRangePlaygroundValues): number | undefined {
+    return CALENDAR_RANGE_FIRST_DAYS[values.firstDayOfWeek];
   }
 
   protected minDateOf(values: CalendarRangePlaygroundValues): Date | undefined {

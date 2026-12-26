@@ -61,6 +61,13 @@ export const AVATAR_API_ROWS: readonly ApiTableRow[] = [
       'Renders the avatar using the internal [kuiSkeleton] loading treatment and hides avatar content.',
   },
   {
+    name: 'messages',
+    type: 'Partial<KuiAvatarMessages> | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Per-instance text overrides (fallback name and status words). They win over scoped and root messages.',
+  },
+  {
     name: 'kui-avatar-group avatars',
     type: 'readonly KuiAvatarItem[]',
     defaultValue: '[]',
@@ -93,6 +100,13 @@ export const AVATAR_API_ROWS: readonly ApiTableRow[] = [
     defaultValue: `'Avatar group'`,
     description:
       'Accessible label for the group container. Undefined when omitted: the rendered text comes from the avatarGroup.label message.',
+  },
+  {
+    name: 'kui-avatar-group messages',
+    type: 'Partial<KuiAvatarGroupMessages> | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Per-instance text overrides (label and overflow text). They win over scoped and root messages.',
   },
   {
     name: '.kui-avatar-action',

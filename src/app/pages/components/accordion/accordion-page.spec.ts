@@ -48,13 +48,14 @@ describe('AccordionPage', () => {
       'multi-mode',
       'appearance',
       'composition',
+      'header-template',
       'provider-defaults',
       'theming-tokens',
       'api',
       'accessibility',
       'migration',
     ]);
-    expect(root.querySelectorAll('app-live-preview .kui-accordion')).toHaveLength(5);
+    expect(root.querySelectorAll('app-live-preview .kui-accordion')).toHaveLength(6);
     expect(root.querySelectorAll('app-icon-accordion-example .kui-accordion-icon')).toHaveLength(1);
     expect(
       root.querySelector('app-icon-accordion-example button[aria-disabled="true"]'),
@@ -73,6 +74,7 @@ describe('AccordionPage', () => {
     expect(ACCORDION_DOCS_MANIFEST.exampleIds).toEqual([
       'appearance-accordion-example',
       'basic-accordion-example',
+      'header-accordion-example',
       'icon-accordion-example',
       'multi-accordion-example',
     ]);

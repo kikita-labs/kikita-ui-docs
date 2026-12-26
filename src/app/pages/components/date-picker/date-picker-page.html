@@ -68,12 +68,19 @@
     <ul class="date-picker-page__notes">
       <li>
         Typing an out-of-format value sets <code>aria-invalid</code> and
-        <code>data-kui-invalid</code> without replacing the last parsed <code>value</code>.
+        <code>data-kui-invalid</code> without replacing the last parsed <code>value</code>, and adds
+        a <code>kuiDate</code> parse error to the bound Signal Forms field, so the form is not valid
+        while the field shows something other than its value.
       </li>
+      <li>Deleting the whole text sets <code>value</code> to <code>null</code>.</li>
       <li>
         A parseable date outside the bounds updates <code>value</code> and <code>viewDate</code> to
         the typed date but keeps the field invalid, while the linked calendar disables the cells
         outside the range. Typing a valid in-range date clears the invalid state.
+      </li>
+      <li>
+        A typed date that the <code>disabledDates</code> of the linked calendar matches is invalid
+        too. Bounds that only the calendar sets stay in effect there.
       </li>
       <li>
         <code>readonly</code> shows the value but never opens the popover;

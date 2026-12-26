@@ -136,6 +136,25 @@ describe('SliderPlaygroundPage', () => {
     expect(snippet?.textContent).toContain('disabled');
   });
 
+  it('formats the value and logs a change by the user', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const optionButtons = [...root.querySelectorAll<HTMLButtonElement>('[role="radio"]')];
+
+    optionButtons.find((button) => button.textContent?.trim() === 'percent')?.click();
+    fixture.detectChanges();
+
+    const slider = previewSlider();
+    slider.value = '70';
+    slider.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    expect(slider.getAttribute('aria-valuetext')).toBe('70 %');
+    expect(root.querySelector('app-playground-event-log')?.textContent).toContain('valueChange');
+    expect(root.querySelector('.code-tabs__fallback code')?.textContent).toContain(
+      '[formatValue]="asPercent"',
+    );
+  });
+
   it('has no automated accessibility violations', async () => {
     await expectNoAxeViolations(fixture.nativeElement as HTMLElement);
   });

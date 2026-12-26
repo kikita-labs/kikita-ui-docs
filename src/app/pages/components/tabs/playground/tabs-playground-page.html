@@ -28,7 +28,9 @@
       >
         {{ labelOf(playground.values(), 'tab2Label', 'Settings') }}
       </button>
-      <button kuiTab value="logs">{{ labelOf(playground.values(), 'tab3Label', 'Logs') }}</button>
+      <button kuiTab value="logs" [disabled]="tab3DisabledOf(playground.values())">
+        {{ labelOf(playground.values(), 'tab3Label', 'Logs') }}
+      </button>
 
       @if (controlsPanelsOf(playground.values())) {
         <div kuiTabPanel value="overview">

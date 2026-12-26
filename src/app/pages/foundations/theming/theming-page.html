@@ -57,6 +57,11 @@
         <code>provideKikitaUi()</code> adds the theme of custom seeds on top of it.
       </li>
       <li>
+        The generated <code>&lt;style&gt;</code> element carries the Content Security Policy nonce
+        of the application (<code>ngCspNonce</code> or <code>CSP_NONCE</code>). See the Installation
+        page for the policy.
+      </li>
+      <li>
         The generated variables live in the <code>kui.tokens</code> cascade layer, declared before
         <code>kui.base</code> and <code>kui.components</code>. A variable that you write outside any
         layer, for example on the root, always wins over the generated one whatever the order of the
@@ -130,7 +135,8 @@
       </li>
       <li>
         <code>--kui-color-on-fill</code> and <code>--kui-color-primary-focus-ring</code> are
-        deprecated and removed in 3.0.
+        deprecated and removed in 3.0. The Tokens page lists every deprecated token with its
+        replacement.
       </li>
       <li>
         Under Windows High Contrast, <code>forced-colors.css</code> states checked controls, Slider,

@@ -81,6 +81,40 @@
   </app-doc-section>
 
   <app-doc-section
+    heading="Text that is not a value"
+    description="Date Picker and Time Picker take typed text, so a field can show something that is not a date or a time."
+  >
+    <app-code-tabs [tabs]="parseErrorTabs" />
+
+    <ul class="forms-page__notes">
+      <li>
+        Unreadable text keeps the last valid value and adds a parse error of the kind
+        <code>kuiDate</code> or <code>kuiTime</code> to the bound field, so the form is invalid
+        while the field shows something other than its value.
+      </li>
+      <li>
+        The error carries no message, so <code>kui-field</code> has no automatic text for it. Check
+        the kind and render your own <code>kuiError</code>.
+      </li>
+      <li>Deleting the whole text sets the value to <code>null</code> and clears the error.</li>
+    </ul>
+  </app-doc-section>
+
+  <app-doc-section
+    heading="Without a form"
+    description="A control can also bind a plain signal, with no form model."
+  >
+    <app-code-tabs [tabs]="signalTabs" />
+
+    <p class="forms-page__note">
+      <code>kuiNumberInput</code> and <code>kuiSlider</code> have a <code>valueChange</code> output
+      with the number, which makes <code>[(value)]</code> work on the native input. Number Input
+      emits <code>null</code> for an empty field. A <code>[formField]</code> binding does not need
+      it.
+    </p>
+  </app-doc-section>
+
+  <app-doc-section
     heading="Required and invalid state"
     description="How the field and its controls expose validation to assistive technology."
   >
@@ -100,13 +134,19 @@
         automatic error text of <code>kui-field</code>.
       </li>
       <li>
+        Select, Combobox, Date Picker and Time Picker become touched when focus leaves them, whether
+        or not their dropdown was opened.
+      </li>
+      <li>
         Outside Signal Forms the <code>invalid</code> input is a plain manual flag, for example for
         a server verdict on a one-time code.
       </li>
       <li>
         A control inside <code>kui-field</code> takes its id, <code>aria-describedby</code> and
         invalid state from the field, so the label targets the control and the hint and error are
-        announced.
+        announced. The label follows an explicit <code>id</code> of the control, and an
+        <code>aria-describedby</code> written in the template is kept: the field adds its own ids to
+        it. Segmented and File Upload are named by the label of the field too.
       </li>
     </ul>
   </app-doc-section>

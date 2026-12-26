@@ -15,7 +15,7 @@
 
   <app-doc-section
     heading="Usage"
-    description="Use kuiNumberInput on a native input[type=number] element. Standard HTML attributes such as min, max, step, disabled, readonly, and value are placed directly on the input."
+    description="Use kuiNumberInput on a native input[type=number] element. Standard HTML attributes such as min, max, step, disabled, readonly, and value are placed directly on the input. Bind a signal of number | null with [(value)]; null is the empty field."
   >
     <app-playground-route-button docSectionActions />
 
@@ -38,7 +38,7 @@
   <app-doc-section
     anchor="min-max-step"
     heading="Min, max, step, and invalid"
-    description="Click a generated button to step by the step attribute, or by 1 when step is omitted. At min the decrement button disables; at max the increment button disables. invalid applies an error border."
+    description="Click a generated button to step by the step attribute, or by 1 when step is omitted. Steps keep the decimals of the value and the step. At min the decrement button stops; at max the increment button stops. invalid applies an error border."
   >
     <app-live-preview previewLabel="Range and validation">
       <app-range-number-input-example />
@@ -96,8 +96,9 @@
       <li>
         Generated buttons are named by the <code>numberInput.decrease</code> and
         <code>numberInput.increase</code> messages (<code>Decrease value</code> and
-        <code>Increase value</code> by default), plus native <code>disabled</code> and
-        <code>aria-disabled="true"</code> when stepping is not available.
+        <code>Increase value</code> by default). A button at its limit is only
+        <code>aria-disabled="true"</code>, so it keeps the keyboard focus; a disabled or readonly
+        control disables both buttons natively.
       </li>
       <li>
         Native keyboard behavior on the input remains available: ArrowUp, ArrowDown, Home, and End.

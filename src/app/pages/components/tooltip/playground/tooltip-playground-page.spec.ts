@@ -53,6 +53,7 @@ describe('TooltipPlaygroundPage', () => {
     optionButtons.find((button) => button.textContent?.trim() === 'right')?.click();
     optionButtons.find((button) => button.textContent?.trim() === 'none')?.click();
     setTextControl(root, 'text', 'Save changes');
+    setTextControl(root, 'showDelay', '300');
     fixture.detectChanges();
 
     const trigger = root.querySelector<HTMLButtonElement>(
@@ -64,6 +65,7 @@ describe('TooltipPlaygroundPage', () => {
     expect(snippet?.textContent).toContain('placement="right"');
     expect(snippet?.textContent).toContain('triggerType="none"');
     expect(snippet?.textContent).toContain('Save changes');
+    expect(snippet?.textContent).toContain('[showDelay]="300"');
   });
 
   it('has no automated accessibility violations', async () => {

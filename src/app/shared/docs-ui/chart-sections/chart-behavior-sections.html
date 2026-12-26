@@ -245,6 +245,10 @@
     </li>
     <li>It lists every point of a dense chart whatever the chart draws.</li>
     <li>The Table button keeps keyboard focus when the view switches.</li>
+    <li>
+      <code>[tableToggle]="false"</code> hides the button, for example when the page shows the same
+      data in its own table. Keep some text alternative next to the chart in that case.
+    </li>
     @if (type() === 'scatter') {
       <li>
         The columns are <code>Series</code>, <code>X</code> and <code>Y</code> (plus
@@ -340,6 +344,10 @@
     <li>
       <kbd>Escape</kbd> dismisses the tooltip; <kbd>Enter</kbd> and <kbd>Space</kbd> on a legend
       item toggle it.
+    </li>
+    <li>
+      While the page listens to <code>(pointClick)</code>, <kbd>Enter</kbd> and <kbd>Space</kbd> on
+      a mark emit it, as a click or a tap does.
     </li>
     <li>
       The roving position is a key (series and category), not an index, so hiding a series moves it

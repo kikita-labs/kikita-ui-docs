@@ -23,6 +23,7 @@
         [disabled]="disabledOf(playground.values())"
         [readonly]="readonlyOf(playground.values())"
         [invalid]="invalidOf(playground.values())"
+        [messages]="messagesOf(playground.values())"
       />
       <kui-dropdown>
         @for (role of roleOptions; track role.value) {

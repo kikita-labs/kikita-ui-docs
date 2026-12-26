@@ -20,11 +20,15 @@
       [size]="sizeOf(playground.values())"
       [loading]="loadingOf(playground.values())"
       [legend]="legendOf(playground.values())"
+      [tableToggle]="tableToggleOf(playground.values())"
       [valueFormat]="valueFormatOf(playground.values())"
       [tooltip]="tooltipOf(playground.values())"
       [messages]="messagesOf(playground.values())"
+      (pointClick)="onPointClick($event)"
     />
   </app-api-playground>
+
+  <app-playground-event-log [log]="eventLog" label="Bar Chart events" />
 
   <app-api-table label="Bar Chart API" [rows]="apiRows" />
   <p class="bar-chart-playground-page__note">{{ apiDescription }}</p>

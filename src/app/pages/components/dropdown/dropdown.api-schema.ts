@@ -75,11 +75,11 @@ export const DROPDOWN_API_ROWS: readonly ApiTableRow[] = [
     description: 'Opens when closed, closes when open.',
   },
   {
-    name: 'setAnchor(el, focusReturn?)',
+    name: 'setAnchor(el, ignoreEl?, focusReturn?)',
     type: 'method',
     defaultValue: '-',
     description:
-      'Sets the anchor imperatively. The optional third argument names the element that receives focus when the panel closes after a selection or Escape. Called by kui-field and [kuiDropdownFor].',
+      'Sets the anchor imperatively. ignoreEl is an element whose clicks do not count as outside clicks. focusReturn returns the element that receives focus when the panel closes after a selection or Escape. Called by kui-field and [kuiDropdownFor].',
   },
   {
     name: 'getPanel()',
@@ -102,10 +102,10 @@ export const DROPDOWN_API_ROWS: readonly ApiTableRow[] = [
   },
   {
     name: '[kuiOption] value',
-    type: 'unknown',
+    type: 'T',
     defaultValue: '-',
     description:
-      'Required. The value an option renders and emits. Set via the `value` input on `KuiOption`, e.g. `<div kuiOption value="edit">`.',
+      'Required. The value an option renders and emits; its type is the type of the bound value. Set via the `value` input on `KuiOption`, e.g. `<div kuiOption value="edit">`.',
   },
   {
     name: '[kuiOption] disabled',
@@ -115,9 +115,9 @@ export const DROPDOWN_API_ROWS: readonly ApiTableRow[] = [
   },
   {
     name: 'kuiOptionSelect',
-    type: 'EventEmitter<unknown>',
+    type: 'output<T>',
     defaultValue: '-',
-    description: 'Emits the option value on selection.',
+    description: 'Emits the option value on selection, typed as the bound value.',
   },
   {
     name: '--kui-dropdown-bg',

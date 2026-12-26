@@ -9,6 +9,8 @@ import { PageHeader } from '@shared/docs-ui/page-header';
 
 import {
   MIGRATION_AUTOMATIC_TABS,
+  MIGRATION_DEPRECATED_ROWS,
+  MIGRATION_DEPRECATION_TABS,
   MIGRATION_PROVIDER_ROWS,
   MIGRATION_RENAMED_ROWS,
 } from './migration.docs-content';
@@ -29,6 +31,12 @@ export class MigrationPage {
   protected readonly renamedRows = MIGRATION_RENAMED_ROWS;
 
   protected readonly docUrlMigrationV2 = libraryDocUrl('migration-v2');
+
+  protected readonly docUrlRemovalsV3 = libraryDocUrl('removals-v3');
+
+  protected readonly deprecationTabs = MIGRATION_DEPRECATION_TABS;
+
+  protected readonly deprecatedRows = MIGRATION_DEPRECATED_ROWS;
 
   protected readonly providerRows = MIGRATION_PROVIDER_ROWS;
 }

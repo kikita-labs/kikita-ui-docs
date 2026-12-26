@@ -47,7 +47,14 @@ export const TABS_API_ROWS: readonly ApiTableRow[] = [
     type: 'string',
     defaultValue: '-',
     description:
-      'Deprecated alias for value, kept in sync with it. Use value instead; planned for removal in the next major version.',
+      'Deprecated alias for value, kept in sync with it. Use value instead; planned for removal in 3.0.',
+  },
+  {
+    name: 'messages',
+    type: 'Partial<KuiTabsMessages> | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Per-instance text overrides (scrollLeft, scrollRight, errorIndicator). They win over scoped and root messages.',
   },
   {
     name: '[kuiTab] value',
@@ -55,6 +62,13 @@ export const TABS_API_ROWS: readonly ApiTableRow[] = [
     defaultValue: '-',
     description:
       'Identifier for this tab trigger. Must match a kuiTabPanel value when controlsPanels is true.',
+  },
+  {
+    name: '[kuiTab] disabled',
+    type: 'boolean',
+    defaultValue: 'false',
+    description:
+      'Makes the tab unavailable: it takes no click and no focus, and the arrow keys skip it. A selected tab that becomes disabled keeps its panel.',
   },
   {
     name: '[kuiTab] hasError',

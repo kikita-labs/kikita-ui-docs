@@ -35,8 +35,4 @@ const TEAM_MEMBERS: TeamMember[] = [
 export class CombinedTableExample {
   protected readonly rows = TEAM_MEMBERS;
   protected readonly selected = signal<readonly TeamMember[]>([]);
-
-  protected onSelectionChange(rows: readonly TeamMember[]): void {
-    this.selected.set(rows);
-  }
 }

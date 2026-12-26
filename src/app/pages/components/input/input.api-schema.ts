@@ -6,7 +6,7 @@ export const INPUT_API_ROWS: readonly ApiTableRow[] = [
     type: `'xs' | 'sm' | 'md' | 'lg' | undefined`,
     defaultValue: 'undefined',
     description:
-      'Resolved in order: local size, parent Field effective size, defaults.input.size, root defaults.size, then md. The resolved value is written to data-kui-size.',
+      'Input height. Without it: the size set on the parent kui-field, then defaults.input.size, then the size the field resolves from its own defaults, then the global defaults.size, then md. The resolved value is written to data-kui-size.',
   },
   {
     name: 'invalid',
@@ -20,7 +20,7 @@ export const INPUT_API_ROWS: readonly ApiTableRow[] = [
     type: 'string | undefined',
     defaultValue: 'undefined',
     description:
-      'Inside a Field, omitted uses the Field generated control id; outside, no id is added. An explicit id can leave the Field label for attribute pointing elsewhere.',
+      'Inside a Field, omitted uses the Field generated control id; outside, no id is added. The Field label follows an explicit id.',
   },
   {
     name: 'KuiInputOptions',

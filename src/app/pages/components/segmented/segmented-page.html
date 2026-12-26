@@ -46,8 +46,8 @@
       <li>
         The <code>selected</code>/<code>selectedChange</code> model is deprecated in favor of
         <code>value</code>/<code>valueChange</code>. Existing <code>[(selected)]</code> bindings
-        keep working and stay in sync with <code>value</code>, but are planned for removal in the
-        next major version. New markup should use <code>[(value)]</code>.
+        keep working and stay in sync with <code>value</code>, but are planned for removal in 3.0.
+        New markup should use <code>[(value)]</code>.
       </li>
     </ul>
   </app-doc-section>
@@ -60,17 +60,24 @@
       <li>The container renders <code>role="radiogroup"</code>.</li>
       <li>
         <code>ArrowLeft</code>, <code>ArrowRight</code>, <code>ArrowUp</code> and
-        <code>ArrowDown</code> move focus between segments; <code>Home</code> and
-        <code>End</code> focus the first and last; <code>Enter</code> and <code>Space</code> select
-        the focused segment.
+        <code>ArrowDown</code> move focus to the previous or next enabled segment and select it;
+        <code>Home</code> and <code>End</code> do the same for the first and last enabled one.
       </li>
       <li>Each segment button renders <code>role="radio"</code> and selection state.</li>
-      <li>Disabled segments cannot be selected.</li>
+      <li>Disabled segments cannot be selected and keyboard navigation skips them.</li>
+      <li>
+        The group is one tab stop: the selected segment, or the first enabled one while nothing is
+        selected.
+      </li>
       <li>
         <code>focus()</code> lands on the selected segment, so Signal Forms
         <code>focusBoundControl()</code> reaches the control instead of the group host.
       </li>
-      <li>Use an accessible label on the segmented group when nearby text is not enough.</li>
+      <li>
+        Inside <code>kui-field</code> the group takes the label as its name and the hint and error
+        as its description; its own <code>aria-label</code> or <code>aria-labelledby</code> wins.
+        Outside a field, set <code>aria-label</code>.
+      </li>
     </ul>
   </app-doc-section>
 

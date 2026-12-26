@@ -12,6 +12,7 @@ import {
   INSTALLATION_ICON_TABS,
   INSTALLATION_MANUAL_TABS,
   INSTALLATION_OPTION_ROWS,
+  INSTALLATION_PEER_ROWS,
   INSTALLATION_REGISTRY_TABS,
   INSTALLATION_STYLE_TABS,
   INSTALLATION_UPGRADE_TABS,
@@ -27,6 +28,7 @@ export class InstallationPage {
   protected readonly packageVersion = KIKITA_UI_PACKAGE_LABEL;
 
   protected readonly registryTabs = INSTALLATION_REGISTRY_TABS;
+  protected readonly peerRows = INSTALLATION_PEER_ROWS;
   protected readonly cliTabs = INSTALLATION_CLI_TABS;
   protected readonly manualTabs = INSTALLATION_MANUAL_TABS;
   protected readonly optionRows = INSTALLATION_OPTION_ROWS;

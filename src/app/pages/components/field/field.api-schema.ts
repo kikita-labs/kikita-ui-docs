@@ -48,7 +48,14 @@ export const FIELD_API_ROWS: readonly ApiTableRow[] = [
     type: 'directive',
     defaultValue: '-',
     description:
-      'Prefix, suffix, icon or action chrome inside the field: button hosts get action styling, kui-icon an icon slot, anything else muted text (emphasis input for full color). kuiFieldAffixIcon and kuiFieldAction are explicit overrides.',
+      'Prefix, suffix, icon or action chrome inside the field: button hosts get action styling, kui-icon an icon slot, anything else muted text (emphasis input for full color). ',
+  },
+  {
+    name: '[kuiFieldAffixIcon] / button[kuiFieldAction]',
+    type: 'directives',
+    defaultValue: '-',
+    description:
+      'Deprecated, planned for removal in 3.0. Use kuiFieldAffix on a kui-icon or a button instead; it detects the look from its host.',
   },
   {
     name: '.kui-input-group / KuiInputGroup',

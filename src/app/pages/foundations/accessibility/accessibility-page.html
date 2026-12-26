@@ -36,6 +36,16 @@
         exceptions.
       </li>
       <li>
+        A control or tooltip adds its ids to an <code>aria-describedby</code> written in the
+        template instead of replacing it, and buttons and links keep an authored
+        <code>tabindex</code>.
+      </li>
+      <li>
+        When the pressed button becomes disabled at the end of a range, focus moves to a neighbour
+        instead of being lost to the page: Pagination, Carousel and Media Viewer do this for their
+        arrows and zoom buttons.
+      </li>
+      <li>
         Automatic focus (<code>kuiAutoFocus</code>, OTP <code>autoFocus</code>) is opt-in and
         limited to places where focus on arrival is expected.
       </li>
@@ -61,6 +71,10 @@
         distinguishable without colour alone.
       </li>
       <li>
+        Under reduced motion the indicators of Tabs, Segmented, Stepper, Checkbox, Radio, Switch and
+        Combobox, the Media Viewer zoom and the linear indeterminate Progress do not animate.
+      </li>
+      <li>
         Control borders follow WCAG 1.4.11: a boundary that alone identifies a control (an input, a
         checkbox) reaches 3:1 in the default <code>strict</code> contrast profile. The opt-in
         <code>soft</code> profile drops control borders below 3:1 and is documented as such, and
@@ -70,8 +84,10 @@
       <li>
         The library ships forced-colors rules in <code>forced-colors.css</code> using system
         colours, covering checked and indeterminate controls, Slider, Progress, selected cells,
-        Tabs, Segmented, pressed Chip, Stepper and the charts. Browser emulation of forced colors
-        only toggles the media query, so a real Windows pass is still needed.
+        Tabs, Segmented, pressed Chip, Stepper and the charts. Selected options, tree rows, table
+        checkboxes, calendar ranges, carousel dots, avatar status, viewer thumbnails and toast
+        progress stay visible as well. Browser emulation of forced colors only toggles the media
+        query, so a real Windows pass is still needed.
       </li>
       <li>
         Icons are drawn as inline SVG with <code>currentColor</code>, so they take the system text

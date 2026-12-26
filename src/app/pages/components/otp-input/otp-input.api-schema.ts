@@ -13,7 +13,7 @@ export const OTP_INPUT_API_ROWS: readonly ApiTableRow[] = [
     type: `'xs' | 'sm' | 'md' | 'lg' | undefined`,
     defaultValue: 'undefined',
     description:
-      'Cell size, the same scale as Input. Falls back to defaults.otpInput.size, then the root size, then md.',
+      'Cell size, the same scale as Input. Without it: the size set on the parent kui-field, then defaults.otpInput.size, then the size the field resolves from its own defaults, then the global defaults.size, then md.',
   },
   {
     name: 'mask',
@@ -29,6 +29,13 @@ export const OTP_INPUT_API_ROWS: readonly ApiTableRow[] = [
       'Restricts input to digits with a numeric mobile keyboard (defaults.otpInput.integerOnly, then true). false accepts letters and digits, uppercased.',
   },
   {
+    name: 'allowedCharacters',
+    type: 'RegExp | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Narrows what integerOnly lets in: each character, upper-cased when letters are allowed, must match, for example /[0-9A-F]/ with integerOnly false. Typing and pasting drop every other character.',
+  },
+  {
     name: 'autoFocus',
     type: 'boolean',
     defaultValue: 'false',
@@ -41,6 +48,13 @@ export const OTP_INPUT_API_ROWS: readonly ApiTableRow[] = [
     defaultValue: 'undefined',
     description:
       'Accessible name of the role="group" cell group. Falls back to the otpInput.label message (Verification code).',
+  },
+  {
+    name: 'messages',
+    type: 'Partial<KuiOtpInputMessages> | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Per-instance text overrides (label, digit, verifying). They win over scoped and root messages.',
   },
   {
     name: '[(value)]',

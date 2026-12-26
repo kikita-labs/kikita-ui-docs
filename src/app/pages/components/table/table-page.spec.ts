@@ -54,12 +54,13 @@ describe('TablePage', () => {
       'messages',
       'api',
       'accessibility',
-      'known-gaps',
       'migration',
     ]);
     expect(root.querySelectorAll('app-live-preview table[kuiTable]')).toHaveLength(4);
     expect(root.querySelector('app-row-selection-table-example')).not.toBeNull();
-    expect(root.textContent).toContain('td[kuiCell] until the installed package exposes it');
+    expect(
+      root.querySelectorAll('app-sticky-header-table-example td.kui-cell--sticky').length,
+    ).toBeGreaterThan(0);
   });
 
   it('keeps manifest loaders and generated example ownership aligned', async () => {

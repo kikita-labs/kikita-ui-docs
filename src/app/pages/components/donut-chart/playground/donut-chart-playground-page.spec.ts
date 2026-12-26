@@ -90,6 +90,20 @@ describe('DonutChartPlaygroundPage', () => {
     expect(preview()?.querySelector('.kui-chart__legend')).toBeNull();
   });
 
+  it('hides the table button and logs the chosen mark', () => {
+    const mark = preview()?.querySelector<SVGElement>('[role~="button"][aria-label]');
+
+    mark?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    toggle('tableToggle')?.click();
+    fixture.detectChanges();
+
+    expect(mark).toBeTruthy();
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('app-playground-event-log')?.textContent,
+    ).toContain('pointClick');
+    expect(snippet()).toContain('[tableToggle]="false"');
+  });
+
   it('shows the empty composition and the loading state', () => {
     toggle('empty data')?.click();
     fixture.detectChanges();

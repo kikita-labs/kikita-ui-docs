@@ -1,0 +1,15 @@
+<div class="chart-example chart-example--stack">
+  <kui-bar-chart
+    ariaLabel="MRR by plan"
+    [series]="series"
+    [categories]="categories"
+    (pointClick)="chosen.set($event)"
+  />
+  <p role="status">
+    @if (chosen(); as point) {
+      {{ point.categoryLabel }}: {{ point.value }}
+    } @else {
+      Choose a bar to see its plan.
+    }
+  </p>
+</div>

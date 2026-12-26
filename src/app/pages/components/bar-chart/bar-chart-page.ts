@@ -27,6 +27,7 @@ import {
 import {
   BarHorizontalChartExample,
   BarPatternsChartExample,
+  BarPointClickChartExample,
   BarStackedChartExample,
   BarStatesChartExample,
   BasicBarChartExample,
@@ -38,6 +39,7 @@ import {
     ApiTable,
     BarHorizontalChartExample,
     BarPatternsChartExample,
+    BarPointClickChartExample,
     BarStackedChartExample,
     BarStatesChartExample,
     BasicBarChartExample,
@@ -73,6 +75,8 @@ export class BarChartPage {
   protected readonly orientationTabs = BAR_CHART_EXAMPLE_SOURCES['bar-horizontal-chart-example'];
 
   protected readonly patternsTabs = BAR_CHART_EXAMPLE_SOURCES['bar-patterns-chart-example'];
+
+  protected readonly pointClickTabs = BAR_CHART_EXAMPLE_SOURCES['bar-point-click-chart-example'];
 
   protected readonly statesTabs = BAR_CHART_EXAMPLE_SOURCES['bar-states-chart-example'];
 }

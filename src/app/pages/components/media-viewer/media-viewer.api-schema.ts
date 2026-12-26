@@ -3,17 +3,17 @@ import { type ApiTableRow } from '@shared/docs-ui/api-table';
 export const MEDIA_VIEWER_API_ROWS: readonly ApiTableRow[] = [
   {
     name: 'kuiMediaViewer()',
-    type: '() => (data: KuiMediaViewerData) => Observable<void | undefined>',
+    type: '() => (data: KuiMediaViewerData) => KuiDialogRef<void>',
     defaultValue: '-',
     description:
-      'Returns the opener. Call it in an injection context (a constructor or field initializer), like kuiDialog(). The Observable completes when the lightbox closes (Close, Escape or backdrop) and carries no value.',
+      'Returns the opener. Call it in an injection context (a constructor or field initializer), like kuiDialog(). The returned KuiDialogRef is an Observable that completes when the lightbox closes (Close button or Escape) and carries no value; its close() method closes the viewer from code.',
   },
   {
     name: 'items',
     type: 'readonly KuiMediaViewerItem[]',
     defaultValue: '-',
     description:
-      'Required. Photos to browse, at least one. A single item hides the counter, Prev, Next and the thumbnail strip, leaving zoom and Close.',
+      'Required. Photos to browse. An empty array shows the mediaViewer.empty message (No photos). A single item hides the counter, Prev, Next and the thumbnail strip, leaving zoom and Close.',
   },
   {
     name: 'index',
@@ -45,7 +45,7 @@ export const MEDIA_VIEWER_API_ROWS: readonly ApiTableRow[] = [
     type: 'Partial<KuiMediaViewerMessages> | undefined',
     defaultValue: 'undefined',
     description:
-      'Text overrides for this viewer: name, zoom, close, previous, next, thumbnail, position and load error texts. They win over scoped and root messages.',
+      'Text overrides for this viewer: name, zoom, close, previous, next, thumbnail, position, load error and empty texts. They win over scoped and root messages.',
   },
   {
     name: 'onIndexChange',

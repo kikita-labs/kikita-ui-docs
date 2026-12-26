@@ -110,13 +110,14 @@ export class DialogPlaygroundPage {
 
     const configArg = configLines ? `, {\n${configLines}\n}` : '';
 
-    const code = `const openDialog = kuiDialog(MyDialog${configArg});
+    const code = `const destroyRef = inject(DestroyRef);
+const openDialog = kuiDialog(MyDialog${configArg});
 
 openDialog({
   title: '${escapePlaygroundSingleQuotedString(title)}',
   message: '${escapePlaygroundSingleQuotedString(message)}',
 })
-  .pipe(takeUntilDestroyed())
+  .pipe(takeUntilDestroyed(destroyRef))
   .subscribe();`;
 
     return [{ label: 'TS', language: 'ts', code }];

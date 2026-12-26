@@ -10,6 +10,25 @@ export const INSTALLATION_REGISTRY_TABS = [
   },
 ] as const satisfies readonly CodeTab[];
 
+export const INSTALLATION_PEER_ROWS = [
+  {
+    name: '@angular/core, common, forms, platform-browser, cdk',
+    type: '^22.0.0',
+    description: 'Any Angular 22 release. @angular/cdk is needed for the overlays.',
+  },
+  {
+    name: 'rxjs',
+    type: '^7.8.0',
+    description: 'Used by the dialog, drawer and toast results.',
+  },
+  {
+    name: 'typescript',
+    type: '>=6.0 <7.0',
+    description:
+      'Optional peer. ng add and ng update need the compiler API of TypeScript 6; TypeScript 7 does not have it, and the schematics say so instead of failing.',
+  },
+] as const satisfies readonly ApiTableRow[];
+
 export const INSTALLATION_CLI_TABS = [
   {
     label: 'Default',
@@ -135,6 +154,13 @@ export const appConfig = {
     filename: 'Content-Security-Policy',
     language: 'text',
     code: `connect-src 'self' https://cdn.jsdelivr.net`,
+  },
+  {
+    label: 'CSP nonce',
+    filename: 'index.html',
+    language: 'html',
+    code: `<!-- Your server replaces the placeholder with the nonce of the response -->
+<app-root ngCspNonce="NONCE_OF_THE_RESPONSE"></app-root>`,
   },
 ] as const satisfies readonly CodeTab[];
 

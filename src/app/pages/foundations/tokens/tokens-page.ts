@@ -6,6 +6,7 @@ import { DocSection } from '@shared/docs-ui/doc-section';
 import { PageHeader } from '@shared/docs-ui/page-header';
 
 import {
+  TOKENS_DEPRECATED_ROWS,
   TOKENS_ICON_ROWS,
   TOKENS_LAYER_TABS,
   TOKENS_MOVED_ROWS,
@@ -32,5 +33,6 @@ export class TokensPage {
   protected readonly sharedTabs = TOKENS_SHARED_TABS;
   protected readonly iconRows = TOKENS_ICON_ROWS;
   protected readonly movedRows = TOKENS_MOVED_ROWS;
+  protected readonly deprecatedRows = TOKENS_DEPRECATED_ROWS;
   protected readonly removedRows = TOKENS_REMOVED_ROWS;
 }

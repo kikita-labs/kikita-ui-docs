@@ -23,6 +23,13 @@ export const ACCORDION_API_ROWS: readonly ApiTableRow[] = [
       'Trigger height and text size. A plain input; falls back to defaults.accordion.size, then the global defaults.size.',
   },
   {
+    name: 'headingLevel',
+    type: 'number | undefined',
+    defaultValue: 'undefined',
+    description:
+      'Makes each trigger the content of a heading of this level (1 to 6), so screen reader users can jump between the sections. Use the level that follows the heading above the accordion. There is no heading by default.',
+  },
+  {
     name: 'expandedItems',
     type: 'string[]',
     defaultValue: '[]',
@@ -33,7 +40,8 @@ export const ACCORDION_API_ROWS: readonly ApiTableRow[] = [
     name: 'header',
     type: 'string',
     defaultValue: `''`,
-    description: 'kui-accordion-item: trigger label text.',
+    description:
+      'kui-accordion-item: trigger label text. An ng-template[kuiAccordionHeader] replaces it.',
   },
   {
     name: 'id',
@@ -55,6 +63,13 @@ export const ACCORDION_API_ROWS: readonly ApiTableRow[] = [
     defaultValue: '-',
     description:
       'Marker directive for an ng-template projected into a kui-accordion-item trigger, before the label text.',
+  },
+  {
+    name: 'kuiAccordionHeader',
+    type: '-',
+    defaultValue: '-',
+    description:
+      'Marker directive for an ng-template that replaces the header text of a kui-accordion-item. It renders inside the trigger button, so it must not contain controls of its own.',
   },
   {
     name: 'provideKuiDefaults({ accordion })',

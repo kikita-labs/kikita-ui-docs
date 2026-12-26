@@ -84,8 +84,19 @@
         <code>[kuiTabPanel]</code>; disable this wiring with <code>[controlsPanels]="false"</code>
         for navigation-style tabs without local panels.
       </li>
-      <li><code>ArrowLeft</code> / <code>ArrowRight</code> move focus between tabs.</li>
-      <li><code>Home</code> focuses the first tab; <code>End</code> focuses the last tab.</li>
+      <li>
+        <code>ArrowLeft</code> / <code>ArrowRight</code> move between horizontal tabs and
+        <code>ArrowUp</code> / <code>ArrowDown</code> between vertical ones. The focused tab is
+        selected.
+      </li>
+      <li>
+        A <code>disabled</code> tab takes no focus and keyboard navigation skips it. A selected tab
+        that becomes disabled keeps its panel.
+      </li>
+      <li>While no tab is selected, the first enabled tab is in the tab order.</li>
+      <li>
+        <code>Home</code> focuses the first enabled tab; <code>End</code> focuses the last one.
+      </li>
       <li>
         Scroll buttons are named by the <code>tabs.scrollLeft</code> and
         <code>tabs.scrollRight</code> messages, and the error dot text by

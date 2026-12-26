@@ -22,4 +22,10 @@ export const CARD_API_ROWS: readonly ApiTableRow[] = [
     description:
       'Enables hover and focus-visible affordances for clickable cards. Does not add semantics or keyboard behavior; choose an interactive host element (button, a) for that.',
   },
+  {
+    name: 'KuiCardOptions',
+    type: 'interface',
+    defaultValue: '-',
+    description: 'Shape of defaults.card: size and appearance.',
+  },
 ];
