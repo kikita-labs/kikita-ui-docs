@@ -93,3 +93,6 @@ Sources:
   2.0.0, added the Migrating to 2.0, Internationalization, Defaults, Structural icons,
   Auto focus and Forms foundation pages, and extended Installation, Theming (contrast
   profiles, colour roles), Tokens, Typography, Accessibility and Density.
+- Library 2.3 sync (2026-12-26): `@kikita-labs/ui` 2.2.0 -> 2.3.0. Initial total 1,31 MB: the
+  library stylesheet and the components of the docs shell grew, so the Angular `initial` error
+  budget is now 1.35 MB. The transfer size is 267 kB and `main` stays at 41 kB.
